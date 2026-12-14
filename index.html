@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video pipeline redesign: design review</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6f9;--panel:#fff;--ink:#191c26;--sub:#596171;--muted:#646d80;--line:#dfe2e9;--blue:#125be5;--wash:#e8f0ff;--shadow:0 2px 5px #17265009,0 1px 1px #17265006;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#16171a;--panel:#212327;--ink:#f5f6f9;--sub:#c3c8d2;--muted:#adb4c1;--line:#393d45;--blue:#86b6ff;--wash:#233b62;--shadow:0 2px 5px #0002}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header{display:flex;align-items:center;gap:10px;padding:16px clamp(18px,4vw,48px);border-bottom:1px solid var(--line);background:var(--panel)}
+header b{font-size:16px}
+header span{color:var(--sub);font-size:13px;margin-left:6px}
+main{max-width:1080px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(18px,4vw,48px)}
+h1{margin:0 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.03em}
+.draft{margin:0 0 32px;color:var(--sub);font-size:16px}
+h2{margin:36px 0 14px;font-size:20px;letter-spacing:-.02em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);color:var(--ink)}
+.card:hover{border-color:var(--blue)}
+.card .k{font-size:11.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.card h3{margin:0;font-size:18px}
+.card p{margin:0;color:var(--sub);font-size:14px}
+.card img{width:100%;border:1px solid var(--line);border-radius:10px;margin-top:6px}
+.card .go{margin-top:auto;padding-top:6px;color:var(--blue);font-weight:600;font-size:14px}
+footer{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,48px) 40px;color:var(--muted);font-size:13px}
+</style>
+<style id="site-crumbs-style">
+.site-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px clamp(18px,2.3vw,44px);background:var(--bg,#f5f6f9);border-bottom:1px solid var(--line,#dfe2e9);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--sub,#596171)}
+.site-crumbs a{color:var(--blue,#125be5);text-decoration:none;font-weight:550}
+.site-crumbs a:hover{text-decoration:underline}
+.site-crumbs a:focus-visible{outline:3px solid var(--blue,#125be5);outline-offset:2px;border-radius:4px}
+.site-crumbs .sep{color:var(--muted,#646d80)}
+.site-crumbs [aria-current="page"]{color:var(--ink,#191c26);font-weight:600}
+</style>
+</head>
+<body>
+<nav class="site-crumbs" aria-label="Breadcrumb"><span aria-current="page">Home</span></nav>
+<header>
+<svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><defs><linearGradient id="logo" x2=".8" y2="1"><stop stop-color="#56aeff"/><stop offset="1" stop-color="#1447ef"/></linearGradient></defs><rect width="34" height="34" fill="url(#logo)" rx="9"/><path d="M8 11v12M12 8v18" stroke="white" opacity=".7" stroke-width="2" stroke-linecap="round"/><path d="M16 8.8q0-2 2-1l11 8q1.6 1.2 0 2.4l-11 8q-2 1-2-1" fill="white"/></svg>
+<b>vp</b><span>Design review</span>
+</header>
+<main>
+<h1>Video pipeline redesign: design review</h1>
+<p class="draft">Draft for review. Nothing here is built yet unless marked Today.</p>
+
+<h2>Settings screen</h2>
+<div class="cards">
+<a class="card" href="astra/index.html"><span class="k">Approved direction</span><h3>Settings screen</h3><p>Pick a film type, start from a script or source, apply a preset and change individual settings, with a live preview beside it.</p><span class="go">Open the settings screen →</span></a>
+<a class="card" href="film-types/index.html"><span class="k">Film types</span><h3>Compare all film types</h3><p>The comparison grid of all eight film types, with a detail page for each one, starting from the Narrated explainer baseline.</p><span class="go">Open the film-type grid →</span></a>
+<a class="card" href="film-types/narrated-explainer.html"><span class="k">Baseline film type</span><h3>Narrated explainer</h3><p>The detail page for the narrated explainer: its settings, steps, checks, sample films and the template other film types start from.</p><span class="go">Open the Narrated explainer page →</span></a>
+</div>
+
+<h2>The four diagrams</h2>
+<div class="cards">
+<a class="card" href="diagrams/index.html#film"><span class="k">Diagram 1</span><h3>Make a film</h3><p>The proposed steps from choosing a film to delivering it, and who does each step.</p><img src="diagrams/exec/exec-1-make-a-film.png" alt="Executive summary of the Make a film diagram" loading="lazy"><span class="go">Open Make a film →</span></a>
+<a class="card" href="diagrams/index.html#files"><span class="k">Diagram 2</span><h3>Data flow</h3><p>What moves from stage to stage, from the script to the finished film.</p><img src="diagrams/exec/exec-2-data-flow.png" alt="Executive summary of the Data flow diagram" loading="lazy"><span class="go">Open Data flow →</span></a>
+<a class="card" href="diagrams/index.html#architecture"><span class="k">Diagram 3</span><h3>Architecture</h3><p>Who builds the film and who checks it: the Operator, the models and the vp tools.</p><img src="diagrams/exec/exec-3-architecture.png" alt="Executive summary of the Architecture diagram" loading="lazy"><span class="go">Open Architecture →</span></a>
+<a class="card" href="diagrams/index.html#loop"><span class="k">Diagram 4</span><h3>Improvement loop</h3><p>How a suggested change is tried, compared side by side and merged only when the Operator decides.</p><img src="diagrams/exec/exec-4-improvement-loop.png" alt="Executive summary of the Improvement loop diagram" loading="lazy"><span class="go">Open Improvement loop →</span></a>
+</div>
+</main>
+<footer>Snapshot of the design pack for review.</footer>
+</body>
+</html>

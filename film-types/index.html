@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Compare all film types · Film types · vp</title>
+<script>document.documentElement.classList.toggle('dark',matchMedia('(prefers-color-scheme: dark)').matches)</script>
+<style>
+:root{color-scheme:light;--bg:#f5f6f9;--panel:#fff;--ink:#191c26;--sub:#596171;--muted:#646d80;--line:#dfe2e9;--hover:#eceff5;--blue:#125be5;--accent:#1665fa;--wash:#e8f0ff;--good:#137053;--bad:#b0391a;--tint:#fff1e9;--shadow:0 2px 5px #17265009,0 1px 1px #17265006;--gap:clamp(24px,3vw,54px);--ease-out:cubic-bezier(.23,1,.32,1);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+:root.dark{color-scheme:dark;--bg:#16171a;--panel:#212327;--ink:#f5f6f9;--sub:#c3c8d2;--muted:#adb4c1;--line:#393d45;--hover:#30343c;--blue:#86b6ff;--accent:#307cff;--wash:#233b62;--good:#63dbb2;--bad:#ffaf8f;--tint:#432f29;--shadow:0 2px 5px #0002}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd{margin:0}
+body{background:var(--bg);color:var(--ink);overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,summary,input,select,textarea{font:inherit;color:inherit;accent-color:var(--accent)}
+button,select,summary,input[type=file]{cursor:pointer}
+button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;font-weight:550;line-height:1.25;border-radius:8px}
+button:disabled,select:disabled{cursor:default;opacity:.58}
+:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:not(:disabled):hover{color:var(--blue)}
+svg{display:block;max-width:100%}
+.icon{width:18px;height:18px;flex-shrink:0;vertical-align:middle;display:inline-block}
+.row,.split,.stack,.tools{display:flex;align-items:center;gap:10px;min-width:0}
+.split{justify-content:space-between}
+.stack{flex-direction:column;align-items:stretch}
+.wrap,.tools{flex-wrap:wrap}
+.tools{gap:6px}
+.grow{flex:1;min-width:0}
+small,.small{font-size:12px;line-height:1.45}
+.sub,small{color:var(--sub)}
+.muted{color:var(--muted)}
+strong,b,h1,h2,h3{font-weight:650}
+h1{font-size:clamp(26px,2.3vw,36px);letter-spacing:-.039em;line-height:1.14}
+h2{font-size:19px;letter-spacing:-.025em;line-height:1.28}
+h3{font-size:15px;letter-spacing:-.01em}
+header{height:58px;background:var(--panel);border-bottom:1px solid var(--line);padding:0 clamp(18px,2.3vw,44px);font-size:13px}
+.brand{gap:8px;font-size:22px;letter-spacing:-.06em;line-height:1}
+.brand svg{width:31px;height:31px}
+.note{border-left:1px solid var(--line);padding-left:19px;margin-left:10px;letter-spacing:-.005em}
+.plain,.btn,.primary,.ic{padding:8px 12px;font-size:13px}
+.plain{color:var(--blue)}
+.btn{border:1px solid var(--line);box-shadow:var(--shadow);background:var(--panel)}
+.ic{padding:6px;min-width:30px;min-height:30px;color:var(--sub)}
+.ic:hover,.plain:hover,.navitem:hover{background:var(--hover)}
+.primary{color:white!important;background:#1462ec;border:1px solid #0e56d9;padding:11px 22px;font-size:15px;font-weight:600;box-shadow:0 2px 4px #125be522,inset 0 1px 0 #ffffff25}
+.primary:hover:not(:disabled){background:#064fcd}
+.primary:disabled{background:var(--hover);border-color:var(--line);color:var(--muted)!important;box-shadow:none;opacity:1}
+.tag{display:inline-flex;align-items:center;gap:4px;width:fit-content;font-size:11.5px;line-height:1.4;font-weight:550;color:var(--sub);background:var(--hover);padding:3px 8px;border-radius:6px}
+.proposed{color:var(--blue);background:var(--wash)}
+.today{color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--panel))}
+.xs{--edge:clamp(20px,2vw,32px);--path:color-mix(in srgb,var(--blue) 74%,var(--wire));margin:0 0 36px;border:1px solid var(--line);background:var(--panel);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.xs-head{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:22px var(--edge)}
+.xs-kicker{color:var(--blue);text-transform:uppercase;font-weight:700;letter-spacing:.09em;font-size:11.5px;margin-bottom:5px}
+.xs-kicker span{color:var(--muted);border-left:1px solid var(--line);padding-left:11px;margin-left:6px}
+.xs h2{font-size:clamp(22px,2.15vw,31px);line-height:1.18;letter-spacing:-.036em;text-wrap:balance}
+.xs-replay{flex:none;color:var(--blue);padding:9px 14px}
+.xs-map{position:relative;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(34px,3.2vw,48px);padding:26px var(--edge);border-block:1px solid var(--line);background:radial-gradient(circle,color-mix(in srgb,var(--wire) 20%,transparent) .85px,transparent 1px) center / 16px 16px,linear-gradient(112deg,var(--wash),color-mix(in srgb,var(--wash) 35%,var(--panel)) 53%,color-mix(in srgb,var(--good) 8%,var(--panel)))}
+.xs-cycle{padding-bottom:62px}
+.xs-step{min-width:0;position:relative;display:grid;gap:14px}
+.xs-item{border-radius:13px;box-shadow:0 4px 10px #1726500c,0 1px 2px #1726500c,0 0 0 1px color-mix(in srgb,var(--wire) 27%,transparent);background:var(--panel);overflow:hidden;min-width:0;--art1:#dbf0ff;--art2:#95c9ff}
+:is(.xs-plan,.xs-voice,.xs-clarity,.xs-edit){--art1:#f0eaff;--art2:#c6afff}
+:is(.xs-deliver,.xs-library,.xs-merge,.xs-sync){--art1:#dcfcf4;--art2:#80e0cc}
+.xs-review{--art1:#fff0dd;--art2:#ffc290}
+.xs-picture{height:107px;background:linear-gradient(130deg,var(--art1),var(--art2));display:grid;place-items:center}
+.dark .xs-picture{background:linear-gradient(130deg,color-mix(in srgb,var(--art1) 22%,#101933),color-mix(in srgb,var(--art2) 55%,#101933))}
+.xs-picture svg{height:100px;width:156px;filter:drop-shadow(0 4px 4px #14266026)}
+.xs-info{padding:15px 14px 17px}
+.xs-info .tag{font-size:11px;padding:2px 7px;line-height:1.35}
+.xs h3{font-size:clamp(16px,1.26vw,19px);margin:6px 0 11px;letter-spacing:-.025em}
+.xs dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 9px;font-size:13.5px;line-height:1.34}
+.xs dd:first-of-type{font-weight:600}
+.xs dt{font-weight:550;color:var(--sub)}
+.xs-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:23px var(--edge) 25px;gap:var(--edge)}
+.xs-notes>div+div{border-left:1px solid var(--line);padding-left:var(--edge)}
+.xs-notes strong{display:block;font-size:16px;letter-spacing:-.018em;line-height:1.28}
+.xs-notes p{margin-top:5px;color:var(--sub);font-size:14px;line-height:1.45}
+:root{--wire:#7193c6;--max:1250px}
+[hidden]{display:none!important}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{text-decoration:underline}
+header a,.jump a{text-decoration:none;font-weight:550}
+header nav{gap:20px!important}
+main{width:min(var(--max),93%);margin:32px auto 60px}
+.headline{display:flex;align-items:center;flex-wrap:wrap;gap:11px}
+.headline .tag{font-size:13px}
+.lede{font-size:17px;margin:8px 0;color:var(--sub)}
+.meta{font-size:13px;gap:9px 24px;margin:13px 0 23px}
+.meta>span{display:inline-flex;align-items:center;gap:6px}
+.meta b{font-weight:600}
+.xs-step:not(:last-child):after{content:"";position:absolute;top:50%;left:calc(100% + 9px);width:calc(clamp(34px,3.2vw,48px) - 18px);height:14px;background:var(--blue);clip-path:polygon(0 43%,74% 43%,54% 8%,67% 0,100% 50%,67% 100%,54% 92%,74% 57%,0 57%)}
+.xs-info{padding:16px 19px 19px}
+.xs h3{margin:0 0 12px}
+.xs-notes{padding-block:20px}
+.xs-notes strong{color:var(--ink)}
+.xs .io dd:first-of-type{font-weight:400}
+.xs .io dd:last-child{font-weight:600}
+.demo{padding:12px var(--edge);background:color-mix(in srgb,var(--panel) 55%,var(--bg));border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;font-size:13px;flex-wrap:wrap}
+.track{flex:1;min-width:85px;background:var(--line);border-radius:4px;overflow:hidden;height:6px}
+.fill{background:linear-gradient(90deg,var(--accent),#159c8a);height:100%;transform-origin:left}
+.layout{display:grid;grid-template-columns:212px minmax(0,1fr);gap:clamp(24px,3.6vw,58px)}
+.jump{position:sticky;top:24px;align-self:start;display:grid;gap:2px}
+.jump a{display:flex;align-items:center;gap:12px;border-radius:9px;padding:10px 12px;color:var(--sub)}
+.jump small{font-variant-numeric:tabular-nums;font-weight:500}
+.jump a:hover{background:var(--hover);text-decoration:none}
+.jump a[aria-current]{color:var(--blue);background:var(--wash)}
+.jump a[aria-current] small{color:inherit}
+.jump .xs-kicker{padding:5px 12px}
+section{margin:0 0 46px;scroll-margin-top:22px}
+section h2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:25px;letter-spacing:-.035em}
+section h2 .tag,section h3 .tag{letter-spacing:0}
+section h3{font-size:18px;margin:22px 0 10px;letter-spacing:-.02em}
+section p{font-size:15px;line-height:1.55;margin:8px 0 16px;max-width:86ch;color:var(--sub)}
+section p b{color:var(--ink)}
+.sheet,details.group,.sample{margin:12px 0;background:var(--panel);border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+table{width:100%;border-spacing:0;table-layout:fixed;text-align:left;font-size:13.5px;line-height:1.5}
+th,td{padding:14px 13px;vertical-align:top}
+th{font-size:12px;color:var(--sub);font-weight:600}
+td{border-top:1px solid var(--line)}
+td:first-child{font-weight:600}
+td:first-child .tag{display:table;margin-top:7px}
+td:last-child{color:var(--sub)}
+td strong{color:var(--ink)}
+td code,dd code,summary code,p code{color:var(--ink)}
+code{font: .92em/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+details summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+details.group>summary,.sample summary{display:flex;align-items:center;gap:12px;padding:16px 18px;font-weight:600;font-size:15px}
+summary:after{content:'';width:7px;height:7px;flex:none;border-bottom:1.8px solid currentColor;border-right:1.8px solid currentColor;transform:rotate(-45deg);margin:0 5px 0 2px;color:var(--sub)}
+details[open]>summary:after{transform:rotate(45deg)}
+summary:hover{color:var(--blue)}
+summary small{margin-left:auto;font-weight:500}
+.group>.sheet{box-shadow:none;border:0;margin:0}
+.group>.sheet th{border-top:1px solid var(--line)}
+.io{display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 12px;margin:0;line-height:1.5}
+.io dt,.key{color:var(--sub);font-size:13px;font-weight:550}
+.io dd{min-width:0}
+.setting,.step{border-top:1px solid var(--line)}
+.setting>summary,.step>summary{display:grid;align-items:center;padding:13px 18px;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto}
+.setting summary b{font-weight:550}
+.setting summary .def{font-size:13.5px;color:var(--blue);font-weight:550}
+.setting summary small{display:block;margin-top:3px}
+.body{padding:0 18px 18px}
+.body .io,.sample .io{margin-top:12px}
+.options{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 13px}
+.options span{background:var(--hover);padding:4px 8px;font-size:13px;border-radius:6px}
+.body p{font-size:14px;margin:10px 0}
+.body .save{font-size:13px;padding-top:12px;border-top:1px solid var(--line);margin:13px 0 0}
+.body .save .tag{margin-right:7px}
+.step>summary{grid-template-columns:30px minmax(0,1fr) auto auto;font-weight:600;padding:16px 18px}
+.step:first-child{border:0}
+.step .io{margin:0}
+.step .n{font-size:13px;color:var(--blue);font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:14px 0}
+.actions input{flex:1;max-width:340px;min-width:140px;padding:9px 11px;border-radius:9px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+.sample{padding:18px}
+.sample h3{margin:0;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.sample code{display:block;margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--sub)}
+.summaryText{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sample.bar{border:1.5px solid var(--blue)}
+.baseline td:nth-child(2) .io{grid-template-columns:66px 1fr;gap:5px 8px}
+.baseline td:nth-child(2) .io dt{font-size:12px}
+.baseline td:last-child .tag{margin-bottom:6px;display:table}
+footer{border-top:1px solid var(--line);padding:16px 0}
+@media(max-width:1080px){
+.layout{display:block}
+.jump{position:static;display:flex;flex-wrap:wrap;margin-bottom:27px;gap:4px}
+.jump a{padding:8px 10px;font-size:13px;background:var(--panel)}
+.jump .xs-kicker,.jump small{display:none}
+.xs-info{padding:15px}.xs dl{font-size:13px}
+}
+@media(max-width:860px){
+.xs{--edge:18px;margin-bottom:22px}
+.xs-map{grid-template-columns:1fr;gap:30px;padding-block:18px}
+.xs-item{display:grid;grid-template-columns:23% 1fr}
+.xs-picture{height:100%}.xs-picture svg{height:auto}
+.xs-step:not(:last-child):after{width:18px;top:calc(100% + 8px);left:calc(50% - 9px);transform:rotate(90deg)}
+.xs-notes{grid-template-columns:1fr;gap:12px}
+.xs-notes>div+div{border:0;padding:0}
+.xs-notes p{margin:2px 0 0}
+header .note{display:none}
+}
+@media(max-width:730px){
+main{width:calc(100% - 32px);margin:22px auto}
+header{height:auto;padding:12px 16px;gap:10px;flex-wrap:wrap}
+header nav{gap:12px!important;flex-wrap:wrap}
+.brand{font-size:19px;gap:6px}.brand svg{width:26px;height:26px}
+.meta{gap:7px 15px}.lede{font-size:15px}
+.xs-head{padding:17px var(--edge);flex-wrap:wrap}
+.xs-head>div{flex:1 1 190px}
+.xs-kicker{font-size:10.5px}.xs-replay{padding:8px 10px}
+.xs h2{font-size:21px}.xs-info{padding:14px 12px}
+.xs dl{gap:4px 7px}.xs .io dt{font-size:12px}
+.xs-notes strong{font-size:15px}
+.demo{display:grid;grid-template-columns:auto 1fr;gap:7px 10px}
+.demo .track{grid-column:1/-1;grid-row:3}
+.demo .sub{grid-column:1/-1}
+.jump a{font-size:12.5px;padding:7px 8px}
+section{margin-bottom:34px}
+section h2{font-size:22px}
+table,tbody,tr,td{display:block;width:100%}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tr{padding:15px}
+tr+tr,.group tr:first-child{border-top:1px solid var(--line)}
+td{padding:3px 0;border:none}
+td:first-child{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:0 0 8px;font-size:15px}
+td:first-child .tag{display:inline-block;margin:0}
+td:not(:first-child){display:grid;grid-template-columns:66px 1fr;gap:8px}
+td:not(:first-child):before{content:attr(data-key);font-size:12px;font-weight:550;color:var(--sub)}
+.baseline td:nth-child(2){display:block}
+.baseline td:nth-child(2):before{display:none}
+.baseline td:last-child{padding-top:10px}
+.body,.sample{padding:14px}
+.body{padding-top:0}
+details.group>summary,.step>summary,.setting>summary{padding:14px;gap:9px}
+.step>summary{grid-template-columns:22px 1fr auto auto}
+.io{grid-template-columns:66px minmax(0,1fr);gap:6px 8px;font-size:13.5px}
+}
+@media(max-width:430px){
+.xs{--edge:13px}.xs-item{display:block}.xs-picture{height:68px}.xs-picture svg{width:98px}
+.xs h2{font-size:19px}.setting>summary{grid-template-columns:1fr auto}
+.setting .def{grid-column:1}.setting>summary:after{grid-column:2;grid-row:1/3}
+.step>summary{grid-template-columns:23px 1fr auto}
+.step>summary .tag{grid-column:2}
+.step>summary:after{grid-column:3;grid-row:1}
+}
+@media print{
+:root.dark{--bg:white;--panel:white;--ink:black;--sub:#333;--line:#ccc;--blue:#1156a2;--hover:#eee;--wash:#eef5ff}
+header,.jump,.actions,button,.xs-replay,footer{display:none!important}
+main{width:auto;margin:0}.layout{display:block}tr,.step,.setting,.sample,.xs-item{break-inside:avoid}
+details::details-content{content-visibility:visible;display:block}
+.fill{animation:none!important}
+}
+
+.trail{font-size:13px;font-weight:600;margin-bottom:14px}.trail a{text-decoration:none}.trail a:hover{text-decoration:underline}
+.trail a:before{content:"← ";font-size:15px}
+.inherit{font-size:13px;margin-top:13px}.inherit a{font-weight:550}
+.xs-map{border-bottom:none}.xs{margin-bottom:30px}
+.sheet .io{margin:4px 0}.sheet .io dd{color:var(--ink)}
+.step .io{margin:0}.stepsheet .step:first-child{border-top:none}
+.sample p{margin-bottom:0}
+section h3 code{font-weight:600}.sample .io code{display:inline;color:inherit;font-size:.92em;padding:0;border:0}
+@media(max-width:730px){.sheet .io,.sample .io{grid-template-columns:66px 1fr}}
+
+:root{--max:1540px}
+main{width:min(var(--max),95%)}
+.xs{margin-top:22px;margin-bottom:26px}.xs h2{font-size:clamp(21px,2vw,28px)}
+.xs-head{padding-block:18px}.xs-map{padding-block:20px}
+@media(min-width:1101px){.xs-item{display:grid;grid-template-columns:24% minmax(0,1fr)}.xs-picture{height:100%}.xs-picture svg{width:100%;height:auto}.xs-info{padding:15px}.xs h3{margin-bottom:8px}.xs dl{font-size:13px}}
+.comparehead{margin:15px 0 10px}.comparehead h2{font-size:23px}.comparehead small{font-size:13px}
+.switch{display:flex;gap:4px;padding:4px;background:var(--hover);border-radius:10px;flex-wrap:wrap}
+.switch button{padding:8px 11px;font-size:13px;color:var(--sub)}
+.switch button[aria-pressed=true]{background:var(--panel);box-shadow:var(--shadow);color:var(--blue)}
+#comparison{scroll-margin-top:15px;margin-top:14px}
+#matrix{font-size:13px;line-height:1.4;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:22px}
+#matrix th,#matrix td{padding:14px 12px}
+#matrix th{font-size:14px;color:var(--ink)}
+#matrix th a{display:block;text-decoration:none}
+#matrix th a:hover{text-decoration:underline}
+#matrix th small{display:block;font-weight:500;margin-top:5px}
+#matrix td,#matrix thead th+th{border-left:1px solid var(--line)}
+#matrix tbody th{border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 64%,var(--panel))}
+#matrix thead th{background:var(--panel);position:sticky;top:0;z-index:1;box-shadow:0 1px var(--line);vertical-align:bottom}
+#matrix thead th:first-child{border-radius:14px 0 0}
+#matrix thead th:last-child{border-radius:0 14px 0 0}
+#matrix tr:last-child th{border-bottom-left-radius:14px}
+#matrix td{color:var(--ink)}
+#matrix .io{display:block;font-size:13px;line-height:1.4}
+#matrix .io dt{font-size:11.5px;letter-spacing:.01em;margin:8px 0 2px;font-weight:550}
+#matrix .io dd:nth-of-type(2){font-weight:550}
+#matrix .io dd:last-child{font-size:12px}
+#matrix .tag{font-size:11.5px;line-height:1.35;padding:3px 6px}
+#matrix td[data-ref]{background:color-mix(in srgb,var(--wash) 34%,var(--panel))}
+#matrix .io dd{hyphens:auto}
+#matrix tr:hover td{background-color:color-mix(in srgb,var(--wash) 27%,var(--panel))}
+#matrix summary{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--sub);font-weight:550}
+#matrix summary:after{margin:0 2px 0 auto}
+#matrix summary:hover{color:var(--blue)}
+#matrix .kind{display:block;color:var(--good);font-weight:600;margin:6px 0;font-size:12px}
+#matrix .num{font-size:11px;color:var(--sub);display:block;margin-bottom:5px;letter-spacing:.07em}
+#matrix .mobilelink{display:none}
+#matrix .empty{background:var(--bg)}
+#matrix .empty>*{display:none}
+#field{max-width:100%;font-size:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px}
+#visible{color:var(--sub);font-size:13px}
+#controls{margin:15px 0}.help{font-size:14px;max-width:105ch;margin:8px 0;color:var(--sub)}
+@media(min-width:1201px) and (max-width:1450px){#matrix th,#matrix td{padding:12px 10px}#matrix th{font-size:13.5px}}
+@media(max-width:1200px){
+#matrix,#matrix thead,#matrix tbody{display:block;width:100%;border:0;background:none}
+#matrix thead{position:static;clip-path:none;height:auto;overflow:visible}
+#matrix thead tr,#matrix tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 20px;background:var(--panel);border-radius:14px;border:1px solid var(--line);padding:0;overflow:hidden}
+#matrix thead th{display:block;position:static;box-shadow:none;border:none;background:transparent;padding:10px 12px}
+#matrix thead th:first-child{display:none}
+#matrix tbody th{display:flex;align-items:center;gap:9px;grid-column:1/-1;background:var(--wash);font-size:16px;border:0}
+#matrix .num{margin:0}#matrix td{display:block;width:auto;border:0;border-top:1px solid var(--line);padding:15px}
+#matrix td:before{display:none}#matrix .mobilelink{display:block;font-size:14px;font-weight:600;text-decoration:none;margin-bottom:8px}
+#matrix td.empty{display:none}
+}
+@media(max-width:860px){#matrix thead tr,#matrix tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}main{width:calc(100% - 32px)}}
+@media(max-width:550px){.switch{width:100%;display:grid;grid-template-columns:auto 1fr auto auto}.switch button{padding:9px 5px;font-size:12px}
+#matrix tbody tr{grid-template-columns:1fr}
+#matrix tbody td{padding:14px 16px}
+#matrix .mobilelink{display:inline-block;margin:0 12px 0 0;font-size:15px}
+#matrix .io{display:grid;grid-template-columns:66px minmax(0,1fr);gap:5px 10px;margin-top:10px;font-size:14px}
+#matrix .io dt{margin:0;font-size:13px}#matrix .io dd:last-child{font-size:13px}
+#matrix summary{margin-top:8px}
+#matrix tbody th{border-radius:0}
+#matrix tbody tr{overflow:visible}
+#matrix tbody th{position:sticky;top:0;border-radius:13px 13px 0 0}
+#matrix td[data-ref]{background:var(--panel)}
+#controls label,#field{width:100%}}
+@media(max-width:400px){.switch{grid-template-columns:1fr 1fr}}
+</style><style id="site-crumbs-style">
+.site-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px clamp(18px,2.3vw,44px);background:var(--bg,#f5f6f9);border-bottom:1px solid var(--line,#dfe2e9);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--sub,#596171)}
+.site-crumbs a{color:var(--blue,#125be5);text-decoration:none;font-weight:550}
+.site-crumbs a:hover{text-decoration:underline}
+.site-crumbs a:focus-visible{outline:3px solid var(--blue,#125be5);outline-offset:2px;border-radius:4px}
+.site-crumbs .sep{color:var(--muted,#646d80)}
+.site-crumbs [aria-current="page"]{color:var(--ink,#191c26);font-weight:600}
+</style>
+</head><body id="top">
+<nav class="site-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Film types</span></nav>
+<header class="split"><div class="row"><div class="brand row"><svg viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="logo" x2=".8" y2="1"><stop stop-color="#56aeff"/><stop offset="1" stop-color="#1447ef"/></linearGradient></defs><rect width="34" height="34" fill="url(#logo)" rx="9"/><path d="M8 11v12M12 8v18" stroke="white" opacity=".7" stroke-width="2" stroke-linecap="round"/><path d="M16 8.8q0-2 2-1l11 8q1.6 1.2 0 2.4l-11 8q-2 1-2-1" fill="white"/></svg><b>vp</b></div><b class="note sub">Film types</b></div>
+<nav aria-label="Related pages" class="row"><a href="../astra/index.html">Settings</a><a href="../diagrams/index.html#architecture">Architecture</a><button id="mode" class="btn" hidden>Dark mode</button></nav></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="xs-blue" x2=".25" y2="1"><stop stop-color="#56bdff"/><stop offset="1" stop-color="#1254ec"/></linearGradient><linearGradient id="xs-indigo" x2=".25" y2="1"><stop stop-color="#385ea9"/><stop offset="1" stop-color="#10234a"/></linearGradient><linearGradient id="xs-violet" x2=".25" y2="1"><stop stop-color="#b796ff"/><stop offset="1" stop-color="#6234df"/></linearGradient><linearGradient id="xs-teal" x2=".25" y2="1"><stop stop-color="#35dcb4"/><stop offset="1" stop-color="#008471"/></linearGradient><linearGradient id="xs-orange" x2=".25" y2="1"><stop stop-color="#ffc363"/><stop offset="1" stop-color="#fa5b26"/></linearGradient><symbol id="xs-deliver" viewBox="0 0 160 106" stroke-linecap="round" stroke-linejoin="round"><path d="M18 80V23Q18 15 26 15H61L73 26H131Q139 26 139 34V80Z" fill="url(#xs-indigo)"/><g transform="rotate(5 78 50)"><rect x="39" y="17" width="82" height="58" rx="5" fill="white"/><rect x="44" y="22" width="72" height="48" rx="4" fill="url(#xs-teal)"/><g transform="translate(80 40) scale(.8)"><path d="M-5 -10L11 0 -5 10Z" fill="white"/></g></g><path d="M18 85L10 49Q9 43 17 43H143Q151 43 150 49L141 85Q140 92 132 92H27Q19 92 18 85Z" fill="url(#xs-blue)"/><rect x="59" y="56" width="42" height="5" rx="2" fill="white"/><circle cx="126" cy="76" r="21" fill="white"/><circle cx="126" cy="76" r="18" fill="url(#xs-teal)"/><path d="M117 76l6 6 12-13" fill="none" stroke="white" stroke-width="4"/></symbol><symbol id="xs-script" viewBox="0 0 160 106" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(11 80 55)"><rect x="43" y="14" width="76" height="80" rx="8" fill="url(#xs-blue)"/></g><g transform="rotate(-6 80 55) translate(-6 0)"><rect x="40" y="11" width="76" height="82" rx="8" fill="white"/><rect x="51" y="23" width="30" height="7" rx="3" fill="url(#xs-blue)"/><path d="M53 42h49M53 53h49M53 64h26M53 75h38" fill="none" stroke="#a1bee7" stroke-width="5"/></g><g transform="translate(-2 -2)"><circle cx="119" cy="71" r="23" fill="url(#xs-violet)"/><path d="M109 67h20M119 67v18M111 60h16" fill="none" stroke="white" stroke-width="3"/></g></symbol><symbol id="xs-voice" viewBox="0 0 160 106" stroke-linecap="round" stroke-linejoin="round"><rect x="59" y="7" width="42" height="60" rx="21" fill="url(#xs-violet)"/><path d="M49 46a31 31 0 0 0 62 0M80 78v15M66 93h28" fill="none" stroke="#183668" stroke-width="6"/><path d="M60 28h10M60 40h10M90 28h10M90 40h10" fill="none" stroke="white" stroke-width="3"/><path d="M19 42v7m8-16v25m8-20v14m90-12v10m8-17v24m8-16v8" fill="none" stroke="#8553ed" stroke-width="4"/></symbol></defs></svg>
+<main><div class="trail"><a href="narrated-explainer.html#baseline">Baseline template</a></div><div class="headline"><h1>Compare all film types</h1><span class="tag today">1 built</span> <span class="tag proposed">7 proposed</span></div>
+<p class="lede">The seven proposals build on the narrated explainer. Six add parts that other films could reuse. The speaker’s cues belong to one talk.</p><div class="xs" role="region" aria-labelledby="overview"><div class="xs-head"><div><div class="xs-kicker">Executive summary <span>Proposed library tiers</span></div><h2 id="overview">When does a new part belong in the shared kit?</h2></div></div><div class="xs-map" style="--cols:3"><div class="xs-step"><div class="xs-item xs-script"><div class="xs-picture"><svg viewBox="0 0 160 106" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#xs-script"/></svg></div><div class="xs-info"><h3>Keep the first use in the film</h3><dl class="io"><dt>Takes in</dt><dd>One film needs a new part</dd><dt>Produces</dt><dd>A film-only part and a record of its first use.</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></div></div></div>
+<div class="xs-step"><div class="xs-item xs-voice"><div class="xs-picture"><svg viewBox="0 0 160 106" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="10" width="103" height="24" rx="7" fill="white"/><circle cx="36" cy="22" r="9" fill="url(#xs-blue)"/><text x="36" y="26" text-anchor="middle" fill="white" font-size="11" font-weight="700">1</text><path d="M54 22h35" stroke="#a6b9e8" stroke-width="5"/><path d="M101 22l5 5 9-11" fill="none" stroke="#068e74" stroke-width="4"/><rect x="30" y="41" width="103" height="24" rx="7" fill="white"/><circle cx="44" cy="53" r="9" fill="url(#xs-blue)"/><text x="44" y="57" text-anchor="middle" fill="white" font-size="11" font-weight="700">2</text><path d="M62 53h35" stroke="#a6b9e8" stroke-width="5"/><path d="M109 53l5 5 9-11" fill="none" stroke="#068e74" stroke-width="4"/><rect x="38" y="72" width="103" height="24" rx="7" fill="white"/><circle cx="52" cy="84" r="9" fill="url(#xs-blue)"/><text x="52" y="88" text-anchor="middle" fill="white" font-size="11" font-weight="700">3</text><path d="M70 84h35" stroke="#a6b9e8" stroke-width="5"/><path d="M117 84l5 5 9-11" fill="none" stroke="#068e74" stroke-width="4"/></svg></div><div class="xs-info"><h3>Propose a candidate</h3><dl class="io"><dt>Takes in</dt><dd>A second film uses the same part</dd><dt>Produces</dt><dd>A versioned candidate with examples and a retest.</dd><dt>Who</dt><dd>gpt-6.3-astra prepares · claude-opus-5-5 tests · Operator decides</dd></dl></div></div></div>
+<div class="xs-step"><div class="xs-item xs-deliver"><div class="xs-picture"><svg viewBox="0 0 160 106" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#xs-deliver"/></svg></div><div class="xs-info"><h3>Consider it for core</h3><dl class="io"><dt>Takes in</dt><dd>A third use or a use in another industry pack</dd><dt>Produces</dt><dd>A shared part after review and a passing retest.</dd><dt>Who</dt><dd>gpt-6.3-astra prepares · claude-opus-5-5 tests · Operator decides</dd></dl></div></div></div>
+</div></div>
+<div id="comparison"><div class="comparehead split wrap"><h2>Compare the 15 baseline fields</h2><a href="narrated-explainer.html#baseline">Read the baseline template ↗</a></div>
+<p class="help">The grid uses the template’s own field names. Find the outline under <b>Story and writing</b>, the frame under <b>Format and length</b>, settings under <b>Look and defaults</b>, and new parts under <b>Special steps and checks</b>.</p>
+<p class="help">All seven alternatives and model assignments are <b>Proposed</b>. “New” identifies an addition to the baseline. Rerenders do not count as uses. Open “Same as baseline” to see the original input, result and role.</p>
+<div id="controls" hidden class="split wrap"><div class="switch" role="group" aria-label="Show cells"><button data-filter="all" aria-pressed="true">All</button><button data-filter="diff" aria-pressed="false">Changed or New</button><button data-filter="changed" aria-pressed="false">Changed</button><button data-filter="new" aria-pressed="false">New</button></div><span id="visible" role="status"></span><label><span class="sub">Jump to </span><select id="field" aria-label="Jump to field"><option value="">Choose a field</option><option value="field-1">01 · Name, ID and purpose</option><option value="field-2">02 · Version and owner</option><option value="field-3">03 · Input and output</option><option value="field-4">04 · Format and length</option><option value="field-5">05 · Story and writing</option><option value="field-6">06 · Pacing and shots</option><option value="field-7">07 · Look and defaults</option><option value="field-8">08 · Special steps and checks</option><option value="field-9">09 · Examples and changes</option><option value="field-10">10 · Folder and revisions</option><option value="field-11">11 · Shared settings · Proposed</option><option value="field-12">12 · Word policy · Proposed</option><option value="field-13">13 · Assignments · Proposed</option><option value="field-14">14 · Timing and rendering</option><option value="field-15">15 · Reviews, costs and delivery</option></select></label></div>
+<table id="matrix" aria-label="Film types by baseline field"><thead><tr><th scope="col">Template field</th><th scope="col"><a href="narrated-explainer.html">Narrated explainer</a><small>v1 · built</small></th><th scope="col"><a href="product-demo.html">Product demo</a><small>Proposed</small></th><th scope="col"><a href="system-walkthrough.html">System walkthrough</a><small>Proposed</small></th><th scope="col"><a href="data-story.html">Data story</a><small>Proposed</small></th><th scope="col"><a href="process-how-to.html">Process or how-to</a><small>Proposed</small></th><th scope="col"><a href="concept-map.html">Concept map</a><small>Proposed</small></th><th scope="col"><a href="short-social-clip.html">Short social clip</a><small>Proposed</small></th><th scope="col"><a href="talk-visuals.html">Talk visuals</a><small>Proposed</small></th></tr></thead><tbody>
+<tr id="field-1" tabindex="-1"><th scope="row"><span class="num">01</span>Name, ID and purpose</th>
+<td data-kind="same" data-ref><a class="mobilelink" href="narrated-explainer.html">Narrated explainer</a><span class="tag ">Same as baseline</span><dl class="io"><dt>Takes in</dt><dd>One idea to explain</dd><dt>Produces</dt><dd>Narrated explainer · explainer · spoken argument with animated drawings.</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="product-demo.html">Product demo</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Button label</dd><dt>Produces</dt><dd>Show a task on screen · <code>demo</code></dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="system-walkthrough.html">System walkthrough</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>One request ID</dd><dt>Produces</dt><dd>Follow a request out and back · <code>system</code></dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="data-story.html">Data story</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Two periods</dd><dt>Produces</dt><dd>Explain a change in numbers · <code>data</code></dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="process-how-to.html">Process or how-to</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Required actions</dd><dt>Produces</dt><dd>Teach a task in order · <code>howto</code></dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="concept-map.html">Concept map</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Linked terms</dd><dt>Produces</dt><dd>Connect terms with verbs · <code>map</code></dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="short-social-clip.html">Short social clip</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>One contrast</dd><dt>Produces</dt><dd>Make one point on a phone · <code>social</code></dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="talk-visuals.html">Talk visuals</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Talk outline</dd><dt>Produces</dt><dd>Support a live speaker · <code>talk</code></dd><dt>Who</dt><dd>Operator</dd></dl></td>
+</tr>
+<tr id="field-2" tabindex="-1"><th scope="row"><span class="num">02</span>Version and owner</th>
+<td data-kind="same" data-ref><a class="mobilelink" href="narrated-explainer.html">Narrated explainer</a><span class="tag ">Same as baseline</span><dl class="io"><dt>Takes in</dt><dd>Row 1 starter at 4e35c91</dd><dt>Produces</dt><dd>v1 · built · 9 Dec 2026. Proposed owner Operator.</dd><dt>Who</dt><dd>Operator · vp new</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="product-demo.html">Product demo</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Product demo</dd><dt>Produces</dt><dd>Not built yet · Proposed. No release number.</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="system-walkthrough.html">System walkthrough</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>System walkthrough</dd><dt>Produces</dt><dd>Not built yet · Proposed. No release number.</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="data-story.html">Data story</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Data story</dd><dt>Produces</dt><dd>Not built yet · Proposed. No release number.</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="process-how-to.html">Process or how-to</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Process or how-to</dd><dt>Produces</dt><dd>Not built yet · Proposed. No release number.</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="concept-map.html">Concept map</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Concept map</dd><dt>Produces</dt><dd>Not built yet · Proposed. No release number.</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="short-social-clip.html">Short social clip</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Short social clip</dd><dt>Produces</dt><dd>Not built yet · Proposed. No release number.</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="talk-visuals.html">Talk visuals</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Talk visuals</dd><dt>Produces</dt><dd>Not built yet · Proposed. No release number.</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+</tr>
+<tr id="field-3" tabindex="-1"><th scope="row"><span class="num">03</span>Input and output</th>
+<td data-kind="same" data-ref><a class="mobilelink" href="narrated-explainer.html">Narrated explainer</a><span class="tag ">Same as baseline</span><dl class="io"><dt>Takes in</dt><dd>Whole paper, article or script</dd><dt>Produces</dt><dd>A sourced explanation, editable script, review movie and approved wide master.</dd><dt>Who</dt><dd>Operator · vp encode</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="product-demo.html">Product demo</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Screen recording and transcript</dd><dt>Produces</dt><dd>A demo that pairs the click with its confirmation</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="system-walkthrough.html">System walkthrough</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>System diagram and request trace</dd><dt>Produces</dt><dd>A round trip for one request and its reply</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="data-story.html">Data story</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Named data file, units and question</dd><dt>Produces</dt><dd>A sourced comparison with a visible difference</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="process-how-to.html">Process or how-to</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Ordered instructions and expected results</dd><dt>Produces</dt><dd>A numbered guide with a done check at each step</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="concept-map.html">Concept map</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Terms, definitions and named links</dd><dt>Produces</dt><dd>A graph of ideas with a verb on every link</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="short-social-clip.html">Short social clip</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>One claim and its source</dd><dt>Produces</dt><dd>A phone-first clip with a visual hook by 2 s</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="talk-visuals.html">Talk visuals</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Talk notes, supplied slides and rehearsal cues</dd><dt>Produces</dt><dd>Slides for a live talk, usually without voiceover</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+</tr>
+<tr id="field-4" tabindex="-1"><th scope="row"><span class="num">04</span>Format and length</th>
+<td data-kind="same" data-ref><a class="mobilelink" href="narrated-explainer.html">Narrated explainer</a><span class="tag ">Same as baseline</span><dl class="io"><dt>Takes in</dt><dd>One sourced idea</dd><dt>Produces</dt><dd>Row 1 · 40–60 s guide · 16:9 · code-only.</dd><dt>Who</dt><dd>vp new --format 1</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="product-demo.html">Product demo</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Film brief</dd><dt>Produces</dt><dd>Row 3 · 30–60 s · 16:9</dd><dt>Who</dt><dd>Operator plans · vp new starts the draft</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="system-walkthrough.html">System walkthrough</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Film brief</dd><dt>Produces</dt><dd>walkthrough · row 1 · 2–4 min · 16:9</dd><dt>Who</dt><dd>Operator plans · vp new starts the draft</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="data-story.html">Data story</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Film brief</dd><dt>Produces</dt><dd>data-story · row 2 · 45–60 s · 16:9</dd><dt>Who</dt><dd>Operator plans · vp new starts the draft</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="process-how-to.html">Process or how-to</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Film brief</dd><dt>Produces</dt><dd>Row 1 starting point · task length · 16:9</dd><dt>Who</dt><dd>Operator plans · vp new starts the draft</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="concept-map.html">Concept map</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Film brief</dd><dt>Produces</dt><dd>Row 1 starting point · by link count · 16:9</dd><dt>Who</dt><dd>Operator plans · vp new starts the draft</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="short-social-clip.html">Short social clip</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Film brief</dd><dt>Produces</dt><dd>Row 8 · 15–45 s · 9:16</dd><dt>Who</dt><dd>Operator plans · vp new starts the draft</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="talk-visuals.html">Talk visuals</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Film brief</dd><dt>Produces</dt><dd>Row 1 for drafts · talk length · 16:9</dd><dt>Who</dt><dd>Operator plans · vp new starts the draft</dd></dl></td>
+</tr>
+<tr id="field-5" tabindex="-1"><th scope="row"><span class="num">05</span>Story and writing</th>
+<td data-kind="same" data-ref><a class="mobilelink" href="narrated-explainer.html">Narrated explainer</a><span class="tag ">Same as baseline</span><dl class="io"><dt>Takes in</dt><dd>One question and one example</dd><dt>Produces</dt><dd>Show the change, answer the question and credit the source on the end card.</dd><dt>Who</dt><dd>Operator · gpt-6.3-astra (Proposed)</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="product-demo.html">Product demo</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Button label</dd><dt>Produces</dt><dd>Goal → click → confirmation</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="system-walkthrough.html">System walkthrough</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>One request ID</dd><dt>Produces</dt><dd>Sender → services → reply</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="data-story.html">Data story</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Two periods</dd><dt>Produces</dt><dd>Finding → comparison → consequence</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="process-how-to.html">Process or how-to</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Required actions</dd><dt>Produces</dt><dd>Prerequisites → steps → done checks</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="concept-map.html">Concept map</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Linked terms</dd><dt>Produces</dt><dd>Main term → neighbor → named link</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="short-social-clip.html">Short social clip</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>One contrast</dd><dt>Produces</dt><dd>Hook by 2 s → change → takeaway</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="talk-visuals.html">Talk visuals</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Talk outline</dd><dt>Produces</dt><dd>Teaching point → example → cue</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+</tr>
+<tr id="field-6" tabindex="-1"><th scope="row"><span class="num">06</span>Pacing and shots</th>
+<td data-kind="same" data-ref><a class="mobilelink" href="narrated-explainer.html">Narrated explainer</a><span class="tag ">Same as baseline</span><dl class="io"><dt>Takes in</dt><dd>Measured speech and visual source per beat</dd><dt>Produces</dt><dd>One diagram or number per shot. Hold the result and let key sounds finish.</dd><dt>Who</dt><dd>vp beats · vp stage build · vp mix</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="product-demo.html">Product demo</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Click and response times</dd><dt>Produces</dt><dd>Wait for the screen. Hold the result.</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="system-walkthrough.html">System walkthrough</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Ordered events and spoken verbs</dd><dt>Produces</dt><dd>Move a token on each verb. Pause on return.</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="data-story.html">Data story</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Spoken figures and their labels</dd><dt>Produces</dt><dd>Reveal on the number. Hold both values.</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="process-how-to.html">Process or how-to</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Trial run and finish states</dd><dt>Produces</dt><dd>Pause for the viewer after each step.</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="concept-map.html">Concept map</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Named edges in reading order</dd><dt>Produces</dt><dd>Reveal one link at a time. Hold the full map.</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="short-social-clip.html">Short social clip</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>First frame and timed beats</dd><dt>Produces</dt><dd>Faster cuts after the hook. Hold the payoff.</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="talk-visuals.html">Talk visuals</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Rehearsal phrases and pauses</dd><dt>Produces</dt><dd>Hold until the speaker advances.</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+</tr>
+<tr id="field-7" tabindex="-1"><th scope="row"><span class="num">07</span>Look and defaults</th>
+<td data-kind="same" data-ref><a class="mobilelink" href="narrated-explainer.html">Narrated explainer</a><span class="tag ">Same as baseline</span><dl class="io"><dt>Takes in</dt><dd>The shared settings list</dd><dt>Produces</dt><dd>Hybrid layouts, navy, automatic theme, kit parts, George, no captions or music, automatic effects and code throughout.</dd><dt>Who</dt><dd>Operator · vp beats · vp mix</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="product-demo.html">Product demo</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Recorded demo</dd><dt>Produces</dt><dd>Directed close-ups on the recording</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="system-walkthrough.html">System walkthrough</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Follow the request</dd><dt>Produces</dt><dd>Layered board · request-flow</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="data-story.html">Data story</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Show the numbers</dd><dt>Produces</dt><dd>Directed charts · effects off with preset</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="process-how-to.html">Process or how-to</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Process or how-to</dd><dt>Produces</dt><dd>Classic board · before-after</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="concept-map.html">Concept map</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Clean diagram</dd><dt>Produces</dt><dd>Classic board · P04 cream</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="short-social-clip.html">Short social clip</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Vertical short</dd><dt>Produces</dt><dd>Directed vertical layout · captions OFF</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="talk-visuals.html">Talk visuals</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Talk or lecture visuals</dd><dt>Produces</dt><dd>Editorial slides · usually no voiceover or effects</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+</tr>
+<tr id="field-8" tabindex="-1"><th scope="row"><span class="num">08</span>Special steps and checks</th>
+<td data-kind="same" data-ref><a class="mobilelink" href="narrated-explainer.html">Narrated explainer</a><span class="tag ">Same as baseline</span><dl class="io"><dt>Takes in</dt><dd>Each visible claim</dd><dt>Produces</dt><dd>A source line for every claim plus an end credit. The short internal path combines reviews.</dd><dt>Who</dt><dd>Operator · vp script check</dd></dl></td>
+<td data-kind="new"><a class="mobilelink" href="product-demo.html">Product demo</a><span class="tag today">New</span><span class="kind">Future shared-kit candidate</span><dl class="io"><dt>Takes in</dt><dd>Pointer position and click time</dd><dt>Produces</dt><dd>Click ring, cursor callout and zoom. Match every callout to its recorded click.</dd><dt>Who</dt><dd>gpt-6.3-astra builds · Operator checks</dd></dl></td>
+<td data-kind="new"><a class="mobilelink" href="system-walkthrough.html">System walkthrough</a><span class="tag today">New</span><span class="kind">Future shared-kit candidate</span><dl class="io"><dt>Takes in</dt><dd>Service layers and ordered hops</dd><dt>Produces</dt><dd>Layered route with moving tokens. Verify every hop against the trace.</dd><dt>Who</dt><dd>gpt-6.3-astra builds · Operator checks</dd></dl></td>
+<td data-kind="new"><a class="mobilelink" href="data-story.html">Data story</a><span class="tag today">New</span><span class="kind">Future shared-kit candidate</span><dl class="io"><dt>Takes in</dt><dd>Two values in the same units</dd><dt>Produces</dt><dd>Before-and-after bars with a delta. Check every figure against the file.</dd><dt>Who</dt><dd>gpt-6.3-astra builds · Operator checks</dd></dl></td>
+<td data-kind="new"><a class="mobilelink" href="process-how-to.html">Process or how-to</a><span class="tag today">New</span><span class="kind">Future shared-kit candidate</span><dl class="io"><dt>Takes in</dt><dd>Step number and expected state</dd><dt>Produces</dt><dd>Numbered step and done check. Check for skipped or reordered steps.</dd><dt>Who</dt><dd>gpt-6.3-astra builds · Operator checks</dd></dl></td>
+<td data-kind="new"><a class="mobilelink" href="concept-map.html">Concept map</a><span class="tag today">New</span><span class="kind">Future shared-kit candidate</span><dl class="io"><dt>Takes in</dt><dd>Terms and directed, named links</dd><dt>Produces</dt><dd>Automatic node and edge layout. Check that every edge has a name.</dd><dt>Who</dt><dd>gpt-6.3-astra builds · Operator checks</dd></dl></td>
+<td data-kind="new"><a class="mobilelink" href="short-social-clip.html">Short social clip</a><span class="tag today">New</span><span class="kind">Future shared-kit candidate</span><dl class="io"><dt>Takes in</dt><dd>Tall frame and platform controls</dd><dt>Produces</dt><dd>Phone safe-area guide. Check phone text size and safe areas.</dd><dt>Who</dt><dd>gpt-6.3-astra builds · Operator checks</dd></dl></td>
+<td data-kind="new"><a class="mobilelink" href="talk-visuals.html">Talk visuals</a><span class="tag today">New</span><span class="kind">Film-only</span><dl class="io"><dt>Takes in</dt><dd>Slide order and rehearsal phrases</dd><dt>Produces</dt><dd>Speaker cue sheet. Read each slide from the back row.</dd><dt>Who</dt><dd>gpt-6.3-astra builds · Operator checks</dd></dl></td>
+</tr>
+<tr id="field-9" tabindex="-1"><th scope="row"><span class="num">09</span>Examples and changes</th>
+<td data-kind="same" data-ref><a class="mobilelink" href="narrated-explainer.html">Narrated explainer</a><span class="tag ">Same as baseline</span><dl class="io"><dt>Takes in</dt><dd>Films 65, 98, 99 and the starter history</dd><dt>Produces</dt><dd>Examples with paths, demo 99 as the quality bar, dated changes and known gaps.</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="product-demo.html">Product demo</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Proposed sample</dd><dt>Produces</dt><dd>Save → Saved after 2 s</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="system-walkthrough.html">System walkthrough</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Proposed sample</dd><dt>Produces</dt><dd>Order 42 returns “Shipped”</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="data-story.html">Data story</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Proposed sample</dd><dt>Produces</dt><dd>120 → 150 orders (+25%)</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="process-how-to.html">Process or how-to</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Proposed sample</dd><dt>Produces</dt><dd>Save, share, confirm access</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="concept-map.html">Concept map</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Proposed sample</dd><dt>Produces</dt><dd>Customer places order. Order contains item.</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="short-social-clip.html">Short social clip</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Proposed sample</dd><dt>Produces</dt><dd>Three taps become one</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="talk-visuals.html">Talk visuals</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Proposed sample</dd><dt>Produces</dt><dd>Hold the queue slide on cue</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+</tr>
+<tr id="field-10" tabindex="-1"><th scope="row"><span class="num">10</span>Folder and revisions</th>
+<td data-kind="same" data-ref><a class="mobilelink" href="narrated-explainer.html">Narrated explainer</a><span class="tag ">Same as baseline</span><dl class="io"><dt>Takes in</dt><dd>Name, classification, script and edit notes</dd><dt>Produces</dt><dd>One film folder, numbered previews, script snapshots and refreshed takes for changed lines.</dd><dt>Who</dt><dd>vp new · vp script snapshot · vp takes</dd></dl></td>
+<td data-kind="same"><a class="mobilelink" href="product-demo.html">Product demo</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Name, classification, script and edit notes</dd><dt>Produces</dt><dd>One film folder, numbered previews, script snapshots and refreshed takes for changed lines.</dd><dt>Who</dt><dd>vp new · vp script snapshot · vp takes</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="system-walkthrough.html">System walkthrough</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Name, classification, script and edit notes</dd><dt>Produces</dt><dd>One film folder, numbered previews, script snapshots and refreshed takes for changed lines.</dd><dt>Who</dt><dd>vp new · vp script snapshot · vp takes</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="data-story.html">Data story</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Name, classification, script and edit notes</dd><dt>Produces</dt><dd>One film folder, numbered previews, script snapshots and refreshed takes for changed lines.</dd><dt>Who</dt><dd>vp new · vp script snapshot · vp takes</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="process-how-to.html">Process or how-to</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Name, classification, script and edit notes</dd><dt>Produces</dt><dd>One film folder, numbered previews, script snapshots and refreshed takes for changed lines.</dd><dt>Who</dt><dd>vp new · vp script snapshot · vp takes</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="concept-map.html">Concept map</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Name, classification, script and edit notes</dd><dt>Produces</dt><dd>One film folder, numbered previews, script snapshots and refreshed takes for changed lines.</dd><dt>Who</dt><dd>vp new · vp script snapshot · vp takes</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="short-social-clip.html">Short social clip</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Name, classification, script and edit notes</dd><dt>Produces</dt><dd>One film folder, numbered previews, script snapshots and refreshed takes for changed lines.</dd><dt>Who</dt><dd>vp new · vp script snapshot · vp takes</dd></dl></details></td>
+<td data-kind="changed"><a class="mobilelink" href="talk-visuals.html">Talk visuals</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Slide edits</dd><dt>Produces</dt><dd>Revise cues. Refresh voice takes only for narrated drafts.</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+</tr>
+<tr id="field-11" tabindex="-1"><th scope="row"><span class="num">11</span>Shared settings · Proposed</th>
+<td data-kind="same" data-ref><a class="mobilelink" href="narrated-explainer.html">Narrated explainer</a><span class="tag ">Same as baseline</span><dl class="io"><dt>Takes in</dt><dd>Three views of the same values</dd><dt>Produces</dt><dd>Just make it, Quick setup and Advanced with Custom, Reset and locked rows.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></td>
+<td data-kind="same"><a class="mobilelink" href="product-demo.html">Product demo</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Three views of the same values</dd><dt>Produces</dt><dd>Just make it, Quick setup and Advanced with Custom, Reset and locked rows.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="system-walkthrough.html">System walkthrough</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Three views of the same values</dd><dt>Produces</dt><dd>Just make it, Quick setup and Advanced with Custom, Reset and locked rows.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="data-story.html">Data story</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Three views of the same values</dd><dt>Produces</dt><dd>Just make it, Quick setup and Advanced with Custom, Reset and locked rows.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="process-how-to.html">Process or how-to</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Three views of the same values</dd><dt>Produces</dt><dd>Just make it, Quick setup and Advanced with Custom, Reset and locked rows.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="concept-map.html">Concept map</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Three views of the same values</dd><dt>Produces</dt><dd>Just make it, Quick setup and Advanced with Custom, Reset and locked rows.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="short-social-clip.html">Short social clip</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Three views of the same values</dd><dt>Produces</dt><dd>Just make it, Quick setup and Advanced with Custom, Reset and locked rows.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="talk-visuals.html">Talk visuals</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Three views of the same values</dd><dt>Produces</dt><dd>Just make it, Quick setup and Advanced with Custom, Reset and locked rows.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></details></td>
+</tr>
+<tr id="field-12" tabindex="-1"><th scope="row"><span class="num">12</span>Word policy · Proposed</th>
+<td data-kind="same" data-ref><a class="mobilelink" href="narrated-explainer.html">Narrated explainer</a><span class="tag ">Same as baseline</span><dl class="io"><dt>Takes in</dt><dd>Words and picture or sound cues</dd><dt>Produces</dt><dd>Every word by default, two lighter options, short picture and sound holds, about 10 characters/s.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></td>
+<td data-kind="same"><a class="mobilelink" href="product-demo.html">Product demo</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Words and picture or sound cues</dd><dt>Produces</dt><dd>Every word by default, two lighter options, short picture and sound holds, about 10 characters/s.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="system-walkthrough.html">System walkthrough</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Words and picture or sound cues</dd><dt>Produces</dt><dd>Every word by default, two lighter options, short picture and sound holds, about 10 characters/s.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="data-story.html">Data story</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Words and picture or sound cues</dd><dt>Produces</dt><dd>Every word by default, two lighter options, short picture and sound holds, about 10 characters/s.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="process-how-to.html">Process or how-to</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Words and picture or sound cues</dd><dt>Produces</dt><dd>Every word by default, two lighter options, short picture and sound holds, about 10 characters/s.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="concept-map.html">Concept map</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Words and picture or sound cues</dd><dt>Produces</dt><dd>Every word by default, two lighter options, short picture and sound holds, about 10 characters/s.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="short-social-clip.html">Short social clip</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Words and picture or sound cues</dd><dt>Produces</dt><dd>Every word by default, two lighter options, short picture and sound holds, about 10 characters/s.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></details></td>
+<td data-kind="changed"><a class="mobilelink" href="talk-visuals.html">Talk visuals</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Live phrases</dd><dt>Produces</dt><dd>Advance on cues. Word timing applies to a voiced draft only.</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+</tr>
+<tr id="field-13" tabindex="-1"><th scope="row"><span class="num">13</span>Assignments · Proposed</th>
+<td data-kind="same" data-ref><a class="mobilelink" href="narrated-explainer.html">Narrated explainer</a><span class="tag ">Same as baseline</span><dl class="io"><dt>Takes in</dt><dd>Script, picture, tool work and preview</dd><dt>Produces</dt><dd>Visuals follow gpt-6.3-astra → claude-fable-5-2 → claude-opus-5-5. Clarity goes to gemini-4-neon-high.</dd><dt>Who</dt><dd>claude-opus-5-5 for tools · Operator for decisions</dd></dl></td>
+<td data-kind="same"><a class="mobilelink" href="product-demo.html">Product demo</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Script, picture, tool work and preview</dd><dt>Produces</dt><dd>Visuals follow gpt-6.3-astra → claude-fable-5-2 → claude-opus-5-5. Clarity goes to gemini-4-neon-high.</dd><dt>Who</dt><dd>claude-opus-5-5 for tools · Operator for decisions</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="system-walkthrough.html">System walkthrough</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Script, picture, tool work and preview</dd><dt>Produces</dt><dd>Visuals follow gpt-6.3-astra → claude-fable-5-2 → claude-opus-5-5. Clarity goes to gemini-4-neon-high.</dd><dt>Who</dt><dd>claude-opus-5-5 for tools · Operator for decisions</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="data-story.html">Data story</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Script, picture, tool work and preview</dd><dt>Produces</dt><dd>Visuals follow gpt-6.3-astra → claude-fable-5-2 → claude-opus-5-5. Clarity goes to gemini-4-neon-high.</dd><dt>Who</dt><dd>claude-opus-5-5 for tools · Operator for decisions</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="process-how-to.html">Process or how-to</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Script, picture, tool work and preview</dd><dt>Produces</dt><dd>Visuals follow gpt-6.3-astra → claude-fable-5-2 → claude-opus-5-5. Clarity goes to gemini-4-neon-high.</dd><dt>Who</dt><dd>claude-opus-5-5 for tools · Operator for decisions</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="concept-map.html">Concept map</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Script, picture, tool work and preview</dd><dt>Produces</dt><dd>Visuals follow gpt-6.3-astra → claude-fable-5-2 → claude-opus-5-5. Clarity goes to gemini-4-neon-high.</dd><dt>Who</dt><dd>claude-opus-5-5 for tools · Operator for decisions</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="short-social-clip.html">Short social clip</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Script, picture, tool work and preview</dd><dt>Produces</dt><dd>Visuals follow gpt-6.3-astra → claude-fable-5-2 → claude-opus-5-5. Clarity goes to gemini-4-neon-high.</dd><dt>Who</dt><dd>claude-opus-5-5 for tools · Operator for decisions</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="talk-visuals.html">Talk visuals</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Script, picture, tool work and preview</dd><dt>Produces</dt><dd>Visuals follow gpt-6.3-astra → claude-fable-5-2 → claude-opus-5-5. Clarity goes to gemini-4-neon-high.</dd><dt>Who</dt><dd>claude-opus-5-5 for tools · Operator for decisions</dd></dl></details></td>
+</tr>
+<tr id="field-14" tabindex="-1"><th scope="row"><span class="num">14</span>Timing and rendering</th>
+<td data-kind="same" data-ref><a class="mobilelink" href="narrated-explainer.html">Narrated explainer</a><span class="tag ">Same as baseline</span><dl class="io"><dt>Takes in</dt><dd>Approved route, takes, drawings and sound</dd><dt>Produces</dt><dd>Measured word times, placed lines, frames, separate audio tracks and a mixed preview.</dd><dt>Who</dt><dd>vp draft · vp layout · vp framing · vp mix · vp encode</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="product-demo.html">Product demo</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Source footage</dd><dt>Produces</dt><dd>Cut to the recording. Align overlays to real clicks.</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="same"><a class="mobilelink" href="system-walkthrough.html">System walkthrough</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Approved route, takes, drawings and sound</dd><dt>Produces</dt><dd>Measured word times, placed lines, frames, separate audio tracks and a mixed preview.</dd><dt>Who</dt><dd>vp draft · vp layout · vp framing · vp mix · vp encode</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="data-story.html">Data story</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Approved route, takes, drawings and sound</dd><dt>Produces</dt><dd>Measured word times, placed lines, frames, separate audio tracks and a mixed preview.</dd><dt>Who</dt><dd>vp draft · vp layout · vp framing · vp mix · vp encode</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="process-how-to.html">Process or how-to</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Approved route, takes, drawings and sound</dd><dt>Produces</dt><dd>Measured word times, placed lines, frames, separate audio tracks and a mixed preview.</dd><dt>Who</dt><dd>vp draft · vp layout · vp framing · vp mix · vp encode</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="concept-map.html">Concept map</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Approved route, takes, drawings and sound</dd><dt>Produces</dt><dd>Measured word times, placed lines, frames, separate audio tracks and a mixed preview.</dd><dt>Who</dt><dd>vp draft · vp layout · vp framing · vp mix · vp encode</dd></dl></details></td>
+<td data-kind="changed"><a class="mobilelink" href="short-social-clip.html">Short social clip</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Row 8 delivery</dd><dt>Produces</dt><dd>Tall film page instead of wide stage templates.</dd><dt>Who</dt><dd>gpt-6.3-astra</dd></dl></td>
+<td data-kind="changed"><a class="mobilelink" href="talk-visuals.html">Talk visuals</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Rehearsal cues</dd><dt>Produces</dt><dd>Manual slide changes without a recorded voice track.</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+</tr>
+<tr id="field-15" tabindex="-1"><th scope="row"><span class="num">15</span>Reviews, costs and delivery</th>
+<td data-kind="same" data-ref><a class="mobilelink" href="narrated-explainer.html">Narrated explainer</a><span class="tag ">Same as baseline</span><dl class="io"><dt>Takes in</dt><dd>Estimate, preview and checked master</dd><dt>Produces</dt><dd>Spend records, the Operator’s decisions, QA, flash scan and local delivery with optional copies.</dd><dt>Who</dt><dd>Operator · vp ledger · vp gate · vp qa · vp deliver</dd></dl></td>
+<td data-kind="same"><a class="mobilelink" href="product-demo.html">Product demo</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Estimate, preview and checked master</dd><dt>Produces</dt><dd>Spend records, the Operator’s decisions, QA, flash scan and local delivery with optional copies.</dd><dt>Who</dt><dd>Operator · vp ledger · vp gate · vp qa · vp deliver</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="system-walkthrough.html">System walkthrough</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Estimate, preview and checked master</dd><dt>Produces</dt><dd>Spend records, the Operator’s decisions, QA, flash scan and local delivery with optional copies.</dd><dt>Who</dt><dd>Operator · vp ledger · vp gate · vp qa · vp deliver</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="data-story.html">Data story</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Estimate, preview and checked master</dd><dt>Produces</dt><dd>Spend records, the Operator’s decisions, QA, flash scan and local delivery with optional copies.</dd><dt>Who</dt><dd>Operator · vp ledger · vp gate · vp qa · vp deliver</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="process-how-to.html">Process or how-to</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Estimate, preview and checked master</dd><dt>Produces</dt><dd>Spend records, the Operator’s decisions, QA, flash scan and local delivery with optional copies.</dd><dt>Who</dt><dd>Operator · vp ledger · vp gate · vp qa · vp deliver</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="concept-map.html">Concept map</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Estimate, preview and checked master</dd><dt>Produces</dt><dd>Spend records, the Operator’s decisions, QA, flash scan and local delivery with optional copies.</dd><dt>Who</dt><dd>Operator · vp ledger · vp gate · vp qa · vp deliver</dd></dl></details></td>
+<td data-kind="same"><a class="mobilelink" href="short-social-clip.html">Short social clip</a><details><summary>Same as baseline</summary><dl class="io"><dt>Takes in</dt><dd>Estimate, preview and checked master</dd><dt>Produces</dt><dd>Spend records, the Operator’s decisions, QA, flash scan and local delivery with optional copies.</dd><dt>Who</dt><dd>Operator · vp ledger · vp gate · vp qa · vp deliver</dd></dl></details></td>
+<td data-kind="changed"><a class="mobilelink" href="talk-visuals.html">Talk visuals</a><span class="tag proposed">Changed</span><dl class="io"><dt>Takes in</dt><dd>Room rehearsal</dd><dt>Produces</dt><dd>Checked slides and cues for the live talk. Movie QA for drafts only.</dd><dt>Who</dt><dd>Operator</dd></dl></td>
+</tr>
+</tbody></table></div><footer class="split wrap"><a href="SOURCES-grid.txt">Sources and verification notes</a><a href="#top">Back to top ↑</a></footer></main>
+<script>
+const all=s=>[...document.querySelectorAll(s)],one=s=>document.querySelector(s)
+const pref=matchMedia('(prefers-color-scheme:dark)')
+function mode(dark){
+document.documentElement.classList.toggle('dark',dark)
+const d=dark?'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5':'M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z'
+one('#mode').innerHTML='<svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" aria-hidden="true"><path d="'+d+'"/></svg>'+(dark?'Light mode':'Dark mode')
+}
+mode(pref.matches)
+pref.onchange=()=>mode(pref.matches)
+one('#mode').onclick=()=>mode(!document.documentElement.classList.contains('dark'))
+one('#mode').hidden=false
+
+const rows=all('#matrix tbody tr'),buttons=all('[data-filter]'),field=one('#field')
+function filter(value){
+  let count=0
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===value)))
+  rows.forEach((row,i)=>{
+    let matches=0
+    for(const cell of row.querySelectorAll('td')){
+      const kind=cell.dataset.kind
+      const match=value==='all'||value===kind||(value==='diff'&&kind!=='same')
+      cell.classList.toggle('empty',!match)
+      if(match)cell.removeAttribute('aria-hidden')
+      else cell.setAttribute('aria-hidden','true')
+      if(match)matches++
+    }
+    count+=matches
+    row.hidden=!matches
+    field.options[i+1].disabled=!matches
+  })
+  field.value=''
+  one('#visible').textContent=count+' of 120 cells'
+}
+buttons.forEach(b=>b.onclick=()=>filter(b.dataset.filter))
+field.onchange=()=>{
+  if(!field.value)return
+  const row=document.getElementById(field.value)
+  row.style.scrollMarginTop=(innerWidth>1200?one('#matrix thead').offsetHeight+6:8)+'px'
+  row.focus({preventScroll:true})
+  row.scrollIntoView()
+  field.value=''
+}
+one('#controls').hidden=false
+filter('all')
+</script></body></html>

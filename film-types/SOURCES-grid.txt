@@ -1,0 +1,87 @@
+Film types comparison and seven proposals · 13 Dec 2026
+
+Scope
+The baseline is narrated-explainer-before-grid.html. The live narrated-explainer.html
+adds one “Compare all film types” link. Its historical claims and examples are
+carried from the baseline, with the original references in SOURCES.txt. They were
+not independently replayed or dated again for this comparison.
+
+Design sources, relative to this pack
+• film-types/narrated-explainer-before-grid.html, lines 10–265, 615–716 and 716–788.
+  Layout, overview styling, nine section names, baseline table and theme behavior.
+  The 15 exact labels at lines 698–712 are the grid rows. Row 3 covers inputs
+  and outputs, 4 covers frame and duration, 5 the outline, 6 pacing, 7 the look
+  and preset, 8 the added parts, steps and checks, 9 the examples, 2 the status.
+  Rows 10–15 cover shared behavior and exceptions. The reference column shows
+  “Same as baseline” with the original values. Other inherited cells disclose them.
+• content/settings-ui.json, lines 2–35, 109–386, 1347–1753 and 3072–3285.
+  Film cards, settings rules, complete saved setups, proposed model IDs and
+  workflow roles. The seven details use the card IDs demo, system, data, howto,
+  map, social and talk. Each saved setup was compared with Narrated explainer.
+  Show the numbers turns effects off even though the data card alone does not.
+  Talk or lecture visuals uses George. The requested live version typically
+  has no voiceover, so the saved setup is described as a rehearsal option.
+• content/design-pack.json, lines 2149–2175. Proposed film-only, candidate and
+  core tiers. Count distinct films. A different industry pack can qualify a
+  part for core even on use two. Promotion requires a decision and retest.
+• The current brief defines all seven proposals, the 15–45 s social target,
+  captions OFF unless changed by the Operator, the open large-caption question,
+  and the live talk exception. It also requests the additional human checks.
+  The six possible shared parts and one film-specific cue sheet are design
+  judgments. No usage counts, promotion decisions or approved releases are implied.
+
+Read-only toolkit sources, relative to ~/Code/Projects/video-production
+The local main ref read b9d7a3bd1cbb3a4812041dff16018683df8103fd. These
+observations refer to files on disk. Working-tree equivalence was not tested.
+Guide below means .agents/skills/video-production/formats.md.
+
+• vp/cli.py, lines 21–35, 257–278 and 374–395. Command names, film argument,
+  format, tier and classification. vp abbreviates python3.14 -m vp.
+• vp/formats.py, lines 15–36, vp/scaffold.py, lines 16–33 and 45–89,
+  templates/film/script.json and templates/film/shots.json. Row numbers, named
+  presets, folder contents, default voice, captions and delivery selection.
+  A valid starter does not implement the complete proposed film type.
+• Guide, lines 3–38 and 51–60. Planning lengths, wide and tall recording
+  routes, data attribution, recording overlays and the two named story presets.
+  Row 3 fits a recorded demo. Row 7 addresses a different product story.
+  No dedicated how-to, concept-map or live-slide choice in vp/formats.py.
+• vp/beats.py, lines 1–16, 751–774, 1018–1025 and 1076–1080, plus
+  library/patterns.json, lines 6, 24 and 78. Look families and initial patterns
+  before-after, request-flow and martini-glass-brief. Seeding an editable
+  outline does not validate data, procedure steps or a request path.
+• templates/film/film.js, lines 1–22. Title, image and timed zoom.
+  docs/ACTORS.md, lines 17–37, 327–331 and 368–377, plus templates/actors/
+  sequence.js, api-gateway.js, service.js and map-node.js. Existing drawings
+  and zoom-map recipe. templates/actors/themes.css, lines 65–66, P04 cream.
+  docs/RENDERKIT.md, line 17, registry concept map. templates/actors/dashboard.js,
+  lines 1–4 and 19–24, metric and value display. These references identify
+  starting parts only. No general graph solver or chart verification is claimed.
+• Guide, lines 22 and 68–75. Row 8 suggests 20–57 s, a hook by 2 s and an
+  older burned-in caption offer. RULES.md, lines 23–25, 139–143 and 157–159,
+  plus vp/scaffold.py, lines 70–84, control new film defaults. Keep captions
+  off and preserve the entire source. Whole-kit films need an explicit off
+  choice as described in content/settings-ui.json, lines 24–34.
+• vp/delivery.py, lines 1–16, vp/stage2.py, lines 544–550, and vp/scaffold.py,
+  lines 16–33. The tall starter supports 1080×1920 at 30 fps. Standard stage
+  templates reject sizes other than 1920×1080. vp/framing.py, lines 1–45,
+  describes the frame report and command. templates/studio/BRIEF.md, lines
+  41–56, gives starting phone margins only. Platform overlays remain unverified.
+
+Limits
+The Operator, model and tooling assignments for new behavior are proposals.
+The sample stories and numbers are illustrative. No real request log, recording,
+data file, task run, phone upload or room rehearsal was tested. Automatic cursor
+alignment, trace validation, numeric reconciliation, ordered completion checks,
+automatic graph layout, phone legibility checks and live deck control remain
+unverified as end-to-end features. The examples give manual review instructions.
+No production commands, external reviewers, installations or film builds ran.
+
+Local page checks · 13 Dec 2026
+Offline headless Chromium loaded all nine pages at 1440 and 480 CSS pixels,
+light and dark. Reduced motion was enabled for the dark runs. No active
+animations in reduced mode, page overflow, browser exceptions, external
+requests or console errors were observed. Checked theme toggles, expanded
+handoffs, Make step controls, field jump, the baseline round trip and filters.
+The 120 cells include 62 Changed, 7 New and 51 Same as baseline, including
+the reference column. File checks confirmed local link targets and fragments,
+unique IDs, three-part handoff labels and the single-link baseline difference.

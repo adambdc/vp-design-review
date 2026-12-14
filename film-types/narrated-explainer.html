@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Narrated explainer · Film types · vp</title>
+<script>document.documentElement.classList.toggle('dark',matchMedia('(prefers-color-scheme: dark)').matches)</script>
+<style>
+:root{color-scheme:light;--bg:#f5f6f9;--panel:#fff;--ink:#191c26;--sub:#596171;--muted:#646d80;--line:#dfe2e9;--hover:#eceff5;--blue:#125be5;--accent:#1665fa;--wash:#e8f0ff;--good:#137053;--bad:#b0391a;--tint:#fff1e9;--shadow:0 2px 5px #17265009,0 1px 1px #17265006;--gap:clamp(24px,3vw,54px);--ease-out:cubic-bezier(.23,1,.32,1);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+:root.dark{color-scheme:dark;--bg:#16171a;--panel:#212327;--ink:#f5f6f9;--sub:#c3c8d2;--muted:#adb4c1;--line:#393d45;--hover:#30343c;--blue:#86b6ff;--accent:#307cff;--wash:#233b62;--good:#63dbb2;--bad:#ffaf8f;--tint:#432f29;--shadow:0 2px 5px #0002}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd{margin:0}
+body{background:var(--bg);color:var(--ink);overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,summary,input,select,textarea{font:inherit;color:inherit;accent-color:var(--accent)}
+button,select,summary,input[type=file]{cursor:pointer}
+button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;font-weight:550;line-height:1.25;border-radius:8px}
+button:disabled,select:disabled{cursor:default;opacity:.58}
+:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:not(:disabled):hover{color:var(--blue)}
+svg{display:block;max-width:100%}
+.icon{width:18px;height:18px;flex-shrink:0;vertical-align:middle;display:inline-block}
+.row,.split,.stack,.tools{display:flex;align-items:center;gap:10px;min-width:0}
+.split{justify-content:space-between}
+.stack{flex-direction:column;align-items:stretch}
+.wrap,.tools{flex-wrap:wrap}
+.tools{gap:6px}
+.grow{flex:1;min-width:0}
+small,.small{font-size:12px;line-height:1.45}
+.sub,small{color:var(--sub)}
+.muted{color:var(--muted)}
+strong,b,h1,h2,h3{font-weight:650}
+h1{font-size:clamp(26px,2.3vw,36px);letter-spacing:-.039em;line-height:1.14}
+h2{font-size:19px;letter-spacing:-.025em;line-height:1.28}
+h3{font-size:15px;letter-spacing:-.01em}
+header{height:58px;background:var(--panel);border-bottom:1px solid var(--line);padding:0 clamp(18px,2.3vw,44px);font-size:13px}
+.brand{gap:8px;font-size:22px;letter-spacing:-.06em;line-height:1}
+.brand svg{width:31px;height:31px}
+.note{border-left:1px solid var(--line);padding-left:19px;margin-left:10px;letter-spacing:-.005em}
+.plain,.btn,.primary,.ic{padding:8px 12px;font-size:13px}
+.plain{color:var(--blue)}
+.btn{border:1px solid var(--line);box-shadow:var(--shadow);background:var(--panel)}
+.ic{padding:6px;min-width:30px;min-height:30px;color:var(--sub)}
+.ic:hover,.plain:hover,.navitem:hover{background:var(--hover)}
+.primary{color:white!important;background:#1462ec;border:1px solid #0e56d9;padding:11px 22px;font-size:15px;font-weight:600;box-shadow:0 2px 4px #125be522,inset 0 1px 0 #ffffff25}
+.primary:hover:not(:disabled){background:#064fcd}
+.primary:disabled{background:var(--hover);border-color:var(--line);color:var(--muted)!important;box-shadow:none;opacity:1}
+.tag{display:inline-flex;align-items:center;gap:4px;width:fit-content;font-size:11.5px;line-height:1.4;font-weight:550;color:var(--sub);background:var(--hover);padding:3px 8px;border-radius:6px}
+.proposed{color:var(--blue);background:var(--wash)}
+.today{color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--panel))}
+.xs{--edge:clamp(20px,2vw,32px);--path:color-mix(in srgb,var(--blue) 74%,var(--wire));margin:0 0 36px;border:1px solid var(--line);background:var(--panel);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.xs-head{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:22px var(--edge)}
+.xs-kicker{color:var(--blue);text-transform:uppercase;font-weight:700;letter-spacing:.09em;font-size:11.5px;margin-bottom:5px}
+.xs-kicker span{color:var(--muted);border-left:1px solid var(--line);padding-left:11px;margin-left:6px}
+.xs h2{font-size:clamp(22px,2.15vw,31px);line-height:1.18;letter-spacing:-.036em;text-wrap:balance}
+.xs-replay{flex:none;color:var(--blue);padding:9px 14px}
+.xs-map{position:relative;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(34px,3.2vw,48px);padding:26px var(--edge);border-block:1px solid var(--line);background:radial-gradient(circle,color-mix(in srgb,var(--wire) 20%,transparent) .85px,transparent 1px) center / 16px 16px,linear-gradient(112deg,var(--wash),color-mix(in srgb,var(--wash) 35%,var(--panel)) 53%,color-mix(in srgb,var(--good) 8%,var(--panel)))}
+.xs-cycle{padding-bottom:62px}
+.xs-step{min-width:0;position:relative;display:grid;gap:14px}
+.xs-item{border-radius:13px;box-shadow:0 4px 10px #1726500c,0 1px 2px #1726500c,0 0 0 1px color-mix(in srgb,var(--wire) 27%,transparent);background:var(--panel);overflow:hidden;min-width:0;--art1:#dbf0ff;--art2:#95c9ff}
+:is(.xs-plan,.xs-voice,.xs-clarity,.xs-edit){--art1:#f0eaff;--art2:#c6afff}
+:is(.xs-deliver,.xs-library,.xs-merge,.xs-sync){--art1:#dcfcf4;--art2:#80e0cc}
+.xs-review{--art1:#fff0dd;--art2:#ffc290}
+.xs-picture{height:107px;background:linear-gradient(130deg,var(--art1),var(--art2));display:grid;place-items:center}
+.dark .xs-picture{background:linear-gradient(130deg,color-mix(in srgb,var(--art1) 22%,#101933),color-mix(in srgb,var(--art2) 55%,#101933))}
+.xs-picture svg{height:100px;width:156px;filter:drop-shadow(0 4px 4px #14266026)}
+.xs-info{padding:15px 14px 17px}
+.xs-info .tag{font-size:11px;padding:2px 7px;line-height:1.35}
+.xs h3{font-size:clamp(16px,1.26vw,19px);margin:6px 0 11px;letter-spacing:-.025em}
+.xs dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 9px;font-size:13.5px;line-height:1.34}
+.xs dd:first-of-type{font-weight:600}
+.xs dt{font-weight:550;color:var(--sub)}
+.xs-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:23px var(--edge) 25px;gap:var(--edge)}
+.xs-notes>div+div{border-left:1px solid var(--line);padding-left:var(--edge)}
+.xs-notes strong{display:block;font-size:16px;letter-spacing:-.018em;line-height:1.28}
+.xs-notes p{margin-top:5px;color:var(--sub);font-size:14px;line-height:1.45}
+:root{--wire:#7193c6;--max:1250px}
+[hidden]{display:none!important}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{text-decoration:underline}
+header a,.jump a{text-decoration:none;font-weight:550}
+header nav{gap:20px!important}
+main{width:min(var(--max),93%);margin:32px auto 60px}
+.headline{display:flex;align-items:center;flex-wrap:wrap;gap:11px}
+.headline .tag{font-size:13px}
+.lede{font-size:17px;margin:8px 0;color:var(--sub)}
+.meta{font-size:13px;gap:9px 24px;margin:13px 0 23px}
+.meta>span{display:inline-flex;align-items:center;gap:6px}
+.meta b{font-weight:600}
+.xs-step:not(:last-child):after{content:"";position:absolute;top:50%;left:calc(100% + 9px);width:calc(clamp(34px,3.2vw,48px) - 18px);height:14px;background:var(--blue);clip-path:polygon(0 43%,74% 43%,54% 8%,67% 0,100% 50%,67% 100%,54% 92%,74% 57%,0 57%)}
+.xs-info{padding:16px 19px 19px}
+.xs h3{margin:0 0 12px}
+.xs-notes{padding-block:20px}
+.xs-notes strong{color:var(--ink)}
+.xs .io dd:first-of-type{font-weight:400}
+.xs .io dd:last-child{font-weight:600}
+.demo{padding:12px var(--edge);background:color-mix(in srgb,var(--panel) 55%,var(--bg));border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;font-size:13px;flex-wrap:wrap}
+.track{flex:1;min-width:85px;background:var(--line);border-radius:4px;overflow:hidden;height:6px}
+.fill{background:linear-gradient(90deg,var(--accent),#159c8a);height:100%;transform-origin:left}
+@media(prefers-reduced-motion:no-preference){.go .fill{animation:readtime 2s linear both}}
+@keyframes readtime{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.layout{display:grid;grid-template-columns:212px minmax(0,1fr);gap:clamp(24px,3.6vw,58px)}
+.jump{position:sticky;top:24px;align-self:start;display:grid;gap:2px}
+.jump a{display:flex;align-items:center;gap:12px;border-radius:9px;padding:10px 12px;color:var(--sub)}
+.jump small{font-variant-numeric:tabular-nums;font-weight:500}
+.jump a:hover{background:var(--hover);text-decoration:none}
+.jump a[aria-current]{color:var(--blue);background:var(--wash)}
+.jump a[aria-current] small{color:inherit}
+.jump .xs-kicker{padding:5px 12px}
+section{margin:0 0 46px;scroll-margin-top:22px}
+section h2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:25px;letter-spacing:-.035em}
+section h2 .tag,section h3 .tag{letter-spacing:0}
+section h3{font-size:18px;margin:22px 0 10px;letter-spacing:-.02em}
+section p{font-size:15px;line-height:1.55;margin:8px 0 16px;max-width:86ch;color:var(--sub)}
+section p b{color:var(--ink)}
+.sheet,details.group,.sample{margin:12px 0;background:var(--panel);border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+table{width:100%;border-spacing:0;table-layout:fixed;text-align:left;font-size:13.5px;line-height:1.5}
+th,td{padding:14px 13px;vertical-align:top}
+th{font-size:12px;color:var(--sub);font-weight:600}
+td{border-top:1px solid var(--line)}
+td:first-child{font-weight:600}
+td:first-child .tag{display:table;margin-top:7px}
+td:last-child{color:var(--sub)}
+td strong{color:var(--ink)}
+td code,dd code,summary code,p code{color:var(--ink)}
+code{font: .92em/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+details summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+details.group>summary,.sample summary{display:flex;align-items:center;gap:12px;padding:16px 18px;font-weight:600;font-size:15px}
+summary:after{content:'';width:7px;height:7px;flex:none;border-bottom:1.8px solid currentColor;border-right:1.8px solid currentColor;transform:rotate(-45deg);margin:0 5px 0 2px;color:var(--sub)}
+details[open]>summary:after{transform:rotate(45deg)}
+summary:hover{color:var(--blue)}
+summary small{margin-left:auto;font-weight:500}
+.group>.sheet{box-shadow:none;border:0;margin:0}
+.group>.sheet th{border-top:1px solid var(--line)}
+.io{display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 12px;margin:0;line-height:1.5}
+.io dt,.key{color:var(--sub);font-size:13px;font-weight:550}
+.io dd{min-width:0}
+.setting,.step{border-top:1px solid var(--line)}
+.setting>summary,.step>summary{display:grid;align-items:center;padding:13px 18px;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto}
+.setting summary b{font-weight:550}
+.setting summary .def{font-size:13.5px;color:var(--blue);font-weight:550}
+.setting summary small{display:block;margin-top:3px}
+.body{padding:0 18px 18px}
+.body .io,.sample .io{margin-top:12px}
+.options{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 13px}
+.options span{background:var(--hover);padding:4px 8px;font-size:13px;border-radius:6px}
+.body p{font-size:14px;margin:10px 0}
+.body .save{font-size:13px;padding-top:12px;border-top:1px solid var(--line);margin:13px 0 0}
+.body .save .tag{margin-right:7px}
+.step>summary{grid-template-columns:30px minmax(0,1fr) auto auto;font-weight:600;padding:16px 18px}
+.step:first-child{border:0}
+.step .io{margin:0}
+.step .n{font-size:13px;color:var(--blue);font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:14px 0}
+.actions input{flex:1;max-width:340px;min-width:140px;padding:9px 11px;border-radius:9px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+.sample{padding:18px}
+.sample h3{margin:0;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.sample code{display:block;margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--sub)}
+.summaryText{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sample.bar{border:1.5px solid var(--blue)}
+.baseline td:nth-child(2) .io{grid-template-columns:66px 1fr;gap:5px 8px}
+.baseline td:nth-child(2) .io dt{font-size:12px}
+.baseline td:last-child .tag{margin-bottom:6px;display:table}
+footer{border-top:1px solid var(--line);padding:16px 0}
+@media(max-width:1080px){
+.layout{display:block}
+.jump{position:static;display:flex;flex-wrap:wrap;margin-bottom:27px;gap:4px}
+.jump a{padding:8px 10px;font-size:13px;background:var(--panel)}
+.jump .xs-kicker,.jump small{display:none}
+.xs-info{padding:15px}.xs dl{font-size:13px}
+}
+@media(max-width:860px){
+.xs{--edge:18px;margin-bottom:22px}
+.xs-map{grid-template-columns:1fr;gap:30px;padding-block:18px}
+.xs-item{display:grid;grid-template-columns:23% 1fr}
+.xs-picture{height:100%}.xs-picture svg{height:auto}
+.xs-step:not(:last-child):after{width:18px;top:calc(100% + 8px);left:calc(50% - 9px);transform:rotate(90deg)}
+.xs-notes{grid-template-columns:1fr;gap:12px}
+.xs-notes>div+div{border:0;padding:0}
+.xs-notes p{margin:2px 0 0}
+header .note{display:none}
+}
+@media(max-width:730px){
+main{width:calc(100% - 32px);margin:22px auto}
+header{height:auto;padding:12px 16px;gap:10px;flex-wrap:wrap}
+header nav{gap:12px!important;flex-wrap:wrap}
+.brand{font-size:19px;gap:6px}.brand svg{width:26px;height:26px}
+.meta{gap:7px 15px}.lede{font-size:15px}
+.xs-head{padding:17px var(--edge);flex-wrap:wrap}
+.xs-head>div{flex:1 1 190px}
+.xs-kicker{font-size:10.5px}.xs-replay{padding:8px 10px}
+.xs h2{font-size:21px}.xs-info{padding:14px 12px}
+.xs dl{gap:4px 7px}.xs .io dt{font-size:12px}
+.xs-notes strong{font-size:15px}
+.demo{display:grid;grid-template-columns:auto 1fr;gap:7px 10px}
+.demo .track{grid-column:1/-1;grid-row:3}
+.demo .sub{grid-column:1/-1}
+.jump a{font-size:12.5px;padding:7px 8px}
+section{margin-bottom:34px}
+section h2{font-size:22px}
+table,tbody,tr,td{display:block;width:100%}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tr{padding:15px}
+tr+tr,.group tr:first-child{border-top:1px solid var(--line)}
+td{padding:3px 0;border:none}
+td:first-child{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:0 0 8px;font-size:15px}
+td:first-child .tag{display:inline-block;margin:0}
+td:not(:first-child){display:grid;grid-template-columns:66px 1fr;gap:8px}
+td:not(:first-child):before{content:attr(data-key);font-size:12px;font-weight:550;color:var(--sub)}
+.baseline td:nth-child(2){display:block}
+.baseline td:nth-child(2):before{display:none}
+.baseline td:last-child{padding-top:10px}
+.body,.sample{padding:14px}
+.body{padding-top:0}
+details.group>summary,.step>summary,.setting>summary{padding:14px;gap:9px}
+.step>summary{grid-template-columns:22px 1fr auto auto}
+.io{grid-template-columns:66px minmax(0,1fr);gap:6px 8px;font-size:13.5px}
+}
+@media(max-width:430px){
+.xs{--edge:13px}.xs-item{display:block}.xs-picture{height:68px}.xs-picture svg{width:98px}
+.xs h2{font-size:19px}.setting>summary{grid-template-columns:1fr auto}
+.setting .def{grid-column:1}.setting>summary:after{grid-column:2;grid-row:1/3}
+.step>summary{grid-template-columns:23px 1fr auto}
+.step>summary .tag{grid-column:2}
+.step>summary:after{grid-column:3;grid-row:1}
+}
+@media print{
+:root.dark{--bg:white;--panel:white;--ink:black;--sub:#333;--line:#ccc;--blue:#1156a2;--hover:#eee;--wash:#eef5ff}
+header,.jump,.actions,button,.xs-replay,footer{display:none!important}
+main{width:auto;margin:0}.layout{display:block}tr,.step,.setting,.sample,.xs-item{break-inside:avoid}
+details::details-content{content-visibility:visible;display:block}
+.fill{animation:none!important}
+}
+</style><style id="site-crumbs-style">
+.site-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px clamp(18px,2.3vw,44px);background:var(--bg,#f5f6f9);border-bottom:1px solid var(--line,#dfe2e9);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--sub,#596171)}
+.site-crumbs a{color:var(--blue,#125be5);text-decoration:none;font-weight:550}
+.site-crumbs a:hover{text-decoration:underline}
+.site-crumbs a:focus-visible{outline:3px solid var(--blue,#125be5);outline-offset:2px;border-radius:4px}
+.site-crumbs .sep{color:var(--muted,#646d80)}
+.site-crumbs [aria-current="page"]{color:var(--ink,#191c26);font-weight:600}
+</style>
+</head><body id="top">
+<nav class="site-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep" aria-hidden="true">›</span><a href="index.html">Film types</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Narrated explainer</span></nav>
+<header class="split"><div class="row"><div class="brand row"><svg viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="logo" x2=".8" y2="1"><stop stop-color="#56aeff"/><stop offset="1" stop-color="#1447ef"/></linearGradient></defs><rect width="34" height="34" fill="url(#logo)" rx="9"/><path d="M8 11v12M12 8v18" stroke="white" opacity=".7" stroke-width="2" stroke-linecap="round"/><path d="M16 8.8q0-2 2-1l11 8q1.6 1.2 0 2.4l-11 8q-2 1-2-1" fill="white"/></svg><b>vp</b></div><b class="note sub">Film types</b></div>
+<nav aria-label="Related pages" class="row"><a href="../astra/index.html">Settings</a><a href="../diagrams/index.html#architecture">Architecture</a><button id="mode" class="btn" hidden>Dark mode</button></nav></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="xs-blue" x2=".25" y2="1"><stop stop-color="#56bdff"/><stop offset="1" stop-color="#1254ec"/></linearGradient><linearGradient id="xs-indigo" x2=".25" y2="1"><stop stop-color="#385ea9"/><stop offset="1" stop-color="#10234a"/></linearGradient><linearGradient id="xs-violet" x2=".25" y2="1"><stop stop-color="#b796ff"/><stop offset="1" stop-color="#6234df"/></linearGradient><linearGradient id="xs-teal" x2=".25" y2="1"><stop stop-color="#35dcb4"/><stop offset="1" stop-color="#008471"/></linearGradient><linearGradient id="xs-orange" x2=".25" y2="1"><stop stop-color="#ffc363"/><stop offset="1" stop-color="#fa5b26"/></linearGradient><symbol id="xs-deliver" viewBox="0 0 160 106" stroke-linecap="round" stroke-linejoin="round"><path d="M18 80V23Q18 15 26 15H61L73 26H131Q139 26 139 34V80Z" fill="url(#xs-indigo)"/><g transform="rotate(5 78 50)"><rect x="39" y="17" width="82" height="58" rx="5" fill="white"/><rect x="44" y="22" width="72" height="48" rx="4" fill="url(#xs-teal)"/><g transform="translate(80 40) scale(.8)"><path d="M-5 -10L11 0 -5 10Z" fill="white"/></g></g><path d="M18 85L10 49Q9 43 17 43H143Q151 43 150 49L141 85Q140 92 132 92H27Q19 92 18 85Z" fill="url(#xs-blue)"/><rect x="59" y="56" width="42" height="5" rx="2" fill="white"/><circle cx="126" cy="76" r="21" fill="white"/><circle cx="126" cy="76" r="18" fill="url(#xs-teal)"/><path d="M117 76l6 6 12-13" fill="none" stroke="white" stroke-width="4"/></symbol><symbol id="xs-script" viewBox="0 0 160 106" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(11 80 55)"><rect x="43" y="14" width="76" height="80" rx="8" fill="url(#xs-blue)"/></g><g transform="rotate(-6 80 55) translate(-6 0)"><rect x="40" y="11" width="76" height="82" rx="8" fill="white"/><rect x="51" y="23" width="30" height="7" rx="3" fill="url(#xs-blue)"/><path d="M53 42h49M53 53h49M53 64h26M53 75h38" fill="none" stroke="#a1bee7" stroke-width="5"/></g><g transform="translate(-2 -2)"><circle cx="119" cy="71" r="23" fill="url(#xs-violet)"/><path d="M109 67h20M119 67v18M111 60h16" fill="none" stroke="white" stroke-width="3"/></g></symbol><symbol id="xs-voice" viewBox="0 0 160 106" stroke-linecap="round" stroke-linejoin="round"><rect x="59" y="7" width="42" height="60" rx="21" fill="url(#xs-violet)"/><path d="M49 46a31 31 0 0 0 62 0M80 78v15M66 93h28" fill="none" stroke="#183668" stroke-width="6"/><path d="M60 28h10M60 40h10M90 28h10M90 40h10" fill="none" stroke="white" stroke-width="3"/><path d="M19 42v7m8-16v25m8-20v14m90-12v10m8-17v24m8-16v8" fill="none" stroke="#8553ed" stroke-width="4"/></symbol></defs></svg>
+<main><div class="headline"><h1>Narrated explainer</h1><span class="tag today">v1 · built</span></div>
+<p class="lede">Use one example to explain an idea. The voice tells the story and the drawing shows what changes.</p>
+<div class="row wrap meta"><a href="index.html">Compare all film types</a><span><b>Format</b> 1 · Paper or article explainer</span><span><b>Starter last changed</b> 9 Dec 2026</span><span><b>Owner</b> Operator <span class="tag proposed">Proposed</span></span></div>
+<div class="xs" role="region" aria-labelledby="overview"><div class="xs-head"><div><div class="xs-kicker">Executive summary <span>Film 98</span></div><h2 id="overview">Why do two taps lead to one charge?</h2></div> <button type="button" class="btn xs-replay" hidden aria-label="Replay the two-second reading example"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></svg>Replay</button></div>
+<div class="demo"><span class="tag">Example label · Proposed</span><b>“Order receipt · #104”</b><div class="track" aria-hidden="true"><div class="fill"></div></div><span class="sub" id="progress">20 characters · 2 s reading hold</span></div>
+<div class="xs-map" style="--cols:3">
+<div class="xs-step"><div class="xs-item xs-script"><div class="xs-picture"><svg viewBox="0 0 160 106" aria-hidden="true"><use href="#xs-script"/></svg></div><div class="xs-info"><h3>Start with a question</h3><dl class="io"><dt>Takes in</dt><dd>A paper, article or script</dd><dt>Produces</dt><dd>One question, such as “Will two taps charge Maya twice?”</dd><dt>Who</dt><dd>Operator</dd></dl></div></div></div>
+<div class="xs-step"><div class="xs-item xs-voice"><div class="xs-picture"><svg viewBox="0 0 160 106" aria-hidden="true"><use href="#xs-voice"/></svg></div><div class="xs-info"><h3>Time the drawing to the voice</h3><dl class="io"><dt>Takes in</dt><dd>The lines, order number and word times</dd><dt>Produces</dt><dd>A drawing that links both taps to the same order</dd><dt>Who</dt><dd>vp kokoro narrate · vp layout · vp stage build</dd></dl></div></div></div>
+<div class="xs-step"><div class="xs-item xs-deliver"><div class="xs-picture"><svg viewBox="0 0 160 106" aria-hidden="true"><use href="#xs-deliver"/></svg></div><div class="xs-info"><h3>Watch the answer</h3><dl class="io"><dt>Takes in</dt><dd>The order animation and mixed sound</dd><dt>Produces</dt><dd>A 540p preview for the Operator. Two taps lead to one charge.</dd><dt>Who</dt><dd>vp preview · vp encode · Operator</dd></dl></div></div></div>
+</div><div class="xs-notes">
+<div><strong>Keep the whole source</strong><p>The Operator supplies the material. <code>vp script check</code> flags gaps in the coverage list. The Operator reviews suggested cuts.</p></div>
+<div><strong>Give each shot one job</strong><p>George narrates. <code>vp stage build</code> turns each planned shot into one diagram, number or change to follow.</p></div>
+<div><strong>Leave time to read and listen</strong><p><span class="tag proposed">Proposed</span> Replay shows the Operator the reading time for a new label. At 10 characters per second, 20 characters need about two seconds.</p></div>
+</div></div>
+<div class="layout"><nav class="jump" aria-label="On this page"><div class="xs-kicker">On this page</div>
+<a href="#use"><small>01</small>When to pick it</a>
+<a href="#script"><small>02</small>Script & writing</a>
+<a href="#timing"><small>03</small>Pacing & shots</a>
+<a href="#settings"><small>04</small>Settings & presets</a>
+<a href="#make"><small>05</small>Make steps</a>
+<a href="#checks"><small>06</small>Checks & delivery</a>
+<a href="#samples"><small>07</small>Sample films</a>
+<a href="#changes"><small>08</small>Changelog & gaps</a>
+<a href="#baseline"><small>09</small>Baseline template</a>
+</nav><div>
+<section id="use"><div class="xs-kicker">Film type · 01</div><h2>When to pick it <span class="tag today">Today</span></h2>
+<p>Pick this format when someone needs to understand <b>why something happens</b>. In film 98, Maya taps Pay twice. Does the bank charge her twice? The viewer follows one order number to the answer.</p>
+<p>For a sequence of clicks, start with a recording. For a finding that depends on one data file, use a data story. For a longer trip through a system, choose the <code>walkthrough</code> preset.</p>
+<div class="sheet"><table><thead><tr><th scope="col" style="width:21%">What happens</th><th scope="col" style="width:22%">Takes in</th><th scope="col" style="width:36%">Produces</th><th scope="col" style="width:21%">Who</th></tr></thead><tbody>
+<tr><td data-key="What happens"><div>Choose the route</div></td><td data-key="Takes in"><div>Operator’s brief, audience, material, use of outside services and desired look</div></td><td data-key="Produces"><div>Row 1, usually 40–60 seconds in 16:9. A longer source gets the space it needs. Record type, palette, frame and industry separately from the Operator’s words.</div></td><td data-key="Who"><div>Operator · vp new · vp classify</div></td></tr>
+<tr><td data-key="What happens"><div>Make the short internal preview</div></td><td data-key="Takes in"><div>A free 15–60 second brief, code-only drawings from the library and George on local Kokoro</div></td><td data-key="Produces"><div>A numbered mixed MP4, editable narration, shot list, storyboard, library path and check results together for the Operator.</div></td><td data-key="Who"><div>vp preview · vp encode · vp storyboard</div></td></tr>
+<tr><td data-key="What happens"><div>Use the full workflow</div></td><td data-key="Takes in"><div>Client or paid work, generated images, 3D, a new voice, requested choices, a whole kit film or a brief outside the short route</div></td><td data-key="Produces"><div>The Operator reviews the script and voice first. For a new type or look he sees 3–5 clips of 10–20 seconds with available sound before the full build.</div></td><td data-key="Who"><div>Operator · vp look · vp gate G1</div></td></tr>
+<tr><td data-key="What happens"><div>Deliver the approved film</div></td><td data-key="Takes in"><div>The approved preview, checked final movie and any required final decision</div></td><td data-key="Produces"><div>Local master, share MP4, poster, review record and delivery manifest. Copies outside the film folder require a separate request.</div></td><td data-key="Who"><div>vp finals · vp encode · vp qa · vp deliver</div></td></tr>
+</tbody></table></div>
+<p>The <b>v1 · built</b> badge identifies a working starter. <span class="tag proposed">Proposed</span> Tracking releases and assigning an owner for each film type belong to this design. The version in <code>work/script.json</code> counts script revisions.</p>
+</section>
+<section id="script"><div class="xs-kicker">Film type · 02</div><h2>Script & writing </h2>
+<p>Start with all of the source. Use an existing script as supplied. For a paper, read the linked explanations too. Leave out pages about a particular film, series or person unless the Operator names them.</p>
+<h3>Write the opening and ending first</h3>
+<p><span class="tag proposed">Proposed</span> The suggested outline follows one question through a change to a concrete answer. Film 98 shows how that works. The Operator reviews the words. The proposed writing assignment is <code>gpt-6.3-astra</code> in Codex at high effort.</p>
+<div class="sheet"><table><thead><tr><th scope="col" style="width:21%">Outline <span class="tag proposed">Proposed</span></th><th scope="col" style="width:22%">Takes in</th><th scope="col" style="width:36%">Produces</th><th scope="col" style="width:21%">Who</th></tr></thead><tbody>
+<tr><td data-key="Outline <span class="tag proposed">Proposed</span>"><div>Map the source</div></td><td data-key="Takes in"><div>The full article and relevant linked pages</div></td><td data-key="Produces"><div>A coverage list beside the script. Map each section to line IDs. Add missed sections by hand. Show the Operator every later cut with a reason. Start from an older film’s script only when the Operator names it.</div></td><td data-key="Who"><div>vp script source · gpt-6.3-astra</div></td></tr>
+<tr><td data-key="Outline <span class="tag proposed">Proposed</span>"><div>Choose one example</div></td><td data-key="Takes in"><div>Coverage and what viewers already know</div></td><td data-key="Produces"><div>A story brief with five fields. Name the example, the stakes, the story arc, the audience and the 3–5 new terms at most. Define each on first use.</div></td><td data-key="Who"><div>gpt-6.3-astra</div></td></tr>
+<tr><td data-key="Outline <span class="tag proposed">Proposed</span>"><div>Ask the question</div></td><td data-key="Takes in"><div>The stakes and one concrete example</div></td><td data-key="Produces"><div>First one or two lines, about 3–10 seconds. Maya taps Pay twice. Will she pay twice? Show the title under or just after the opening words for about two seconds.</div></td><td data-key="Who"><div>gpt-6.3-astra</div></td></tr>
+<tr><td data-key="Outline <span class="tag proposed">Proposed</span>"><div>Show the change</div></td><td data-key="Takes in"><div>The example and each stage of the source</div></td><td data-key="Produces"><div>Connected lines with IDs such as b01 and b02. Both taps send the same number. Checkout locks it, saves a receipt and returns a copy to the second request.</div></td><td data-key="Who"><div>gpt-6.3-astra</div></td></tr>
+<tr><td data-key="Outline <span class="tag proposed">Proposed</span>"><div>Answer with the result</div></td><td data-key="Takes in"><div>The question and the final state</div></td><td data-key="Produces"><div>The last one or two lines show one charge, one order and one box. Name the source on the end card. Leave the picture up for about two seconds after the last word.</div></td><td data-key="Who"><div>gpt-6.3-astra</div></td></tr>
+<tr><td data-key="Outline <span class="tag proposed">Proposed</span>"><div>Review the draft</div></td><td data-key="Takes in"><div>Story brief, coverage, opening and closing line IDs, cards and narration</div></td><td data-key="Produces"><div>Editable text grouped by stage, with the findings beside it. The Operator checks facts, tone and whether each line conveys its source. A table read can accompany the text.</div></td><td data-key="Who"><div>vp script check · vp kokoro table-read · Operator</div></td></tr>
+</tbody></table></div>
+<h3>Write for the ear</h3>
+<p>For the short route, plan 3–8 lines at about <b>2.5 spoken words a second</b>. Mix short sentences with longer ones that fit in a breath, usually under 30 words. Give each sentence a subject and a verb the viewer can see. “Checkout locks the number” gives the drawing something to do.</p>
+<p>Say unfamiliar abbreviations in full. Put an intentional exception in <code>story.jargon_budget</code> and pronunciation in <code>tts_spelling</code> or the line’s <code>say</code>. Skip self-introductions, repeated step numbers, marketing language and strings of fragments or contrasts. Let a label or a number add information to the voice.</p>
+<p>The script keeps <code>story.anchor_example</code>, <code>cold_open_stakes</code>, <code>arc_type</code>, <code>audience</code> and <code>jargon_budget</code> together. Use <code>open</code> and <code>close</code> for the two scenes and <code>vo</code> for the lines. An example illustrates every stage. It never replaces a stage.</p>
+</section>
+<section id="timing"><div class="xs-kicker">Film type · 03</div><h2>Pacing & shots </h2>
+<p>Give the viewer time to see the change and hear its sound. Count from the first fully readable, settled frame until the next fade, cut, obstruction or competing action. When several holds apply, use the longest. The proposed reading check adds up new labels that appear together and leaves out unchanged text.</p>
+<div class="sheet"><table><thead><tr><th scope="col" style="width:21%">Timing decision</th><th scope="col" style="width:22%">Takes in</th><th scope="col" style="width:36%">Produces</th><th scope="col" style="width:21%">Who</th></tr></thead><tbody>
+<tr><td data-key="Timing decision"><div>Read the new text <span class="tag proposed">Proposed</span></div></td><td data-key="Takes in"><div>A fully visible label of 20 characters</div></td><td data-key="Produces"><div>About 2 seconds at 10 characters per second. Use a longer hold when the task below calls for it. This is a reading estimate for the picture.</div></td><td data-key="Who"><div>Operator · claude-opus-5-5 for the proposed check</div></td></tr>
+<tr><td data-key="Timing decision"><div>Hold a picture or sound <span class="tag proposed">Proposed</span></div></td><td data-key="Takes in"><div>A key reveal, impact or sound cue</div></td><td data-key="Produces"><div>A short pause so the eye can settle and the sound can finish. One pause can serve both. No single fixed duration applies to every cue.</div></td><td data-key="Who"><div>gpt-6.3-astra · vp layout · vp mix</div></td></tr>
+<tr><td data-key="Timing decision"><div>Check the hold <span class="tag today">Today</span></div></td><td data-key="Takes in"><div>A click, moving label, new result or full sentence in the encoded movie</div></td><td data-key="Produces"><div>Editorial minimums of 0.25 s for a press (6 frames at 24 fps), 2 s for a settled label, 3 s for a changed result and 4 s for a sentence, longer if reading aloud takes longer.</div></td><td data-key="Who"><div>Operator · encoded preview and master</div></td></tr>
+<tr><td data-key="Timing decision"><div>Space the narration <span class="tag today">Today</span></div></td><td data-key="Takes in"><div>Line IDs, measured speech and any custom cuts</div></td><td data-key="Produces"><div>Without a custom cuts.py, start at 0.5 s, leave a 0.45 s gap before later lines and add a 1.5 s tail by default. Adjust first_at, gap or tail to meet the actual hold.</div></td><td data-key="Who"><div>vp layout</div></td></tr>
+<tr><td data-key="Timing decision"><div>Hear a longer pause <span class="tag today">Today</span></div></td><td data-key="Takes in"><div>A script over roughly 220 words or a deliberate silent beat</div></td><td data-key="Produces"><div>For the table read, try pause_after of 0.8 s at a turn. An explicit (silent) entry needs a picture or hold and defaults to 1 s. Plan the actual edit separately.</div></td><td data-key="Who"><div>vp kokoro table-read · vp layout</div></td></tr>
+</tbody></table></div>
+<h3>What “Every word” looks like <span class="tag proposed">Proposed</span></h3>
+<p>Keep every spoken word at every setting. In “a late claim gets quickly denied,” the card is already visible. “A” and “gets” travel with the sentence. The denial always lands on “denied”, then the picture holds and the sound finishes.</p>
+<div class="sheet"><table><thead><tr><th scope="col" style="width:21%">Word strictness</th><th scope="col" style="width:22%">Takes in</th><th scope="col" style="width:36%">Produces</th><th scope="col" style="width:21%">Who</th></tr></thead><tbody>
+<tr><td data-key="Word strictness"><div>Every word <span class="tag today">Default</span></div></td><td data-key="Takes in"><div>The same six words and their recorded times</div></td><td data-key="Produces"><div>Show each meaningful word. On “late” the card turns amber with a clock. On “claim” highlight its name. On “quickly” the stamp snaps into motion. On “denied” it hits the card. Let the sound finish.</div></td><td data-key="Who"><div>Operator · gpt-6.3-astra</div></td></tr>
+<tr><td data-key="Word strictness"><div>Key words</div></td><td data-key="Takes in"><div>The same six words and their recorded times</div></td><td data-key="Produces"><div>Mark “claim” and “denied” as key here. Highlight the claim and land the stamp on “denied”. List “late” and “quickly” as skipped. Selecting either would restore its state or motion.</div></td><td data-key="Who"><div>Operator · gpt-6.3-astra</div></td></tr>
+<tr><td data-key="Word strictness"><div>Main idea</div></td><td data-key="Takes in"><div>The same six words and their recorded times</div></td><td data-key="Produces"><div>Use one drawing of a claim. Change it to Denied on “denied”. Report the words without requiring separate pictures. Keep the result visible.</div></td><td data-key="Who"><div>Operator · gpt-6.3-astra</div></td></tr>
+</tbody></table></div>
+<h3>Plan one visual idea per shot</h3>
+<p>The default is <b>Hybrid</b> for layout variety. The film can still use code for every shot. A mixed production route means different shots use different sources, such as a recording followed by a drawing.</p>
+<div class="sheet"><table><thead><tr><th scope="col" style="width:21%">Shot decision</th><th scope="col" style="width:22%">Takes in</th><th scope="col" style="width:36%">Produces</th><th scope="col" style="width:21%">Who</th></tr></thead><tbody>
+<tr><td data-key="Shot decision"><div>Plan 5–12 beats</div></td><td data-key="Takes in"><div>The complete script and shared library</div></td><td data-key="Produces"><div>An editable work/beats.md. Give each idea a line range, visual source, camera choice and transition. Change the picture or add a shot when space runs out.</div></td><td data-key="Who"><div>vp beats · Operator</div></td></tr>
+<tr><td data-key="Shot decision"><div>Choose the layout</div></td><td data-key="Takes in"><div>What the viewer needs to see</div></td><td data-key="Produces"><div>Use a board for connections, split screen for comparison, one number for a reveal, a close-up for stakes or a still title for a pause. Default to navy with automatic P01 drawings and individual kit parts.</div></td><td data-key="Who"><div>vp beats --variety hybrid · vp stage build</div></td></tr>
+<tr><td data-key="Shot decision"><div>Choose the drawing</div></td><td data-key="Takes in"><div>Each concrete noun and action verb</div></td><td data-key="Produces"><div>An existing symbol or a missing item to resolve. Keep one lead and 1–3 main actors on a board. Start with the subject visible. Keep the camera still while the subject moves.</div></td><td data-key="Who"><div>vp.library lookup · vp.actors check</div></td></tr>
+<tr><td data-key="Shot decision"><div>Match the word</div></td><td data-key="Takes in"><div>A line ID and spoken word, or a zero-based index for a repeated word</div></td><td data-key="Produces"><div>A cut, action or state on the spoken word. A text match uses its first occurrence. Use an adjective to change the same object and an adverb to change its speed. Reveal a decision only when the voice reaches it.</div></td><td data-key="Who"><div>vp layout · vp stage build</div></td></tr>
+<tr><td data-key="Shot decision"><div>Protect each claim</div></td><td data-key="Takes in"><div>The drawing, spoken statement and original source</div></td><td data-key="Produces"><div>One traceable number or diagram per shot. The Operator checks meaning against the source and checks the source credit on the last card.</div></td><td data-key="Who"><div>Operator</div></td></tr>
+</tbody></table></div>
+</section>
+<section id="settings"><div class="xs-kicker">Film type · 04</div><h2>Settings & presets <span class="tag proposed">Proposed</span></h2>
+<p>The three layers share one set of values. Switching layers preserves the source and all edits. <b>Every word</b> and short holds for <b>picture and sound</b> are the starting choices. These are specifications for the settings screen. This page runs no production commands.</p>
+<h3>1 · Just make it</h3>
+<p>Start on Narrated explainer with an empty source. Paste a script or choose a document, link, data file or recording. The preview starts on a still. Make stays unavailable until the material and choices fit together.</p>
+<div class="sheet"><table><thead><tr><th scope="col" style="width:21%">Control <span class="tag proposed">Proposed</span></th><th scope="col" style="width:22%">Takes in</th><th scope="col" style="width:36%">Produces</th><th scope="col" style="width:21%">Who</th></tr></thead><tbody>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Film cards</div></td><td data-key="Takes in"><div>What the Operator wants the viewer to learn</div></td><td data-key="Produces"><div>A selected type with Narrated explainer highlighted initially</div></td><td data-key="Who"><div>The Operator chooses the type of film.</div></td></tr>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Paste a script or pick a source</div></td><td data-key="Takes in"><div>A pasted script or one selected source, including a document, link, data file or recording</div></td><td data-key="Produces"><div>One input box showing the text or selected source with Replace and Clear. Keep source content separate from settings.</div></td><td data-key="Who"><div>The Operator pastes the script or selects a source.</div></td></tr>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Preview the film</div></td><td data-key="Takes in"><div>Selected type, current defaults and available material</div></td><td data-key="Produces"><div>One sample frame with the voice, shape and duration guide beneath it. Show any missing material beside Make.</div></td><td data-key="Who"><div>Operator · Proposed settings preview</div></td></tr>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Make a preview</div></td><td data-key="Takes in"><div>A valid source and the current choices</div></td><td data-key="Produces"><div>Starts the steps below with these settings. Show the next review or the specific field that needs attention.</div></td><td data-key="Who"><div>The Operator presses Make</div></td></tr>
+</tbody></table></div>
+<h3>2 · Quick setup</h3>
+<p>The <b>Narrated explainer</b> preset matches every default below. Choose another preset to load its film type too. Compare the changes before applying them. Keep the source, title, client details and standing series rules.</p>
+<div class="sheet"><table><thead><tr><th scope="col" style="width:21%">Control <span class="tag proposed">Proposed</span></th><th scope="col" style="width:22%">Takes in</th><th scope="col" style="width:36%">Produces</th><th scope="col" style="width:21%">Who</th></tr></thead><tbody>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Preset menu</div></td><td data-key="Takes in"><div>Current choices and saved sets</div></td><td data-key="Produces"><div>Names with short descriptions and a summary of what will change</div></td><td data-key="Who"><div>The Operator opens the proposed preset menu</div></td></tr>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Apply preset</div></td><td data-key="Takes in"><div>A selected name and the existing source</div></td><td data-key="Produces"><div>A complete set of Advanced values and a refreshed sample. Keep the source, film title and any existing client information.</div></td><td data-key="Who"><div>The Operator checks the changes and applies the preset.</div></td></tr>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Custom and Reset</div></td><td data-key="Takes in"><div>Edited values and the last saved selection</div></td><td data-key="Produces"><div>Custom beside the changed rows. Reset restores the selected preset.</div></td><td data-key="Who"><div>Operator · Proposed preset menu</div></td></tr>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Save as…</div></td><td data-key="Takes in"><div>Current choices and a new name</div></td><td data-key="Produces"><div>A separate reusable set. Keep the previous preset intact. Never store approvals.</div></td><td data-key="Who"><div>The Operator names and saves the new preset.</div></td></tr>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Preview and Make</div></td><td data-key="Takes in"><div>Current choices and material</div></td><td data-key="Produces"><div>The same preview and Make action as Just make it</div></td><td data-key="Who"><div>The Operator checks the sample and presses Make.</div></td></tr>
+</tbody></table></div>
+<details class="group"><summary>Compare the saved setups<small>8 presets</small></summary>
+<div class="sheet"><table><thead><tr><th scope="col" style="width:21%">Preset <span class="tag proposed">Proposed</span></th><th scope="col" style="width:22%">Takes in</th><th scope="col" style="width:36%">Produces</th><th scope="col" style="width:21%">Who</th></tr></thead><tbody>
+<tr><td data-key="Preset <span class="tag proposed">Proposed</span>"><div>Narrated explainer</div></td><td data-key="Takes in"><div>Current source and Narrated explainer</div></td><td data-key="Produces"><div>Let George explain the idea with drawings, then hold on the answer.<br><b>Changes from this type</b><br>None. All 39 defaults apply.</div></td><td data-key="Who"><div>Operator · gpt-6.3-astra</div></td></tr>
+<tr><td data-key="Preset <span class="tag proposed">Proposed</span>"><div>Clean diagram</div></td><td data-key="Takes in"><div>Current source and Clean diagram</div></td><td data-key="Produces"><div>Use a cream drawing theme and stay on the diagram.<br><b>Changes from this type</b><br>Film type → Ontology or concept map<br>Look family → board-classic · Diagram boards<br>Drawing theme → P04 · Warm cream</div></td><td data-key="Who"><div>Operator · gpt-6.3-astra</div></td></tr>
+<tr><td data-key="Preset <span class="tag proposed">Proposed</span>"><div>Follow the request</div></td><td data-key="Takes in"><div>Current source and Follow the request</div></td><td data-key="Produces"><div>Follow one request across a navy board with automatic sound effects.<br><b>Changes from this type</b><br>Film type → System / architecture walkthrough<br>Film format → walkthrough · Follow one request · row 1<br>Look family → board-classic · Diagram boards<br>Industry pack for setup → enterprise-data · Enterprise data<br>Industry words and symbols → software-architecture · Software architecture<br>Story pattern → request-flow · Follow one request</div></td><td data-key="Who"><div>Operator · gpt-6.3-astra</div></td></tr>
+<tr><td data-key="Preset <span class="tag proposed">Proposed</span>"><div>Show the numbers</div></td><td data-key="Takes in"><div>Current source and Show the numbers</div></td><td data-key="Produces"><div>Use close-ups and comparisons with a quiet background.<br><b>Changes from this type</b><br>Film type → Data story<br>Film format → data-story · Start with one data file · row 2<br>Look family → directed · Close-ups and comparisons<br>Industry pack for setup → enterprise-data · Enterprise data<br>Industry words and symbols → data-analytics · Data analysis<br>Story pattern → martini-glass-brief · Answer first, then supporting details<br>Sound effects → none · No sound effects</div></td><td data-key="Who"><div>Operator · gpt-6.3-astra</div></td></tr>
+<tr><td data-key="Preset <span class="tag proposed">Proposed</span>"><div>Recorded demo</div></td><td data-key="Takes in"><div>Current source and Recorded demo</div></td><td data-key="Produces"><div>Keep the recording wide and highlight the controls with drawn callouts. Captions start off.<br><b>Changes from this type</b><br>Film type → Product demo<br>Film format → 3 · Screen recording to short<br>Look family → directed · Close-ups and comparisons<br>Starting shot plan → Recording and callouts</div></td><td data-key="Who"><div>Operator · gpt-6.3-astra</div></td></tr>
+<tr><td data-key="Preset <span class="tag proposed">Proposed</span>"><div>Vertical short</div></td><td data-key="Takes in"><div>Current source and Vertical short</div></td><td data-key="Produces"><div>Use a tall frame with an opening that makes sense on mute.<br><b>Changes from this type</b><br>Film type → Short social clip<br>Film format → 8 · Social short<br>Frame shape → Tall (9:16)<br>Look family → directed · Close-ups and comparisons</div></td><td data-key="Who"><div>Operator · gpt-6.3-astra</div></td></tr>
+<tr><td data-key="Preset <span class="tag proposed">Proposed</span>"><div>Process or how-to</div></td><td data-key="Takes in"><div>Current source and Process or how-to</div></td><td data-key="Produces"><div>Show each step on a diagram and compare the starting point with the result.<br><b>Changes from this type</b><br>Film type → Process or how-to<br>Look family → board-classic · Diagram boards<br>Story pattern → before-after · Before and after</div></td><td data-key="Who"><div>Operator · gpt-6.3-astra</div></td></tr>
+<tr><td data-key="Preset <span class="tag proposed">Proposed</span>"><div>Talk or lecture visuals</div></td><td data-key="Takes in"><div>Current source and Talk or lecture visuals</div></td><td data-key="Produces"><div>Pair supplied slides with diagrams. Keep the words in view and sound effects off.<br><b>Changes from this type</b><br>Film type → Talk or lecture visuals<br>Look family → editorial · Text and open space<br>Sound effects → none · No sound effects<br>Starting shot plan → Slides and diagrams</div></td><td data-key="Who"><div>Operator · gpt-6.3-astra</div></td></tr>
+</tbody></table></div>
+</details>
+<p>A single changed value or shot makes the setup <b>Custom</b> until all values match again. Save as keeps the Advanced choices and shot edits, with blank title and name fields. Exclude source files, personal names and approvals. Reapply shot edits by ID and flag unmatched shots.</p>
+<details class="group"><summary>Compare the built-in vp formats<small>4 toolkit presets</small></summary>
+<div class="sheet"><table><thead><tr><th scope="col" style="width:21%">Format name <span class="tag today">Today</span></th><th scope="col" style="width:22%">Takes in</th><th scope="col" style="width:36%">Produces</th><th scope="col" style="width:21%">Who</th></tr></thead><tbody>
+<tr><td data-key="Format name <span class="tag today">Today</span>"><div>walkthrough</div></td><td data-key="Takes in"><div>One request across a system</div></td><td data-key="Produces"><div>Row 1 · 2–4 minutes · wide. Suggest request-flow.</div></td><td data-key="Who"><div>vp new --format walkthrough · vp beats</div></td></tr>
+<tr><td data-key="Format name <span class="tag today">Today</span>"><div>doc-video</div></td><td data-key="Takes in"><div>One set of facts for a film and a page</div></td><td data-key="Produces"><div>Row 1 · 40 seconds to 2 minutes · wide. Suggest martini-glass-brief. Adds work/facts.json and doc.html. The Operator compares facts to the lines and picture.</div></td><td data-key="Who"><div>vp new --format doc-video · vp.companion · Operator</div></td></tr>
+<tr><td data-key="Format name <span class="tag today">Today</span>"><div>data-story</div></td><td data-key="Takes in"><div>One data file</div></td><td data-key="Produces"><div>Row 2 · 45–60 seconds · wide. Suggest martini-glass-brief or choose cost-breakdown for money.</div></td><td data-key="Who"><div>vp new --format data-story · vp beats</div></td></tr>
+<tr><td data-key="Format name <span class="tag today">Today</span>"><div>screen-short</div></td><td data-key="Takes in"><div>A recording and transcript</div></td><td data-key="Produces"><div>Row 3 · 30–60 seconds · vertical social delivery. No story pattern. Choose row 3 by number for wide.</div></td><td data-key="Who"><div>vp new --format screen-short</div></td></tr>
+</tbody></table></div>
+</details>
+<p>Today <code>script.preset</code> holds only a toolkit format name. <code>vp new</code> records its row and suggests a pattern where available. <code>vp beats --pattern</code> applies that choice to a new plan.</p>
+<h3>3 · Advanced</h3>
+<p>All 39 settings appear below, including the 26 starting choices. Open a row for its allowed values, inputs, output and who uses it. <b>Today</b> identifies the underlying command or field. All controls and automatic model assignments are <b>Proposed</b>. A locked setting has only its displayed value.</p>
+<details class="group"><summary>How the Advanced pane works<small>7 controls</small></summary>
+<div class="sheet"><table><thead><tr><th scope="col" style="width:21%">Control <span class="tag proposed">Proposed</span></th><th scope="col" style="width:22%">Takes in</th><th scope="col" style="width:36%">Produces</th><th scope="col" style="width:21%">Who</th></tr></thead><tbody>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Section sidebar</div></td><td data-key="Takes in"><div>The Advanced settings sections in display order</div></td><td data-key="Produces"><div>One selected section with the current preset name still visible</div></td><td data-key="Who"><div>The Operator chooses a settings section.</div></td></tr>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Film title</div></td><td data-key="Takes in"><div>An optional film title from the Operator or the film folder name</div></td><td data-key="Produces"><div>Names the film in the script. The folder keeps its own name.</div></td><td data-key="Who"><div>The Operator names the film. vp new saves the title.</div></td></tr>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Client name</div></td><td data-key="Takes in"><div>A client film and an optional name from the Operator</div></td><td data-key="Produces"><div>Records the client for this film. For Internal, hide this field and omit the client flag. Preserve existing client work.</div></td><td data-key="Who"><div>The Operator names the client. vp new records the name.</div></td></tr>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Settings rows</div></td><td data-key="Takes in"><div>A section, its available options and current values</div></td><td data-key="Produces"><div>Rows with a plain label, control, help and reset to the type default. Keep locked rules visible and read-only.</div></td><td data-key="Who"><div>Operator using the proposed settings pane</div></td></tr>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Shot strip</div></td><td data-key="Takes in"><div>Material and the draft shot plan</div></td><td data-key="Produces"><div>One thumbnail per shot, its source and editable route. Show missing files and the resulting film route.</div></td><td data-key="Who"><div>Operator and Astra 6.3 (gpt-6.3-astra, Codex, high)</div></td></tr>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Live preview</div></td><td data-key="Takes in"><div>Current values and selected shot or sentence</div></td><td data-key="Produces"><div>A still, words and sound markers with the effect described on the changed row. Keep a text equivalent.</div></td><td data-key="Who"><div>Operator · Proposed settings preview</div></td></tr>
+<tr><td data-key="Control <span class="tag proposed">Proposed</span>"><div>Make a preview</div></td><td data-key="Takes in"><div>Valid values and a script or source</div></td><td data-key="Produces"><div>Same review request as the other panes. Return to the named row if a setting prevents a build.</div></td><td data-key="Who"><div>The Operator presses Make to prepare a review copy.</div></td></tr>
+</tbody></table></div>
+</details>
+<div class="actions" hidden id="filter"><input type="search" aria-label="Find a setting" placeholder="Find a setting or value"><small role="status" id="count">39 settings</small><button class="btn" data-expand="dials" hidden>Expand all settings</button></div><div id="dials">
+<details class="group" open><summary>Film setup<small>7 settings</small></summary>
+<details class="setting" id="dial-film_type"><summary><b>Film type</b><span class="def">Narrated explainer<small>Default · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Narrated explainer</span><span>Product demo</span><span>System / architecture walkthrough</span><span>Data story</span><span>Process or how-to</span><span>Ontology or concept map</span><span>Short social clip</span><span>Talk or lecture visuals</span></div>
+<p>Choose a card by what the viewer needs to learn.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of film type or its displayed default</dd><dt>Produces</dt><dd>Loads a writing guide, pacing advice and initial settings. Changing the format later keeps this brief.</dd><dt>Who</dt><dd>Operator and Astra 6.3 (gpt-6.3-astra, Codex, high)</dd></dl>
+</div></details>
+<details class="setting" id="dial-title"><summary><b>Film title</b><span class="def">Blank · Use the folder name<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Blank (use the folder name)</span><span>Text</span></div>
+<p>Enter a title or leave this blank to use the film folder name.</p>
+<dl class="io"><dt>Takes in</dt><dd>An optional film title from the Operator or the film folder name</dd><dt>Produces</dt><dd>Names the film in the script. The folder keeps its own name.</dd><dt>Who</dt><dd>The Operator names the film. vp new saves the title.</dd></dl>
+<p class="save"><span class="tag today">Today</span>vp new &lt;film&gt; --title &lt;title&gt; → work/script.json title. Omit --title when blank.</p>
+</div></details>
+<details class="setting" id="dial-format"><summary><b>Film format</b><span class="def">1 · Paper or article explainer<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>1 · Paper or article explainer</span><span>2 · Data story</span><span>3 · Screen recording to short</span><span>4 · Trailer for a written piece</span><span>5 · Gift or story film</span><span>6 · Promotional film</span><span>7 · Product or persona film</span><span>8 · Social short</span><span>walkthrough · Follow one request · row 1</span><span>data-story · Start with one data file · row 2</span><span>screen-short · Vertical screen recording · row 3</span><span>doc-video · Film with a companion page · row 1</span></div>
+<p>Choose a starting format by name. Quick setup presets save more than a format. Format rows 4–7 have no film-type card yet. Choose Trailer for a written piece, Gift or story film, Promo or Product or persona film in the Film format menu.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of format or its displayed default</dd><dt>Produces</dt><dd>Social shorts and vertical screen recordings start tall. Film with a companion page creates work/facts.json for shared facts and doc.html for the page. For a walkthrough, data story or companion page, the proposed screen suggests a story order for the first shot plan. The Operator can change it. Choosing a format alone does not run vp beats.</dd><dt>Who</dt><dd>vp new and vp beats</dd></dl>
+<p class="save"><span class="tag today">Today</span>vp new &lt;film&gt; --format &lt;row or name&gt; → work/script.json format and, for a name, preset</p>
+</div></details>
+<details class="setting" id="dial-tier"><summary><b>Production options</b><span class="def">Local tools and supplied files<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>code-only · Local tools and supplied files</span><span>full · Include outside services</span></div>
+<p>Use local tools for drawings, supplied files and local narration. Include outside services for other voices or generated footage.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of tier or its displayed default</dd><dt>Produces</dt><dd>Sets the available services and which George voice reads the script. The format guide recommends outside services for rows 5–7. The Operator must choose that option explicitly.</dd><dt>Who</dt><dd>vp new, Astra 6.3 (gpt-6.3-astra, Codex, high) and vp estimate</dd></dl>
+<p class="save"><span class="tag today">Today</span>vp new &lt;film&gt; --tier &lt;tier&gt; → work/script.json tier</p>
+</div></details>
+<details class="setting" id="dial-aspect"><summary><b>Frame shape</b><span class="def">Wide (16:9)<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Wide (16:9)</span><span>Tall (9:16)</span></div>
+<p>Choose wide or tall. Check that delivery matches the selected shape.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of frame shape or its displayed default</dd><dt>Produces</dt><dd>Sets the planned frame and safe margins. Recording the choice alone leaves the output size unchanged.</dd><dt>Who</dt><dd>vp classify, vp render and vp framing</dd></dl>
+<p class="save"><span class="tag today">Today</span>vp new &lt;film&gt; --aspect &lt;shape&gt; → work/classification.json aspect. Set work/script.json delivery.size separately.</p>
+<p>Stage templates need 1920×1080. A tall film needs a compatible page and delivery size.</p>
+</div></details>
+<details class="setting" id="dial-client"><summary><b>Film audience</b><span class="def">Internal<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Internal</span><span>Client</span></div>
+<p>Confirm client work when applicable. Preserve an existing client designation, including HMSA or BDC indicators.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of audience or its displayed default</dd><dt>Produces</dt><dd>Choosing Client shows the Client name field and requires final review. Any film with cash charges also requires final review.</dd><dt>Who</dt><dd>Operator, vp new and vp deliver</dd></dl>
+<p class="save"><span class="tag today">Today</span>vp new &lt;film&gt; --client [name] → work/script.json client. Omit the flag for internal work.</p>
+</div></details>
+<details class="setting" id="dial-client_name"><summary><b>Client name</b><span class="def">Blank · No name supplied<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Blank (unnamed client)</span><span>Client name as text</span></div>
+<p>When the audience is Client, enter the name if known. A blank name still marks the film as client work.</p>
+<dl class="io"><dt>Takes in</dt><dd>A client film and an optional name from the Operator</dd><dt>Produces</dt><dd>Records the client for this film. For Internal, hide this field and omit the client flag. Preserve existing client work.</dd><dt>Who</dt><dd>The Operator names the client. vp new records the name.</dd></dl>
+<p class="save"><span class="tag today">Today</span>vp new &lt;film&gt; --client [name] → work/script.json client. For an unnamed client pass --client alone, which stores “client”.</p>
+</div></details>
+</details>
+<details class="group" open><summary>Words and timing<small>7 settings</small></summary>
+<details class="setting" id="dial-strictness"><summary><b>Word strictness</b><span class="def">Every word<small>Default · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Every word</span><span>Key words</span><span>Main idea</span></div>
+<p>Choose how much of the sentence needs a picture. Keep all spoken words.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of word strictness or its displayed default</dd><dt>Produces</dt><dd>Every word covers each meaningful word. Key words covers marked words and lists omissions. Main idea uses a single readable idea with a word report. Time every planned action at all levels.</dd><dt>Who</dt><dd>Astra 6.3 (gpt-6.3-astra, Codex, high) and proposed vp coverage check by Opus 5.5 (claude-opus-5-5, Claude Code, high)</dd></dl>
+</div></details>
+<details class="setting" id="dial-key_words"><summary><b>Key words to show</b><span class="def">Choose in the script<small>Default · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Choose in the script</span><span>Marked words by line and occurrence</span></div>
+<p>In Key words, mark words in their sentence. Suggest the subject and action first.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of key words to show or its displayed default</dd><dt>Produces</dt><dd>Marks the words that need visible treatment. Keep each depicted action tied to its word even when the list is short.</dd><dt>Who</dt><dd>Operator and Astra 6.3 (gpt-6.3-astra, Codex, high)</dd></dl>
+</div></details>
+<details class="setting" id="dial-adjectives"><summary><b>Show adjectives</b><span class="def">Show a state<small>Locked · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Show a state</span></div>
+<p>When shown, a describing word changes the same object.</p>
+<dl class="io"><dt>Takes in</dt><dd>A selected adjective and the object it describes</dd><dt>Produces</dt><dd>A late claim turns amber and gains a clock. Existing board states and badges are available. Requiring this treatment by word is new.</dd><dt>Who</dt><dd>Astra 6.3 (gpt-6.3-astra, Codex, high) and vp stage &lt;film&gt; build</dd></dl>
+</div></details>
+<details class="setting" id="dial-adverbs"><summary><b>Show adverbs</b><span class="def">Show through motion<small>Locked · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Show through motion</span></div>
+<p>When shown, a word like “quickly” changes the movement.</p>
+<dl class="io"><dt>Takes in</dt><dd>A selected adverb and its action</dd><dt>Produces</dt><dd>The stamp snaps down quickly. Drawings can already change speed. Automatically choosing which words to show is proposed.</dd><dt>Who</dt><dd>Astra 6.3 (gpt-6.3-astra, Codex, high) and vp stage &lt;film&gt; build</dd></dl>
+</div></details>
+<details class="setting" id="dial-action_word"><summary><b>Action timing</b><span class="def">Land on the word<small>Locked · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Land on the word</span></div>
+<p>Keep the meaning clear even on Main idea.</p>
+<dl class="io"><dt>Takes in</dt><dd>An action, its target word and measured narration</dd><dt>Produces</dt><dd>The stamp makes contact on “denied”. Preparation can start on “quickly”. A planned start and a planned impact each have their own word.</dd><dt>Who</dt><dd>Astra 6.3 (gpt-6.3-astra, Codex, high) and proposed vp timing checks by Opus 5.5 (claude-opus-5-5, Claude Code, high)</dd></dl>
+</div></details>
+<details class="setting" id="dial-holds"><summary><b>Short holds</b><span class="def">Picture and sound<small>Locked · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Picture and sound</span></div>
+<p>Pause briefly for both key pictures and key sounds. A single pause can serve both.</p>
+<dl class="io"><dt>Takes in</dt><dd>Key visual results and the ends of important sounds</dd><dt>Produces</dt><dd>Keep a key result visible and let its sound finish before the next line. Combine overlapping holds and preserve the action’s word. Today the author can set gaps manually.</dd><dt>Who</dt><dd>Astra 6.3 (gpt-6.3-astra, Codex, high) with vp layout and vp mix</dd></dl>
+</div></details>
+<details class="setting" id="dial-reading_rate"><summary><b>Reading time</b><span class="def">10 characters per second<small>Locked · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>10 characters per second</span></div>
+<p>Allow about 10 characters per second for new on-screen text.</p>
+<dl class="io"><dt>Takes in</dt><dd>New visible text and the time before it disappears</dd><dt>Produces</dt><dd>Compare fully readable time with visible character count divided by 10 in seconds. Keep any longer existing minimum. Count simultaneous new labels together, exclude unchanged text and skip the calculation for a picture without text.</dd><dt>Who</dt><dd>Proposed extension to python3.14 -m vp.actors check &lt;film&gt; by Opus 5.5 (claude-opus-5-5, Claude Code, high)</dd></dl>
+</div></details>
+</details>
+<details class="group"><summary>Visual style<small>10 settings</small></summary>
+<details class="setting" id="dial-look_family"><summary><b>Look family</b><span class="def">Varied layouts<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>hybrid · Varied layouts</span><span>board-classic · Diagram boards</span><span>editorial · Text and open space</span><span>directed · Close-ups and comparisons</span></div>
+<p>Choose varied shots, diagram boards, open text layouts or close-ups and comparisons.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of look family or its displayed default</dd><dt>Produces</dt><dd>Suggests a layout for each idea in the shot plan. Varied layouts can combine diagrams, text and close-ups even when code draws every shot.</dd><dt>Who</dt><dd>vp beats and Astra 6.3 (gpt-6.3-astra, Codex, high)</dd></dl>
+<p class="save"><span class="tag today">Today</span>vp beats &lt;film&gt; --variety &lt;name&gt; → work/beats.md presentation</p>
+</div></details>
+<details class="setting" id="dial-index_look"><summary><b>Motion Index reference</b><span class="def">None<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>None</span><span>Choose from Motion Index</span></div>
+<p>Optional. Choose an available style from the external catalogue. Show its real name once selected.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of motion index reference or its displayed default</dd><dt>Produces</dt><dd>Saves the Operator’s visual reference for the picture maker. It does not select a kit board or repaint a shot.</dd><dt>Who</dt><dd>Operator, vp look and Astra 6.3 (gpt-6.3-astra, Codex, high)</dd></dl>
+<p class="save"><span class="tag today">Today</span>vp look &lt;film&gt; set &lt;style-id&gt; --via button → work/look.json style_id, family and name</p>
+<p>The external catalogue is unavailable offline. Leave the reference at None here.</p>
+</div></details>
+<details class="setting" id="dial-palette"><summary><b>Scene colours and style</b><span class="def">Navy blue<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>navy · Navy blue</span><span>kit-dark · Dark charcoal</span><span>System or process diagram</span></div>
+<p>Choose navy blue or charcoal for a background, or a system or process diagram with a cream or navy background.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of background or diagram style</dd><dt>Produces</dt><dd>Navy blue and dark charcoal set scene colours. The diagram style supplies shapes, labels and connectors. Recording the choice alone leaves the drawing unchanged.</dd><dt>Who</dt><dd>vp classify and vp stage &lt;film&gt; build</dd></dl>
+<p class="save"><span class="tag today">Today</span>vp new &lt;film&gt; --palette &lt;name&gt; records the choice in work/classification.json. In work/stage.json use palette for navy or kit-dark. For diagrams use pack set to diagram and choose a variant, cream or navy.</p>
+</div></details>
+<details class="setting" id="dial-theme"><summary><b>Drawing theme</b><span class="def">Match the background<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Automatic · Match the background</span><span>P01 · Navy blue</span><span>P02 · Dark charcoal</span><span>P03 · Claim card colours</span><span>P04 · Warm cream</span></div>
+<p>Automatic matching uses navy blue on navy and charcoal on dark scenes. Other options include claim card colours and warm cream.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of drawing theme or its displayed default</dd><dt>Produces</dt><dd>Changes the colours of supported drawings while keeping the scene background.</dd><dt>Who</dt><dd>vp stage &lt;film&gt; build and vp storyboard</dd></dl>
+<p class="save"><span class="tag today">Today</span>work/stage.json shots[].data.theme for shots with reusable drawings. Omit for automatic matching. Navy uses P01, charcoal P02, claim card colours P03 and cream P04.</p>
+</div></details>
+<details class="setting" id="dial-kit_use"><summary><b>Use the render kit</b><span class="def">Parts only<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Parts only</span><span>Whole film</span></div>
+<p>Use individual diagrams and icons as needed. Choose Whole film only on request.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of individual kit drawings or a whole kit film</dd><dt>Produces</dt><dd>Parts only keeps the film page and permits Lineage or Registry. Whole film requires a kit look and fictional examples. Check frame shape and captions before continuing.</dd><dt>Who</dt><dd>vp stage &lt;film&gt; build or vp kit &lt;film&gt; build</dd></dl>
+<p class="save"><span class="tag today">Today</span>Parts use work/stage.json shots[].plate.kit where applicable. Whole films use work/kit.json.</p>
+<p>Whole films require an explicit request. The kit defaults to burned-in captions. Set off explicitly for no captions. Selectable captions are unavailable there.</p>
+</div></details>
+<details class="setting" id="dial-kit_look"><summary><b>Kit look</b><span class="def">No kit drawing<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>None · No kit drawing</span><span>lineage · Lineage · flows</span><span>registry · Registry · records and maps</span><span>working-ledger · Working Ledger · whole film only</span></div>
+<p>Parts only supports Lineage for flows and Registry for records and maps. Working Ledger is for a whole kit film only. It shows approvals and money in a wide frame on Paper.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of kit look or its displayed default</dd><dt>Produces</dt><dd>Disable Working Ledger when “Parts only” is selected or the frame is tall. Offer only matching Lineage and Registry drawings as parts. Whole film requires a look. If a change leaves an invalid look, block Make and show how to correct it.</dd><dt>Who</dt><dd>vp stage &lt;film&gt; build or vp kit &lt;film&gt; build</dd></dl>
+<p class="save"><span class="tag today">Today</span>For Parts only, work/stage.json shots[].plate.kit.look accepts lineage or registry. For Whole film, work/kit.json look also accepts working-ledger.</p>
+</div></details>
+<details class="setting" id="dial-kit_palette"><summary><b>Kit colours</b><span class="def">Paper<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Paper</span><span>dark · Dark background</span><span>Ink</span></div>
+<p>Available with a kit look. Working Ledger uses paper only.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of kit colours or its displayed default</dd><dt>Produces</dt><dd>Use the kit drawing’s own colours. Disable Dark and Ink for Working Ledger.</dd><dt>Who</dt><dd>vp stage &lt;film&gt; build or vp kit &lt;film&gt; build</dd></dl>
+<p class="save"><span class="tag today">Today</span>work/stage.json shots[].plate.kit.palette or work/kit.json palette</p>
+</div></details>
+<details class="setting" id="dial-pack"><summary><b>Industry pack for setup</b><span class="def">No industry selected<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>none · No industry selected</span><span>payer · Health insurance</span><span>enterprise-data · Enterprise data</span></div>
+<p>These are the kit choices recorded when starting a film.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of industry pack for setup or its displayed default</dd><dt>Produces</dt><dd>Records the industry for planning. Choosing this alone leaves the drawing vocabulary unchanged.</dd><dt>Who</dt><dd>vp classify and Astra 6.3 (gpt-6.3-astra, Codex, high)</dd></dl>
+<p class="save"><span class="tag today">Today</span>vp new &lt;film&gt; --pack &lt;name&gt; → work/classification.json pack</p>
+</div></details>
+<details class="setting" id="dial-domain"><summary><b>Industry words and symbols</b><span class="def">No special vocabulary<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>None · No special vocabulary</span><span>payer · Health insurance</span><span>software-architecture · Software architecture</span><span>data-analytics · Data analysis</span><span>consulting-exec · Executive consulting</span></div>
+<p>Pick the terms and symbols for the story separately from the industry recorded at setup.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of industry words and symbols or its displayed default</dd><dt>Produces</dt><dd>Guides drawing suggestions for words such as “plan”. The files already exist in library/ontology.json and library/domains/.</dd><dt>Who</dt><dd>vp beats and Astra 6.3 (gpt-6.3-astra, Codex, high)</dd></dl>
+<p class="save"><span class="tag today">Today</span>vp beats &lt;film&gt; --domain &lt;name&gt; → work/beats.md. Omit for None.</p>
+</div></details>
+<details class="setting" id="dial-pattern"><summary><b>Story pattern</b><span class="def">No suggested order<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>None · No suggested order</span><span>before-after · Before and after</span><span>request-flow · Follow one request</span><span>cost-breakdown · Where the money goes</span><span>release-diff · What changed in this release</span><span>martini-glass-brief · Answer first, then supporting details</span></div>
+<p>Start from a comparison, a request, costs, release changes or a finding with supporting detail.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of story pattern or its displayed default</dd><dt>Produces</dt><dd>Suggests an order for the first shot plan. Keeps any plan already written. The patterns are in library/patterns.json.</dd><dt>Who</dt><dd>vp beats and Astra 6.3 (gpt-6.3-astra, Codex, high)</dd></dl>
+<p class="save"><span class="tag today">Today</span>vp beats &lt;film&gt; --pattern &lt;name&gt; → work/beats.md. Omit for None.</p>
+</div></details>
+</details>
+<details class="group"><summary>Voice and sound<small>4 settings</small></summary>
+<details class="setting" id="dial-voice"><summary><b>Narration voice</b><span class="def">George<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>George</span><span>Lily</span><span>Other named voice</span></div>
+<p>George uses Kokoro with local tools and ElevenLabs with outside services. Ji &amp; Operator: Power Couple keeps Lily unless the Operator changes it. Verify other voices before use. Show when the service changes.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of voice or its displayed default</dd><dt>Produces</dt><dd>Records the selected narrator. Rebuild word times after a new reading. Stop if the requested voice is missing.</dd><dt>Who</dt><dd>vp kokoro narrate &lt;film&gt; --voice &lt;name&gt; or vp eleven narrate &lt;film&gt; --voice &lt;name&gt;, then vp draft</dd></dl>
+<p class="save"><span class="tag today">Today</span>work/script.json voice. vp new reads RULES.md voice.default. Apply a series choice after creation.</p>
+<p>Kokoro’s local voice names are George, Heart, Bella, Emma and Michael. This screen offers George locally. Verify the provider for other names. Lily requires another route.</p>
+</div></details>
+<details class="setting" id="dial-captions"><summary><b>Caption display</b><span class="def">Off<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>none · Off</span><span>Selectable</span><span>burned-in · Burned in</span></div>
+<p>Off by default, including social clips. The format guide suggests offering burned-in captions first for row 8 at script review. The Operator’s standing choice and vp new keep captions off unless he asks. Record his words.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of captions or its displayed default</dd><dt>Produces</dt><dd>All built-in presets start with captions off. Selectable adds a subtitle switch. Burned in puts words on the picture. Whole kit films burn in captions unless the screen explicitly writes off. They cannot use selectable captions.</dd><dt>Who</dt><dd>vp captions, vp encode and, for whole kit films, vp kit &lt;film&gt; build</dd></dl>
+<p class="save"><span class="tag today">Today</span>work/script.json captions.mode and captions.choice_words. For a whole kit film also set work/kit.json captions to off or burned-in.</p>
+<p>Record the Operator’s request verbatim for selectable or burned-in captions. Inspect burned-in text in the picture.</p>
+</div></details>
+<details class="setting" id="dial-music"><summary><b>Background music</b><span class="def">No music<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>none · No music</span><span>score · Compose background music</span><span>Local file · Choose a music file</span></div>
+<p>Choose silence under the voice, music composed by the toolkit or a file you supply.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of background music or its displayed default</dd><dt>Produces</dt><dd>Sets music beneath the narration. With a new score, rebuild timed cuts and repeat framing, drawing checks and mix.</dd><dt>Who</dt><dd>vp mix and vp stage &lt;film&gt; build for timed stage cuts</dd></dl>
+<p class="save"><span class="tag today">Today</span>vp mix &lt;film&gt; --bed none|score|&lt;file&gt; → work/place.json music and mix.mute</p>
+<p>Choose an audio file for Local file. If a score shifts a cut, repeat stage build, frame and actor checks, and mix.</p>
+</div></details>
+<details class="setting" id="dial-sfx"><summary><b>Sound effects</b><span class="def">Match sounds to actions<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>auto · Match sounds to actions</span><span>on · Use existing sounds when available</span><span>none · No sound effects</span></div>
+<p>Match sounds to visible actions, use existing sounds and match them automatically if missing, or mute all effects.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of sound effects or its displayed default</dd><dt>Produces</dt><dd>Add, keep or mute small sounds. The proposed screen matches them to actions by default. A film with no sound choices can have voice alone.</dd><dt>Who</dt><dd>vp mix and vp sfx</dd></dl>
+<p class="save"><span class="tag today">Today</span>vp mix &lt;film&gt; --sfx auto|on|none → work/place.json sound cues and mix.mute</p>
+</div></details>
+</details>
+<details class="group"><summary>Route per shot<small>3 settings</small></summary>
+<details class="setting" id="dial-route_plan"><summary><b>Starting shot plan</b><span class="def">Code throughout<small>Default · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Code throughout</span><span>Recording and callouts</span><span>Slides and diagrams</span><span>Still images</span><span>Video clips</span></div>
+<p>Choose how to assign shots before editing them one at a time.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s starting plan for the shots</dd><dt>Produces</dt><dd>Use drawings throughout, pair recordings with drawn explanations, or pair supplied slides with diagrams. Still images and Video clips start every shot with the selected kind of material.</dd><dt>Who</dt><dd>Astra 6.3 (gpt-6.3-astra, Codex, high)</dd></dl>
+</div></details>
+<details class="setting" id="dial-shot_route"><summary><b>Route for each shot</b><span class="def">Use the shot plan<small>Default · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Use plan · Use the shot plan</span><span>Draw with code</span><span>Still image</span><span>video · Video clip</span></div>
+<p>Use the plan or choose a drawing, still image or video clip for this shot. Show Hybrid only when different shots use different methods.</p>
+<dl class="io"><dt>Takes in</dt><dd>Each shot ID, its starting choice and any override</dd><dt>Produces</dt><dd>Save one choice per shot. The toolkit currently accepts free text. The three choices and the Hybrid film summary are proposed. Hybrid is never a shot choice.</dd><dt>Who</dt><dd>Astra 6.3 (gpt-6.3-astra, Codex, high) → Fable 5.2 (claude-fable-5-2, Claude Code, high, xhigh for Blender/3D) → Opus 5.5 (claude-opus-5-5, Claude Code, high) for the selected material. vp stage or the film page places it. vp render draws the frames.</dd></dl>
+<p class="save"><span class="tag today">Today</span>work/shots.json shots[].route beside id. Keep actual provider and file details with the shot.</p>
+<p>The stored route is free text. The listed menu and the Hybrid summary are proposed.</p>
+</div></details>
+<details class="setting" id="dial-asset_source"><summary><b>Image or clip source</b><span class="def">Supplied<small>Default · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Supplied</span><span>Generate</span></div>
+<p>For a still or clip, supply a file or ask for one to be created. Disable this choice for drawings made with code.</p>
+<dl class="io"><dt>Takes in</dt><dd>Operator’s choice of image or clip source or its displayed default</dd><dt>Produces</dt><dd>Use existing material when available. Flag missing files. Include outside services and an estimate before creating new material. Image creation and edits use the built-in Codex image tool under RULES.md ruling 8.</dd><dt>Who</dt><dd>Astra 6.3 (gpt-6.3-astra, Codex, high) → Fable 5.2 (claude-fable-5-2, Claude Code, high, xhigh for Blender/3D) → Opus 5.5 (claude-opus-5-5, Claude Code, high) for picture work, vp estimate for cost</dd></dl>
+<p>Supply the actual file or identify the provider and estimate. Generated stills use Codex image_gen. No single video provider is specified.</p>
+</div></details>
+</details>
+<details class="group"><summary>Picture and timing checks<small>4 settings</small></summary>
+<details class="setting" id="dial-framing"><summary><b>Keep content in frame</b><span class="def">On<small>Locked · Supported in vp</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>On</span></div>
+<p>Required on every frame. Show which label or object crosses the safe area.</p>
+<dl class="io"><dt>Takes in</dt><dd>Rendered frames and the film’s safe margins</dd><dt>Produces</dt><dd>Blocks a failing render. Compatible board checks also inspect text size and crowding.</dd><dt>Who</dt><dd>vp framing &lt;film&gt;, vp render and python3.14 -m vp.actors check &lt;film&gt;</dd></dl>
+<p class="save"><span class="tag today">Today</span>vp framing &lt;film&gt; saves checks of the film page in work/framing-check.json. Checks of reusable drawings go in work/actors-check.json.</p>
+</div></details>
+<details class="setting" id="dial-anchor_guard"><summary><b>Stop on a moved word</b><span class="def">On<small>Locked · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>On</span></div>
+<p>Compare the saved line, word position and spelling with the edited script before rebuilding.</p>
+<dl class="io"><dt>Takes in</dt><dd>Saved action anchors and the edited script</dd><dt>Produces</dt><dd>Fail the build on a moved, removed or replaced target. Name the line and old and new position. Confirm the intended occurrence and rebuild. New audio timing alone is fine.</dd><dt>Who</dt><dd>Proposed check at vp layout and vp stage &lt;film&gt; build by Opus 5.5 (claude-opus-5-5, Claude Code, high)</dd></dl>
+</div></details>
+<details class="setting" id="dial-cue_check"><summary><b>Check every cue</b><span class="def">On<small>Locked · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>On</span></div>
+<p>Check each planned start and impact against its own word window. Include the actual start of a planned sound. The first visible denial must occur on “denied”.</p>
+<dl class="io"><dt>Takes in</dt><dd>Planned picture and sound cues, measured word windows and observed cue times</dd><dt>Produces</dt><dd>Check the measured event time against the word start and end. Flag missing, early and late cues by shot and word. A missing or approximate time stays unverified until aligned. Stop for correction.</dd><dt>Who</dt><dd>Proposed vp check built by Opus 5.5 (claude-opus-5-5, Claude Code, high)</dd></dl>
+</div></details>
+<details class="setting" id="dial-coverage"><summary><b>Check visible words</b><span class="def">On<small>Locked · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>On</span></div>
+<p>Apply the selected strictness before accepting the picture.</p>
+<dl class="io"><dt>Takes in</dt><dd>Selected strictness, marked words and the drawing events</dd><dt>Produces</dt><dd>List missing required states, movements and actions. At Main idea report individual words without failing omissions. Keep the timing checks active.</dd><dt>Who</dt><dd>Proposed extension to python3.14 -m vp.actors check &lt;film&gt; by Opus 5.5 (claude-opus-5-5, Claude Code, high)</dd></dl>
+</div></details>
+</details>
+<details class="group"><summary>Model assignments<small>4 settings</small></summary>
+<details class="setting" id="dial-visual_models"><summary><b>On-screen work</b><span class="def">Astra 6.3, then Fable 5.2, then Opus 5.5<small>Locked · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Astra 6.3 (gpt-6.3-astra, Codex, high) → Fable 5.2 (claude-fable-5-2, Claude Code, high, xhigh for Blender/3D) → Opus 5.5 (claude-opus-5-5, Claude Code, high) · Astra 6.3, then Fable 5.2, then Opus 5.5</span></div>
+<p>Applies to images, video, animation, drawn scenes and components, shaders and Blender/3D.</p>
+<dl class="io"><dt>Takes in</dt><dd>The selected shots and visual brief</dd><dt>Produces</dt><dd>Assigns the picture work in the decided order. Use high for ordinary visual work and xhigh for Fable on Blender/3D. This does not change provider permissions.</dd><dt>Who</dt><dd>Astra 6.3 (gpt-6.3-astra, Codex, high) → Fable 5.2 (claude-fable-5-2, Claude Code, high, xhigh for Blender/3D) → Opus 5.5 (claude-opus-5-5, Claude Code, high)</dd></dl>
+</div></details>
+<details class="setting" id="dial-tool_model"><summary><b>Pipeline tools</b><span class="def">Opus 5.5 for toolkit changes<small>Locked · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Opus 5.5 (claude-opus-5-5, Claude Code, high) · Opus 5.5 for toolkit changes</span></div>
+<p>Builds and maintains the video toolkit, its checks and the proposed settings screen.</p>
+<dl class="io"><dt>Takes in</dt><dd>A separate request to change the toolkit</dd><dt>Produces</dt><dd>Identifies who maintains the tools. Make never rewrites them.</dd><dt>Who</dt><dd>Opus 5.5 (claude-opus-5-5, Claude Code, high)</dd></dl>
+</div></details>
+<details class="setting" id="dial-clarity"><summary><b>Video clarity</b><span class="def">Neon for video, Astra 6.3 for still frames if needed<small>Locked · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Neon (gemini-4-neon-high, agy CLI, high) · Neon for video, Astra 6.3 for still frames if needed</span></div>
+<p>Judge legibility, clutter, order and whether the pictures explain the idea without sound. For a revision, compare both cuts against the same written questions twice. If Neon is unavailable, Astra 6.3 can check a grid of still frames.</p>
+<dl class="io"><dt>Takes in</dt><dd>The intended explanation and a review movie, or a grid of stills if Neon is unavailable</dd><dt>Produces</dt><dd>Return notes on clutter, legibility and sequence. If Neon is unavailable, use Astra 6.3 (gpt-6.3-astra, medium) on contact-sheet images via codex exec -i. These PNG grids show selected frames. Only a different model may review the author’s work. If no eligible reviewer is available, mark the review pending. Code checks timing and framing. The local vp critique command offers advice without calling a service.</dd><dt>Who</dt><dd>Neon (gemini-4-neon-high, agy CLI, high) reviews video. Astra 6.3 can review selected stills if Neon is unavailable. Use a fresh read-only session with a model other than the author.</dd></dl>
+</div></details>
+<details class="setting" id="dial-independent_review"><summary><b>Separate reviewer</b><span class="def">Fresh, read-only, different model<small>Locked · Proposed</small></span></summary><div class="body">
+<div class="key">Allowed values</div><div class="options"><span>Fresh, read-only, different model</span></div>
+<p>Never let a model review its own change.</p>
+<dl class="io"><dt>Takes in</dt><dd>The unchanged candidate, author and relevant sources</dd><dt>Produces</dt><dd>A separate review of the unchanged work, with findings sent to its author.</dd><dt>Who</dt><dd>Fresh read-only session with a different model. For Astra film code use Opus 5.5 (claude-opus-5-5, Claude Code, high). For Opus tool code use Astra 6.3 (gpt-6.3-astra, Codex, xhigh). For Fable or Opus film code, the reviewer is the Operator's call.</dd></dl>
+</div></details>
+</details>
+</div>
+</section>
+<section id="make"><div class="xs-kicker">Film type · 05</div><h2>Make steps <span class="tag proposed">Proposed</span></h2>
+<p>Make prepares a review copy and stops. Open each step to see what it takes in, what it produces and who does it. The model assignments are proposed. <code>vp</code> means <code>python3.14 -m vp</code>. Commands identify the tool and may omit film-specific arguments.</p>
+<p>On the short internal route, the Operator sees the script and movie together at step 15. On the full route he reviews the script at step 5 before production narration.</p>
+<div class="actions"><small>15 steps · Select a step for its handoff</small><button class="btn" data-expand="steps" hidden>Expand all steps</button></div><div class="sheet" id="steps">
+<details class="step" open><summary><span class="n">01</span><b>Check the selected settings</b><span class="tag proposed">Proposed</span></summary><div class="body"><dl class="io"><dt>Takes in</dt><dd>Source, film title or folder name, client details, card, preset or Custom, shot choices and locked rules</dd><dt>Produces</dt><dd>A valid request or specific corrections. Check files, client status, voice, shape and captions. Disable Working Ledger for Parts only or tall frames. Require Paper for Working Ledger. Block an empty source or an incompatible choice.</dd><dt>Who</dt><dd>Operator and the proposed Make button, built by Opus 5.5 (claude-opus-5-5, Claude Code, high)</dd></dl></div></details>
+<details class="step"><summary><span class="n">02</span><b>Create one film folder</b><span class="tag today">Today</span></summary><div class="body"><dl class="io"><dt>Takes in</dt><dd>Title or folder name, format, production options, palette, frame shape, industry, audience and optional client name</dd><dt>Produces</dt><dd>A local film folder under ~/vp-work with work/script.json, work/shots.json and the classification record. A format name supplies its row. Keep the original words separate from inferred choices. A blank title uses the folder name. For Client, pass the name if supplied or use the client flag alone. Omit it for Internal.</dd><dt>Who</dt><dd>vp new &lt;film&gt; [--title &lt;title&gt;] --format &lt;row or name&gt; --tier &lt;tier&gt; --palette &lt;palette&gt; --aspect &lt;shape&gt; --pack &lt;pack&gt; [--client [name]] · vp classify. Preserve the Operator’s wording with --words.</dd></dl></div></details>
+<details class="step"><summary><span class="n">03</span><b>Prepare the script and shot list</b><span class="tag proposed">Proposed writer</span></summary><div class="body"><dl class="io"><dt>Takes in</dt><dd>The complete source, writing guide, chosen narrator, captions, look and shot choices</dd><dt>Produces</dt><dd>Editable lines in work/script.json, source coverage for documents, a route per shot in work/shots.json and estimated items in work/estimate.json. Use a supplied script as written. For a recording use its transcript. For data keep each figure tied to the named file.</dd><dt>Who</dt><dd>Astra 6.3 (gpt-6.3-astra, Codex, high) with vp script &lt;film&gt; source &lt;file or URL&gt; for supported documents. The Operator can choose a reference with vp look.</dd></dl></div></details>
+<details class="step"><summary><span class="n">04</span><b>Check the plan before recording</b><span class="tag today">Today</span></summary><div class="body"><dl class="io"><dt>Takes in</dt><dd>Script, shot list, look family, optional industry words and pattern, estimated items</dd><dt>Produces</dt><dd>Writing findings, an editable work/beats.md and a cost estimate. Fix hard writing problems. Ask before any cash charge and log credit use. A source that needs more space gets more shots. For a new film the author prepares the estimate. vp estimate totals the items. Record each attempt with vp ledger, including retries. For cash, get the Operator’s explicit yes to the amount before charging and again before exceeding it.</dd><dt>Who</dt><dd>vp script &lt;film&gt; check, vp beats &lt;film&gt; --variety &lt;family&gt; [--domain &lt;pack&gt;] [--pattern &lt;name&gt;], vp check &lt;film&gt; and vp estimate &lt;film&gt;</dd></dl></div></details>
+<details class="step"><summary><span class="n">05</span><b>Pause for script review when required</b><span class="tag today">Today</span></summary><div class="body"><dl class="io"><dt>Takes in</dt><dd>Editable script, planned beats, voice, captions and estimate</dd><dt>Produces</dt><dd>For a free internal 15–60 second code-only preview with library drawings and default Kokoro narration, the Operator reviews script and movie together. For other work, wait for his script and voice decision before production narration. Offer short clips first for new looks or kinds of film, before committing to the whole build.</dd><dt>Who</dt><dd>Operator and vp gate &lt;film&gt; G1 for his script decision</dd></dl></div></details>
+<details class="step"><summary><span class="n">06</span><b>Mark what must appear</b><span class="tag proposed">Proposed</span></summary><div class="body"><dl class="io"><dt>Takes in</dt><dd>Current script, strictness, key word selections, existing anchors and planned pauses</dd><dt>Produces</dt><dd>A per-word list of pictures, states, movement, actions, carried words and omissions. Stop a revision if an anchored word moved or vanished. Confirm the intended word before rebuilding.</dd><dt>Who</dt><dd>Astra 6.3 (gpt-6.3-astra, Codex, high) and the proposed anchor guard by Opus 5.5 (claude-opus-5-5, Claude Code, high)</dd></dl></div></details>
+<details class="step"><summary><span class="n">07</span><b>Record and time the words</b><span class="tag today">Today</span></summary><div class="body"><dl class="io"><dt>Takes in</dt><dd>Narration lines, chosen voice and approved route</dd><dt>Produces</dt><dd>Prepared voice takes with audio/vo_final/&lt;id&gt;.words.json for each line. Never silently replace a failed voice. Proposed · Ask the Operator before paid ElevenLabs work. Current rules allow logged credit-only use and require an approved amount before cash charges. Use valid Kokoro timings when available. Whisper times the other takes and checks the transcript.</dd><dt>Who</dt><dd>vp kokoro narrate &lt;film&gt; --voice &lt;name&gt; or vp eleven narrate &lt;film&gt; --voice &lt;name&gt;, then vp takes &lt;film&gt; score and vp draft &lt;film&gt; · Kokoro uses hexgrad/Kokoro-82M with bm_george. The ElevenLabs runner defaults to eleven_v4. The default transcription model is mlx-community/whisper-large-v3-turbo.</dd></dl></div></details>
+<details class="step"><summary><span class="n">08</span><b>Place the lines and update the shot plan</b><span class="tag today">Today</span></summary><div class="body"><dl class="io"><dt>Takes in</dt><dd>Prepared word times, line gaps and any explicit pauses</dd><dt>Produces</dt><dd>work/place.json and work/timeline.js put lines on the film clock. Refresh word times in work/beats.md without overwriting written beats.</dd><dt>Who</dt><dd>vp layout &lt;film&gt; and vp beats &lt;film&gt;</dd></dl></div></details>
+<details class="step"><summary><span class="n">09</span><b>Prepare the selected shots</b><span class="tag proposed">Proposed</span></summary><div class="body"><dl class="io"><dt>Takes in</dt><dd>Timed words, shot routes and materials, family, colours, kit choice and holds</dd><dt>Produces</dt><dd>A picture matched to each word cue. Use work/stage.json for compatible scenes, a custom work/film.html for other layouts, or work/kit.json for an explicitly chosen whole kit film. For a new kind of film or look, build only the required samples first, show the Operator, then continue with the chosen direction. Assignments follow decision 8. The screen would assign this work automatically.</dd><dt>Who</dt><dd>Astra 6.3 (gpt-6.3-astra, Codex, high) → Fable 5.2 (claude-fable-5-2, Claude Code, high, xhigh for Blender/3D) → Opus 5.5 (claude-opus-5-5, Claude Code, high). Use Codex image_gen for new or edited images. Use vp blender for scripted 3D.</dd></dl></div></details>
+<details class="step"><summary><span class="n">10</span><b>Build and check the picture</b><span class="tag today">Today</span></summary><div class="body"><dl class="io"><dt>Takes in</dt><dd>Timed scene description or custom page and current frame size</dd><dt>Produces</dt><dd>For a stage film build the scene and check every frame. Check text and crowding on compatible drawings. Fix failures and rebuild. For a whole kit film use its own checked preview.</dd><dt>Who</dt><dd>vp stage &lt;film&gt; build for stage films, vp framing &lt;film&gt; for film pages and python3.14 -m vp.actors check &lt;film&gt; for supported shots. For whole kit use vp kit &lt;film&gt; build then vp kit &lt;film&gt; render --preview.</dd></dl></div></details>
+<details class="step"><summary><span class="n">11</span><b>Mix the preview and prepare captions</b><span class="tag today">Today</span></summary><div class="body"><dl class="io"><dt>Takes in</dt><dd>Narration, music and effects choices, picture timings and caption policy</dd><dt>Produces</dt><dd>Leave captions off unless the Operator asks, including for social clips. For a whole kit film, explicitly set captions to off in work/kit.json when off is selected. A voice and sound mix with separate tracks for checking balance. Prepare a selectable track if requested. For burned-in words draw and inspect them in the picture. Repeat stage build, checks and mix if a score changes cuts.</dd><dt>Who</dt><dd>vp mix &lt;film&gt; --stems --bed &lt;choice&gt; --sfx &lt;choice&gt; and vp captions &lt;film&gt; · vp sfx</dd></dl></div></details>
+<details class="step"><summary><span class="n">12</span><b>Measure words, holds and cues</b><span class="tag proposed">Proposed</span></summary><div class="body"><dl class="io"><dt>Takes in</dt><dd>Required word list, visible text, settled frames, event and sound times, recorded word intervals</dd><dt>Produces</dt><dd>List missing pictures, short beats and cues outside their words. Stop on failed or unverifiable required checks. Correct the named shot, rebuild and recheck. Existing vp actions checks cover only compatible declared actions.</dd><dt>Who</dt><dd>Proposed checks built by Opus 5.5 (claude-opus-5-5, Claude Code, high). Today vp actions &lt;film&gt; check measures compatible actions.</dd></dl></div></details>
+<details class="step"><summary><span class="n">13</span><b>Make a movie for review</b><span class="tag today">Today</span></summary><div class="body"><dl class="io"><dt>Takes in</dt><dd>Checked picture, sound and any captions</dd><dt>Produces</dt><dd>A numbered mixed preview under previews/. Use the exact picture path printed by vp preview. Inspect and record burned-in captions before reuse. Add storyboard.html for a compatible film page.</dd><dt>Who</dt><dd>Default preview uses vp preview &lt;film&gt; (Chrome and FFmpeg), vp encode &lt;film&gt; --picture &lt;picture&gt; --preview-only and vp storyboard &lt;film&gt;. After G1, vp animatic &lt;film&gt; can reuse a checked picture with --picture &lt;picture&gt;.</dd></dl></div></details>
+<details class="step"><summary><span class="n">14</span><b>Review the unchanged work</b><span class="tag proposed">Proposed</span></summary><div class="body"><dl class="io"><dt>Takes in</dt><dd>Unchanged film code, author, movie, intended explanation and a grid of frames if needed</dd><dt>Produces</dt><dd>Independent code findings and separate clarity notes on readability, clutter, order and meaning. Label a review of stills clearly because it cannot assess motion. Code checks timing and framing. Correct findings and review affected work again. Keep the candidate unchanged while it is being reviewed. The Operator chooses a different reviewer when Fable or Opus wrote the film.</dd><dt>Who</dt><dd>Neon (gemini-4-neon-high, high) reviews the movie via agy -p &lt;request&gt; --model gemini-4-neon-high. If Neon is unavailable, use Astra 6.3 (gpt-6.3-astra, medium) on contact-sheet images via codex exec -i. These PNG grids show selected frames. Only a different model may review the author’s work. If no eligible reviewer is available, mark the review pending. Fresh read-only session with a different model. For Astra film code use Opus 5.5 (claude-opus-5-5, Claude Code, high). For Opus tool code use Astra 6.3 (gpt-6.3-astra, Codex, xhigh). For Fable or Opus film code, the reviewer is the Operator's call.</dd></dl></div></details>
+<details class="step"><summary><span class="n">15</span><b>Give the Operator the preview and stop</b><span class="tag today">Today</span></summary><div class="body"><dl class="io"><dt>Takes in</dt><dd>Editable script, stills, mixed preview, storyboard where available, check results, review notes and estimate</dd><dt>Produces</dt><dd>The Operator can request changes by line or shot or approve what he saw. Revisions return to the affected material. Make does not approve, finish or share the film. Record his exact words against the preview he watched. A new mix needs a new decision.</dd><dt>Who</dt><dd>Operator. vp gate &lt;film&gt; G1 and vp gate &lt;film&gt; G3 record only his actual decisions.</dd></dl></div></details>
+</div>
+<h3>When the Operator sends notes back</h3>
+<p>The Operator names a line, shot or drawing. <code>vp.library find</code> resolves a drawing ID. The proposed film author <code>gpt-6.3-astra</code> updates the script or stage in the same folder. <code>vp script snapshot</code> preserves the previous script. Re-record changed lines, refresh timings, then use <code>vp shot</code> for the affected shot and rebuild the mixed preview for review. Shared library changes stay outside Make.</p>
+</section>
+<section id="checks"><div class="xs-kicker">Film type · 06</div><h2>Checks & delivery </h2>
+<p>Fix a failed check where it starts. Rebuild the affected material and repeat its checks. A clean technical report still leaves the meaning, sound and pacing for the Operator to judge.</p>
+<h3>Before the preview <span class="tag today">Today</span></h3>
+<div class="sheet"><table><thead><tr><th scope="col" style="width:21%">Check</th><th scope="col" style="width:22%">Takes in</th><th scope="col" style="width:36%">Produces</th><th scope="col" style="width:21%">Who</th></tr></thead><tbody>
+<tr><td data-key="Check"><div>Check the folder and cost</div></td><td data-key="Takes in"><div>Script, classification, shot IDs, routes and planned costs</div></td><td data-key="Produces"><div>Valid files and a total for cash and credits. Log each attempt. Only the Operator can authorize a cash amount. A client designation stays with the film.</div></td><td data-key="Who"><div>vp check · vp estimate · vp ledger · Operator</div></td></tr>
+<tr><td data-key="Check"><div>Read the script</div></td><td data-key="Takes in"><div>Source coverage, spoken lines, brief and cards</div></td><td data-key="Produces"><div>Resolve missing sections or IDs, unexplained internal terms, repeated contrasts and runs of three sentences of five words or fewer. Check the first and last scenes. The short route requires zero hard findings. Only --strict makes them fail the command.</div></td><td data-key="Who"><div>vp script check · Operator</div></td></tr>
+<tr><td data-key="Check"><div>Check the action</div></td><td data-key="Takes in"><div>Declared actions or a reason to hold for each line</div></td><td data-key="Produces"><div>For supported actions, the change appears from 0.16 s before to 0.25 s after the cue and lasts at least two more frames. Check it at landing and 0.25 s later. It must be absent 0.5 s early where measurable. The renderer warns on stale or failed action reports.</div></td><td data-key="Who"><div>vp actions check · vp render</div></td></tr>
+<tr><td data-key="Check"><div>Keep the frame clear</div></td><td data-key="Takes in"><div>Every rendered frame at its current size, rate and code version</div></td><td data-key="Produces"><div>A passing framing report. Keep 5% clear on all sides of a wide frame. A marked background can bleed. During a marked pan, check text and focus again on settlement. Fix any flagged frames before rendering.</div></td><td data-key="Who"><div>vp framing · vp render video</div></td></tr>
+<tr><td data-key="Check"><div>Check reusable drawings</div></td><td data-key="Takes in"><div>Supported 1080p actor shots</div></td><td data-key="Produces"><div>Zero stand-ins, text at least 36 px and at most five labelled groups. Unlabelled context icons need 64 px and 8 px clearance. Labels must be whole for 0.5 s before the cut, directed money reveals for 2 s.</div></td><td data-key="Who"><div>python3.14 -m vp.actors check</div></td></tr>
+<tr><td data-key="Check"><div>Check still periods</div></td><td data-key="Takes in"><div>Opening and speaking time on actor shots</div></td><td data-key="Produces"><div>Start with a visible subject. The checker allows at most 0.5 s of blank speech and 3 s without change, or 6 s for hold and dramatize shots. These limits do not replace the editorial holds.</div></td><td data-key="Who"><div>python3.14 -m vp.actors check</div></td></tr>
+<tr><td data-key="Check"><div>Check the mix</div></td><td data-key="Takes in"><div>Selected voice, cue times, music, effects, captions and separate audio tracks</div></td><td data-key="Produces"><div>Current mix record with voice at least 11 dB over music per line. Check caption mode and inspect burned-in words. Listen across each reveal and cut.</div></td><td data-key="Who"><div>vp mix --stems · vp captions · vp encode · Operator</div></td></tr>
+<tr><td data-key="Check"><div>Watch the full preview</div></td><td data-key="Takes in"><div>Script, opening, all reveals, ending, music, stills if used, estimate and current mixed movie</div></td><td data-key="Produces"><div>G1 records script and voice. G3 covers stills (G2), movie and applicable spend. Review a changed preview again. Pacing and variety suggestions are advisory.</div></td><td data-key="Who"><div>Operator · vp gate G1 · vp gate G3 · vp critique</div></td></tr>
+</tbody></table></div>
+<h3>Additional checks <span class="tag proposed">Proposed</span></h3>
+<div class="sheet"><table><thead><tr><th scope="col" style="width:21%">Proposed check</th><th scope="col" style="width:22%">Takes in</th><th scope="col" style="width:36%">Produces</th><th scope="col" style="width:21%">Who</th></tr></thead><tbody>
+<tr><td data-key="Proposed check"><div>Keep the anchor</div></td><td data-key="Takes in"><div>Saved line, word position and spelling against the edit</div></td><td data-key="Produces"><div>Fail the build if the intended word moved or disappeared. Confirm the new anchor before rebuilding.</div></td><td data-key="Who"><div>claude-opus-5-5 · vp layout and vp stage build</div></td></tr>
+<tr><td data-key="Proposed check"><div>Count visible words</div></td><td data-key="Takes in"><div>Chosen strictness and actual states or actions</div></td><td data-key="Produces"><div>A word-by-word report of shown, carried and missed meanings. Flag required words with no picture.</div></td><td data-key="Who"><div>claude-opus-5-5 · vp.actors check extension</div></td></tr>
+<tr><td data-key="Proposed check"><div>Measure reading time</div></td><td data-key="Takes in"><div>New text and uninterrupted settled frames</div></td><td data-key="Produces"><div>Flag text with less than about one second for each ten characters. Keep the longer editorial hold.</div></td><td data-key="Who"><div>claude-opus-5-5 · vp.actors check extension</div></td></tr>
+<tr><td data-key="Proposed check"><div>Measure every cue</div></td><td data-key="Takes in"><div>Each planned start, impact and actual sound against its recorded word interval</div></td><td data-key="Produces"><div>A named shot and cue to fix if early, late or unverified. Existing action checks cover a subset.</div></td><td data-key="Who"><div>claude-opus-5-5 · proposed vp check extension</div></td></tr>
+<tr><td data-key="Proposed check"><div>Judge clarity separately</div></td><td data-key="Takes in"><div>The unchanged movie, its intended point and the technical findings</div></td><td data-key="Produces"><div>Readability, clutter and sequence notes. Recheck affected work. If only still frames are available, motion and timing remain unverified.</div></td><td data-key="Who"><div>gemini-4-neon-high · stills fallback gpt-6.3-astra at medium effort only if independent</div></td></tr>
+</tbody></table></div>
+<h3>After the Operator approves the preview <span class="tag today">Today</span></h3>
+<p>For a free internal film, G3 authorizes finishing and local delivery once the checks pass. Client work, cash, HMSA or BDC in the title, or an open final revision requires the Operator to review the master at G4.</p>
+<div class="sheet"><table><thead><tr><th scope="col" style="width:21%">Finish and release</th><th scope="col" style="width:22%">Takes in</th><th scope="col" style="width:36%">Produces</th><th scope="col" style="width:21%">Who</th></tr></thead><tbody>
+<tr><td data-key="Finish and release"><div>Build the master</div></td><td data-key="Takes in"><div>Approved preview, current assets and permitted costs</div></td><td data-key="Produces"><div>Final picture, then a 1920×1080 master at 24 fps by default. Use the separate final kit render for whole kit films.</div></td><td data-key="Who"><div>vp finals or vp kit render --final · vp encode</div></td></tr>
+<tr><td data-key="Finish and release"><div>1 · Inspect frames</div></td><td data-key="Takes in"><div>Master filmstrip at two-second intervals plus close views of cuts and reveals</div></td><td data-key="Produces"><div>Record the visual inspection after looking at the frames. Watch the encoded transitions too.</div></td><td data-key="Who"><div>Operator · vp qa &lt;film&gt; --record 1 &lt;pass or fail&gt; --note &lt;observation&gt;</div></td></tr>
+<tr><td data-key="Finish and release"><div>2 · Check speech</div></td><td data-key="Takes in"><div>Measured final transcript and script in word order</div></td><td data-key="Produces"><div>Match every line. A printed ID recorded in work/scene.json may cover a missing identifier. Fix every other difference and rerun.</div></td><td data-key="Who"><div>vp qa · mlx-community/whisper-large-v3-turbo by default</div></td></tr>
+<tr><td data-key="Finish and release"><div>3 · Check balance</div></td><td data-key="Takes in"><div>Voice and music tracks after music ducking</div></td><td data-key="Produces"><div>At least 11 dB of voice above the music for every spoken line.</div></td><td data-key="Who"><div>vp qa</div></td></tr>
+<tr><td data-key="Finish and release"><div>4 · Check levels</div></td><td data-key="Takes in"><div>The encoded master</div></td><td data-key="Produces"><div>Integrated loudness of −16 LUFS ±0.5 and a true peak no higher than −1.5 dBTP on the default route.</div></td><td data-key="Who"><div>vp qa</div></td></tr>
+<tr><td data-key="Finish and release"><div>Scan for flashes</div></td><td data-key="Takes in"><div>Master on every route, plus kit reports where applicable</div></td><td data-key="Produces"><div>Passing flash scan and any applicable kit checks alongside the four QA results.</div></td><td data-key="Who"><div>vp qa · vp kit build</div></td></tr>
+<tr><td data-key="Finish and release"><div>Release that exact file</div></td><td data-key="Takes in"><div>Matching master, passing QA, current G3 and G4 where required</div></td><td data-key="Produces"><div>Files in out/, review/record.html and work/delivery.json. Re-encoding invalidates checks tied to the old file. Console and iCloud copies are opt-in.</div></td><td data-key="Who"><div>Operator · vp gate G4 when required · vp deliver</div></td></tr>
+</tbody></table></div>
+</section>
+<section id="samples"><div class="xs-kicker">Film type · 07</div><h2>Sample films </h2>
+<p>All three folders contain row 1, code-only scripts and mixed previews. The paths point to those previews. Demo 99 is the Operator’s quality bar for this page. The examples illustrate craft choices and carry no claim of final approval.</p>
+<article class="sample bar"><h3>99 · The Shape of an Echo <span class="tag proposed">Quality bar</span></h3><dl class="io"><dt>Takes in</dt><dd>One clap in two spaces. How big is the room?</dd><dt>Produces</dt><dd>The first two scenes specify return delays of 0.022 s and 0.76 s. The listener gets to hear the difference before the explanation. Use that pause as the standard for a sound-led reveal.</dd><dt>Who</dt><dd>vp stage build · work/echo.js · Operator compares the two moments</dd></dl><code>~/vp-work/99-Astra-Demo-2/previews/02_preview_540p_mixed.mp4</code></article>
+<article class="sample"><h3>98 · Two Taps, One Order</h3><dl class="io"><dt>Takes in</dt><dd>Maya taps Pay twice after the screen freezes.</dd><dt>Produces</dt><dd>The same order number links both taps to one receipt. Follow the second request until the viewer can explain why the bank charges once.</dd><dt>Who</dt><dd>vp stage build · Operator checks the question against the answer</dd></dl><code>~/vp-work/98-Astra-Demo-1/previews/02_preview_540p_mixed.mp4</code></article>
+<article class="sample"><h3>65 · The Life of a Membership</h3><dl class="io"><dt>Takes in</dt><dd>Helen turns 65. The film follows her membership through nineteen years.</dd><dt>Produces</dt><dd>One person connects enrollment, care, claims and the eventual closure of her record. Use the opening to see how an example can carry a long process.</dd><dt>Who</dt><dd>vp stage build · work/actors-lib/sequence.js · Operator follows Helen</dd></dl><code>~/vp-work/65-Member-Lifecycle/previews/02_preview_540p_mixed.mp4</code></article>
+<p>The version card also cites film 27, <b>Pipeline Explainer</b>. Its historical script is at <code>~/Documents/Codex Projects/Video Pipeline/films/27-Pipeline-Explainer/work/script.json</code>. The project notes record delivery. A local master in that folder’s out/ directory was not found.</p>
+</section>
+<section id="changes"><div class="xs-kicker">Film type · 08</div><h2>Changelog & gaps </h2>
+<p>The badge date follows the last change to the shared starter. Later workflow and preset changes apply to the explainer too. Dates below use Hawaii time.</p>
+<div class="sheet"><table><thead><tr><th scope="col" style="width:21%">Change</th><th scope="col" style="width:22%">Takes in</th><th scope="col" style="width:36%">Produces</th><th scope="col" style="width:21%">Who</th></tr></thead><tbody>
+<tr><td data-key="Change"><div>13 Dec 2026 <span class="tag proposed">Proposed</span></div></td><td data-key="Takes in"><div>Row 1 and the settings design</div></td><td data-key="Produces"><div>v1 · built badge, proposed owner, saved setups and a reusable baseline. This is a design entry.</div></td><td data-key="Who"><div>Operator · design brief</div></td></tr>
+<tr><td data-key="Change"><div>12 Dec 2026 · df53b5b</div></td><td data-key="Takes in"><div>Numbered formats and story patterns</div></td><td data-key="Produces"><div>Four named format presets, including walkthrough and doc-video on row 1.</div></td><td data-key="Who"><div>vp new · vp beats</div></td></tr>
+<tr><td data-key="Change"><div>12 Dec 2026 · 2d680e5</div></td><td data-key="Takes in"><div>Short free internal brief</div></td><td data-key="Produces"><div>Script and movie travel together for review on this route.</div></td><td data-key="Who"><div>Operator · vp gate G1 and G3</div></td></tr>
+<tr><td data-key="Change"><div>9 Dec 2026 · 4e35c91</div></td><td data-key="Takes in"><div>The shared film starter</div></td><td data-key="Produces"><div>Adds work/beats.md with a visual source for each beat. This is the badge’s last change.</div></td><td data-key="Who"><div>vp new</div></td></tr>
+<tr><td data-key="Change"><div>24 Nov 2026 · 6b0552a</div></td><td data-key="Takes in"><div>A source section and its on-screen detail</div></td><td data-key="Produces"><div>The coverage check can count on-screen detail toward that section.</div></td><td data-key="Who"><div>vp script check</div></td></tr>
+</tbody></table></div>
+<h3>Known gaps</h3>
+<div class="sheet"><table><thead><tr><th scope="col" style="width:21%">Open issue</th><th scope="col" style="width:22%">Takes in</th><th scope="col" style="width:36%">Produces</th><th scope="col" style="width:21%">Who</th></tr></thead><tbody>
+<tr><td data-key="Open issue"><div>Type metadata <span class="tag proposed">Proposed</span></div></td><td data-key="Takes in"><div>The starter and a script version</div></td><td data-key="Produces"><div>No separate type release or owner field was found. The Operator is the suggested owner. Track the type separately from each script.</div></td><td data-key="Who"><div>Operator</div></td></tr>
+<tr><td data-key="Open issue"><div>Settings and Make <span class="tag proposed">Proposed</span></div></td><td data-key="Takes in"><div>The eight cards, presets and valid materials</div></td><td data-key="Produces"><div>The design can illustrate choices. It cannot launch the 15 steps, save a production setup or guarantee model access. A generated video provider is unspecified.</div></td><td data-key="Who"><div>Operator · claude-opus-5-5</div></td></tr>
+<tr><td data-key="Open issue"><div>Timing coverage <span class="tag proposed">Proposed</span></div></td><td data-key="Takes in"><div>Word times, sound and actual frames</div></td><td data-key="Produces"><div>Current tools check specific actions and frames. They cannot certify all meaningful words, moved references, reading time or every sound.</div></td><td data-key="Who"><div>vp actions check · claude-opus-5-5</div></td></tr>
+<tr><td data-key="Open issue"><div>Whole kit captions <span class="tag today">Today</span></div></td><td data-key="Takes in"><div>A whole kit film with captions off</div></td><td data-key="Produces"><div>The kit accepts explicit off and defaults to burned-in. The G1 summary still describes burned-in captions. Check the script and picture together.</div></td><td data-key="Who"><div>vp kit build · vp captions · Operator</div></td></tr>
+<tr><td data-key="Open issue"><div>Judgment and review <span class="tag proposed">Proposed</span></div></td><td data-key="Takes in"><div>A script, movie and model assignments</div></td><td data-key="Produces"><div>Timing checks cannot verify factual accuracy or clarity. Stills cannot establish motion. If a different reviewer is unavailable, leave the review pending.</div></td><td data-key="Who"><div>Operator · gemini-4-neon-high</div></td></tr>
+</tbody></table></div>
+</section>
+<section id="baseline"><div class="xs-kicker">Film type · 09</div><h2>Baseline template <span class="tag proposed">Proposed</span></h2>
+<p>Copy the rows marked <b>Must fill</b> and replace the explainer values. For <b>Inherit</b>, reuse the shared behavior and document only exceptions. Proposed features still need implementation before another type can rely on them.</p>
+<div class="sheet"><table class="baseline"><thead><tr><th scope="col" style="width:21%">Field</th><th scope="col" style="width:51%">Narrated explainer</th><th scope="col" style="width:28%">Other film types</th></tr></thead><tbody>
+<tr><td data-key="Field"><div>Name, ID and purpose</div></td><td data-key="Narrated explainer"><div><dl class="io"><dt>Takes in</dt><dd>One idea to explain</dd><dt>Produces</dt><dd>Narrated explainer · explainer · spoken argument with animated drawings.</dd><dt>Who</dt><dd>Operator</dd></dl></div></td><td data-key="Next type"><div><span class="tag proposed">Must fill</span>Give the type a name, ID, audience, use case and a reason to choose it.</div></td></tr>
+<tr><td data-key="Field"><div>Version and owner</div></td><td data-key="Narrated explainer"><div><dl class="io"><dt>Takes in</dt><dd>Row 1 starter at 4e35c91</dd><dt>Produces</dt><dd>v1 · built · 9 Dec 2026. Proposed owner Operator.</dd><dt>Who</dt><dd>Operator · vp new</dd></dl></div></td><td data-key="Next type"><div><span class="tag proposed">Must fill</span>Identify the owner, build status, date and change that justify the badge.</div></td></tr>
+<tr><td data-key="Field"><div>Input and output</div></td><td data-key="Narrated explainer"><div><dl class="io"><dt>Takes in</dt><dd>Whole paper, article or script</dd><dt>Produces</dt><dd>A sourced explanation, editable script, review movie and approved wide master.</dd><dt>Who</dt><dd>Operator · vp encode</dd></dl></div></td><td data-key="Next type"><div><span class="tag proposed">Must fill</span>List the source formats and the result viewers receive.</div></td></tr>
+<tr><td data-key="Field"><div>Format and length</div></td><td data-key="Narrated explainer"><div><dl class="io"><dt>Takes in</dt><dd>One sourced idea</dd><dt>Produces</dt><dd>Row 1 · 40–60 s guide · 16:9 · code-only.</dd><dt>Who</dt><dd>vp new --format 1</dd></dl></div></td><td data-key="Next type"><div><span class="tag proposed">Must fill</span>Choose a row, tier, frame, duration guide and exceptions.</div></td></tr>
+<tr><td data-key="Field"><div>Story and writing</div></td><td data-key="Narrated explainer"><div><dl class="io"><dt>Takes in</dt><dd>One question and one example</dd><dt>Produces</dt><dd>Show the change, answer the question and credit the source on the end card.</dd><dt>Who</dt><dd>Operator · gpt-6.3-astra (Proposed)</dd></dl></div></td><td data-key="Next type"><div><span class="tag proposed">Must fill</span>Write the outline, voice guidance, scene rules and source requirements.</div></td></tr>
+<tr><td data-key="Field"><div>Pacing and shots</div></td><td data-key="Narrated explainer"><div><dl class="io"><dt>Takes in</dt><dd>Measured speech and visual source per beat</dd><dt>Produces</dt><dd>One diagram or number per shot. Hold the result and let key sounds finish.</dd><dt>Who</dt><dd>vp beats · vp stage build · vp mix</dd></dl></div></td><td data-key="Next type"><div><span class="tag proposed">Must fill</span>Specify the rhythm, shot limits, cue examples and special holds.</div></td></tr>
+<tr><td data-key="Field"><div>Look and defaults</div></td><td data-key="Narrated explainer"><div><dl class="io"><dt>Takes in</dt><dd>The shared settings list</dd><dt>Produces</dt><dd>Hybrid layouts, navy, automatic theme, kit parts, George, no captions or music, automatic effects and code throughout.</dd><dt>Who</dt><dd>Operator · vp beats · vp mix</dd></dl></div></td><td data-key="Next type"><div><span class="tag proposed">Must fill</span>Supply a named preset, routes, look, voice and any changes from shared defaults.</div></td></tr>
+<tr><td data-key="Field"><div>Special steps and checks</div></td><td data-key="Narrated explainer"><div><dl class="io"><dt>Takes in</dt><dd>Each visible claim</dd><dt>Produces</dt><dd>A source line for every claim plus an end credit. The short internal path combines reviews.</dd><dt>Who</dt><dd>Operator · vp script check</dd></dl></div></td><td data-key="Next type"><div><span class="tag proposed">Must fill</span>Name extra steps, exact tools or model IDs, required checks and return path for fixes.</div></td></tr>
+<tr><td data-key="Field"><div>Examples and changes</div></td><td data-key="Narrated explainer"><div><dl class="io"><dt>Takes in</dt><dd>Films 65, 98, 99 and the starter history</dd><dt>Produces</dt><dd>Examples with paths, demo 99 as the quality bar, dated changes and known gaps.</dd><dt>Who</dt><dd>Operator</dd></dl></div></td><td data-key="Next type"><div><span class="tag proposed">Must fill</span>Supply real paths, a quality reference, history and unverified work.</div></td></tr>
+<tr><td data-key="Field"><div>Folder and revisions</div></td><td data-key="Narrated explainer"><div><dl class="io"><dt>Takes in</dt><dd>Name, classification, script and edit notes</dd><dt>Produces</dt><dd>One film folder, numbered previews, script snapshots and refreshed takes for changed lines.</dd><dt>Who</dt><dd>vp new · vp script snapshot · vp takes</dd></dl></div></td><td data-key="Next type"><div><span class="tag today">Inherit</span>Reuse the file structure and revision process.</div></td></tr>
+<tr><td data-key="Field"><div>Shared settings · Proposed</div></td><td data-key="Narrated explainer"><div><dl class="io"><dt>Takes in</dt><dd>Three views of the same values</dd><dt>Produces</dt><dd>Just make it, Quick setup and Advanced with Custom, Reset and locked rows.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></div></td><td data-key="Next type"><div><span class="tag today">Inherit</span>Reuse the controls, allowed values and preset behavior when built.</div></td></tr>
+<tr><td data-key="Field"><div>Word policy · Proposed</div></td><td data-key="Narrated explainer"><div><dl class="io"><dt>Takes in</dt><dd>Words and picture or sound cues</dd><dt>Produces</dt><dd>Every word by default, two lighter options, short picture and sound holds, about 10 characters/s.</dd><dt>Who</dt><dd>Operator · claude-opus-5-5</dd></dl></div></td><td data-key="Next type"><div><span class="tag today">Inherit</span>Apply the same defaults and report exceptions.</div></td></tr>
+<tr><td data-key="Field"><div>Assignments · Proposed</div></td><td data-key="Narrated explainer"><div><dl class="io"><dt>Takes in</dt><dd>Script, picture, tool work and preview</dd><dt>Produces</dt><dd>Visuals follow gpt-6.3-astra → claude-fable-5-2 → claude-opus-5-5. Clarity goes to gemini-4-neon-high.</dd><dt>Who</dt><dd>claude-opus-5-5 for tools · Operator for decisions</dd></dl></div></td><td data-key="Next type"><div><span class="tag today">Inherit</span>Use the Make roles and separate reviewer rules when implemented.</div></td></tr>
+<tr><td data-key="Field"><div>Timing and rendering</div></td><td data-key="Narrated explainer"><div><dl class="io"><dt>Takes in</dt><dd>Approved route, takes, drawings and sound</dd><dt>Produces</dt><dd>Measured word times, placed lines, frames, separate audio tracks and a mixed preview.</dd><dt>Who</dt><dd>vp draft · vp layout · vp framing · vp mix · vp encode</dd></dl></div></td><td data-key="Next type"><div><span class="tag today">Inherit</span>Use the compatible tools and shared file formats.</div></td></tr>
+<tr><td data-key="Field"><div>Reviews, costs and delivery</div></td><td data-key="Narrated explainer"><div><dl class="io"><dt>Takes in</dt><dd>Estimate, preview and checked master</dd><dt>Produces</dt><dd>Spend records, the Operator’s decisions, QA, flash scan and local delivery with optional copies.</dd><dt>Who</dt><dd>Operator · vp ledger · vp gate · vp qa · vp deliver</dd></dl></div></td><td data-key="Next type"><div><span class="tag today">Inherit</span>Apply shared review and release rules on every route.</div></td></tr>
+</tbody></table></div>
+</section></div></div><footer class="split wrap"><a href="SOURCES.txt">Sources and verification notes</a><a href="#top">Back to top ↑</a></footer></main>
+<script>
+const all=s=>[...document.querySelectorAll(s)],one=s=>document.querySelector(s)
+const pref=matchMedia('(prefers-color-scheme:dark)')
+function mode(dark){
+document.documentElement.classList.toggle('dark',dark)
+const d=dark?'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5':'M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z'
+one('#mode').innerHTML='<svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" aria-hidden="true"><path d="'+d+'"/></svg>'+(dark?'Light mode':'Dark mode')
+}
+mode(pref.matches)
+pref.onchange=()=>mode(pref.matches)
+one('#mode').onclick=()=>mode(!document.documentElement.classList.contains('dark'))
+one('#mode').hidden=false
+const replay=one('.xs-replay'), track=one('.track'), progress=one('#progress'), reduced=matchMedia('(prefers-reduced-motion:reduce)')
+function play(){
+ track.classList.remove('go')
+ void track.offsetWidth
+ if(reduced.matches){progress.textContent='20 characters · 2 s hold · Still view';return}
+ progress.textContent='20 characters · 2 s reading hold'
+ track.classList.add('go')
+}
+replay.hidden=false
+replay.onclick=play
+reduced.onchange=play
+play()
+const input=one('#filter input'), groups=all('#dials .group'), dials=all('.setting')
+one('#filter').hidden=false
+const expanders=all('[data-expand]')
+function buttonState(b){
+ const rows=all('#'+b.dataset.expand+' details:not([hidden])')
+ const same=rows.every(row=>row.open)
+ b.disabled=!rows.length
+ b.textContent=(same&&rows.length?'Collapse':'Expand')+' all '+(b.dataset.expand==='dials'?'settings':'steps')
+}
+expanders.forEach(b=>{
+ b.hidden=false
+ b.onclick=()=>{
+ const rows=all('#'+b.dataset.expand+' details:not([hidden])'), on=!rows.every(row=>row.open)
+ rows.forEach(row=>row.open=on)
+ buttonState(b)
+ }
+ one('#'+b.dataset.expand).addEventListener('toggle',()=>buttonState(b),true)
+})
+let previous
+input.oninput=()=>{
+ const q=input.value.trim().toLowerCase()
+ if(q&&!previous)previous=groups.map(g=>g.open)
+ let num=0
+ groups.forEach((g,i)=>{
+ const hit=g.firstElementChild.textContent.toLowerCase().includes(q)
+ const rows=[...g.querySelectorAll('.setting')]
+ rows.forEach(r=>{r.hidden=!hit&&!r.textContent.toLowerCase().includes(q);if(!r.hidden)num++})
+ g.hidden=rows.every(r=>r.hidden)
+ if(q)g.open=!g.hidden
+ else if(previous)g.open=previous[i]
+ })
+ if(!q)previous=null
+ one('#count').textContent=num?num+' setting'+(num===1?'':'s'):'No matches. Try “voice”.'
+ buttonState(expanders[0])
+}
+const jump=all('.jump a'),sections=all('main section')
+function active(){
+ let k=0
+ sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.33)k=i})
+ jump.forEach((a,i)=>i===k?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+}
+addEventListener('scroll',active,{passive:true})
+active()
+let printState
+addEventListener('beforeprint',()=>{
+ printState=all('details').map(el=>[el,el.open,el.hidden])
+ printState.forEach(([el])=>{el.open=true;el.hidden=false})
+})
+addEventListener('afterprint',()=>printState?.forEach(([el,o,h])=>{el.open=o;el.hidden=h}))
+</script></body></html>

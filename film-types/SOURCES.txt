@@ -1,0 +1,160 @@
+Narrated explainer • Baseline reference • 13 December 2026
+Page: film-types/narrated-explainer.html
+Design pack: ~/vp-work/design-pack-2026-12-13
+Read-only toolkit: ~/Code/Projects/video-production
+Checkout: .git/HEAD:1 and .git/refs/heads/main:1, b9d7a3bd1cbb3a4812041dff16018683df8103fd.
+This is a reading of local files, not an assertion that the entire working tree matches the commit.
+The guide paths below use S = .agents/skills/video-production under the toolkit.
+
+DESIGN INPUTS (relative to the design pack)
+versions-notes.txt:8-33 — v1 · built, starter date and historical example 27. The badge denotes a usable workflow.
+content/settings-ui.json:2-35,57-108 — scope, settings rules, strictness example, timing, holds, model decisions.
+content/settings-ui.json:109-136 — type ID, purpose, outline, defaults, row 1 and output.
+content/settings-ui.json:387-1218 — 26 starting choices, matched by ID, default and allowed values to Advanced.
+content/settings-ui.json:1219-1346 — the three proposed panes and all 4, 5 and 7 interactions respectively.
+content/settings-ui.json:1347-1753 — Custom, save and apply behavior plus eight complete proposed presets.
+content/settings-ui.json:1603-1652 — Narrated explainer preset. Its 39 values match the Advanced defaults.
+content/settings-ui.json:1754-2020,2021-2205,2206-2602 — film setup, timing and visual choices.
+content/settings-ui.json:2603-2751,2752-2856,2857-2966,2967-3071 — audio, routes, checks, assignments.
+content/settings-ui.json:3072-3285 — 15 Make handoffs. Model and effort details at 3105,3148,3187,3264.
+astra/index-before-filmtype-link.html:398-412,806-821,1085-1099,1122-1146 — chooser, initial preset, routes, conditional fields.
+diagrams/index-before-filmtype-link.html:10-50,318-352,448-450,789-803,849,905,1046-1065 — theme, overview style,
+  local SVG symbols, architecture module and text alternative, theme and hash navigation.
+astra/index.html:414-418,1090-1094 — separate footer link and version disclosure.
+diagrams/index.html:849,905 — architecture links in the module and the alternative table.
+The design brief identifies demo 99 as the quality bar and requests a copyable baseline table.
+The table's division between fields to fill and shared behavior is a design recommendation.
+
+ROUTE, INPUTS AND SCRIPT (relative to the toolkit)
+AGENTS.md:1-11 and CLAUDE.md:1-7 point to RULES.md, S/SKILL.md and S/one-chat.md.
+RULES.md:14-29,134-167,172-213,215-221 — defaults, narrator, complete source, captions, new looks, text review,
+  preview sizing, editorial beats, local paths, whole kit choice, approvals, delivery amendment, spend and voice.
+S/SKILL.md:16-34,110-126,136-143 — route selection, review order, G2 with G3, revisions and approval identity.
+S/one-chat.md:7-36,45-54,166-211,213-237 — free internal exception, script length, command order, files and revision loop.
+S/formats.md:3-7,13-22,24-54 — row 1, length as a guide, four presets, companion and source attribution.
+vp/cli.py:257-278,299-313,374-399 — fields, matching type and row, preview-only export and QA recording.
+vp/formats.py:15-36, vp/scaffold.py:52-103 — row vs preset, initial files, title, narrator, G1, G3 and G4.
+templates/film/script.json:1-12, templates/film/shots.json:1-4, templates/scenes.json:1-12 — starter values and scenes.
+schemas/script.schema.json:9-28,42-58,113-136,186-259,298-325 — script fields, integer version, brief and coverage.
+schemas/shots.schema.json:8-20,59-68 — shot IDs and routes. Stored routes are strings. The UI restricts its menu.
+S/writing.md:3-48,54-76,78-129 — rules v3, coverage, opening and closing, jargon, six patterns and pauses.
+vp/script.py:1-44,72-74,191-199,363,575,620 and vp/coverage.py:510-557 — warnings, strict failure and hard coverage gaps.
+The guide asks for hard findings to be fixed even though the command normally warns.
+
+SHOTS, TIMING AND SOUND
+templates/film/beats.md:1-24 and S/motion.md:83-112 — editable beats, sources, camera and visual rests.
+S/one-chat.md:60-109,111-129,151-164 — drawings, board layout, intents, word relationships and timing limits.
+vp/beats.py:744-762,831-852,1010-1025 and library/patterns.json:4-94 — hybrid presentation and the five pattern IDs.
+vp/stage2.py:1-15,99-144 — timed page outputs, word and index anchors, first matching occurrence.
+vp/layout.py:68-80,138-144,272-283 — default 0.5 s opening, 0.45 s gaps and 1.5 s tail without custom cuts.
+S/checks.md:18-27,41-56,81-121 — screen time, start and end of holds, encoded picture and sound inspection.
+The editorial end hold is about 2 s. It differs from the uncustomized layout tail. Table-read pauses are separate.
+vp/providers/kokoro.py:44-54,239-247 and vp/providers/eleven.py:196,263-265 — named voices, models and table-read gaps.
+vp/takes.py:1-36 and S/audio.md:54-67,106-126 — native word times, fallback and configurable Whisper model, mix receipts.
+vp/sfx.py:21-35 and S/one-chat.md:179-189 — default short-route auto effects, optional score, repeat checks for moved cuts.
+vp/renderkit.py:76,428,684,724-725, vp/captions.py:13-44, vp/express.py:72-76 — explicit whole-kit off, burned-in default,
+  verification of captions and the older burned-in wording on the G1 summary.
+
+CHECKS AND OUTPUTS
+vp/framing.py:8-40, RULES.md:121-132 — every frame, bleed and implemented marked pan handling. No blanket bypass.
+vp/actors.py:4-18,36-41,90-96 — dimensions at 1080p, group count, speech and minimum label and money holds.
+vp/actioncheck.py:1-22,35 and vp/render.py:324-361,413-415 — declared action pixel tests and render warnings.
+S/SKILL.md:249-260, vp/qa.py:17-41,58-59,114-140 and vp/flashes.py:1-25 — four QA checks, tolerance and flash scan.
+vp/express.py:26-43, vp/encode.py:94-125, vp/deliver.py:181-235,264-291 — conditional G4, output names, actual master and copies.
+tests/test_one_chat.py:26-45, tests/test_native_timing.py:60-90,182-193, tests/test_ontology_formats.py:287-298,309-351
+  and tests/test_deliver.py:69-90 — inspected cases for order, timing files, seeded plans, presets and G3/G4. No suite ran.
+
+HISTORY
+Read Git's local HEAD log directly as a file. Dates use the recorded UTC−10 offset. Lines identify local log entries
+and may move when Git rotates its logs. This is a selected changelog, not a complete release history.
+.git/logs/HEAD:65   6b0552a  2026-11-24  on-screen detail and source coverage
+.git/logs/HEAD:101  4e35c91  2026-12-09  editable beat sheet. Starter-date selection follows versions-notes.txt:26-29.
+.git/logs/HEAD:172  2d680e5  2026-12-12  combined review on the short route
+.git/logs/HEAD:177  df53b5b  2026-12-12  four named presets and visual vocabulary
+.git/logs/HEAD:188  b9d7a3b  2026-12-12  checkout reference
+13 December is a design-pack entry only.
+
+SAMPLE FILES
+The three requested examples are outside the toolkit. Paths below are relative to ~/vp-work.
+65-Member-Lifecycle/work/script.json:1-17, work/stage.json:1-19 — title, row, tier, Helen, 19 years, sequence module.
+98-Astra-Demo-1/work/script.json:1-40, work/stage.json:1-12 — two taps, same order number, saved receipt and outcome.
+99-Astra-Demo-2/work/script.json:1-48, work/stage.json:1-49 — repeated clap, deliberate spaces, custom echo.js, two delays.
+The overview adapts film 98. “Order receipt · #104” is a new 20-character illustration, not a quote or a measured film frame.
+Nonempty mixed previews found by local file inspection:
+  ~/vp-work/65-Member-Lifecycle/previews/02_preview_540p_mixed.mp4 (7,979,592 bytes)
+  ~/vp-work/98-Astra-Demo-1/previews/02_preview_540p_mixed.mp4 (1,576,986 bytes)
+  ~/vp-work/99-Astra-Demo-2/previews/02_preview_540p_mixed.mp4 (2,935,893 bytes)
+
+Each corresponding out/ directory was empty. Existence and script/scene content were checked, not playback or final QA.
+docs/SCRIPT-CHECK.md:16-22 and ~/Documents/Codex Projects/Video Pipeline/films/27-Pipeline-Explainer/work/script.json:1-10
+  support the older card example. Its out/ was empty too. The specific film records supersede S/formats.md:8-11.
+
+LIMITS AND UNVERIFIED CLAIMS
+No type-owner field was found. Operator is proposed because he makes the review decisions. No film-type release
+registry, automatic writer/reviewer routing, full Make orchestration, universal anchor drift or per-cue guard,
+word-strictness selector or 10-character reading-time check was verified in vp. The proposed values come from
+the settings design. Current stage anchors already reject some invalid references. No runtime availability,
+external services, paid generation, automatic promotions or film quality judgments were tested.
+The only new executable behavior here is offline page navigation, search, disclosure, theme and Replay.
+No other reviewer, agent, production tool, installation or network access was used.
+
+LOCAL UI CHECKS
+Offline headless Chromium at 1440 and 480 px in both color schemes. Expanded width equaled viewport width.
+39 rows and 15 steps with three-part handoffs, 15 baseline rows, search with results and no results, expand/collapse,
+version disclosure, card selection, theme toggle, both round trips, no duplicate IDs or browser console errors.
+The build used the existing installed browser. Approval of the visual design remains with Operator.
+
+MOTION CONTRACT
+The user requested a tasteful animated overview with Replay. No separate question or invented response.
+File references outside the pack: Animation Atlas/OPERATING.md under ~/Documents/ChatGPT, UI Refinement/results/
+ui-refinement-standard.json:447-484, ~/eve/site/assets-atlas.html:170-171 and ~/eve/.claude/skills/html-doc/assets/base.css:344-352.
+The live Atlas demo remains unverified. Only a file URL was specified and the standing instructions exclude opening
+that reference in a browser. Source inspection only. The request limits checks to file tools and local headless
+testing, so no external Atlas CLI ran and no live consultation or formal validation receipt is claimed.
+{
+  "motion_contract": {
+    "tier": "restrained",
+    "purpose": "comprehension",
+    "trigger": "Page entry or Replay",
+    "states": [
+      "start",
+      "reading",
+      "complete"
+    ],
+    "stop_condition": "Fully filled at two seconds, no loop",
+    "timing": "2000 ms demonstrates 20 characters at 10 per second",
+    "easing": "linear",
+    "spatial_origin": "left edge of label timer",
+    "frequency": "once per load or activation",
+    "truth_boundary": "Illustrative duration, no film render or load progress",
+    "interaction_feedback": "Replay restarts only the meter and keeps focus",
+    "reduced_motion_equivalent": "Full meter and duration immediately",
+    "evidence_plan": [
+      "Read rendered width at start, during and after",
+      "Recheck keyboard, rapid repeat and reduced mode"
+    ],
+    "repeat_behavior": "Cancel and restart at zero",
+    "warm_tab_behavior": "Same action without a reload",
+    "accessibility": "Native keyboard button, textual duration, decorative track",
+    "static_fallback": "Full bar and label for print and no script",
+    "atlas": {
+      "schema": "animation-atlas/decision/v1",
+      "work_id": "6fa94743-128c-4c66-abb0-7e9b767cf4ae",
+      "selections": [
+        {
+          "primitive": "meter",
+          "purpose": "state indication",
+          "rationale": "Indicate elapsed reading time for one label",
+          "consultation": "unverified"
+        }
+      ]
+    }
+  }
+}
+Headless measurements of displayed fraction at start, about 0.6 s and after 2 s.
+1440 px: 0, 0.292, 1. 480 px: 0, 0.283, 1.
+Keyboard replay in the warm tab reached 0.142 at both widths. Rapid replay reset to 0 with focus retained.
+Reduced motion was checked both on entry and after switching mid-play. Fraction 1, zero animations after repeat.
+
+Backup SHA-256  astra/index-before-filmtype-link.html  88f41eefb24105fa05d6111ed801e11ed8a8ef9ebd912cb07c550d0ed273e786
+Backup SHA-256  diagrams/index-before-filmtype-link.html  0d6f8264cf4f2b5146de9ea9438b0594bc624f69d23ad1efb44b76bd2a8fc9e8
