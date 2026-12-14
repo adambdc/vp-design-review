@@ -451,6 +451,8 @@ grid-template-areas:
 .site-crumbs a:focus-visible{outline:3px solid var(--blue,#125be5);outline-offset:2px;border-radius:4px}
 .site-crumbs .sep{color:var(--muted,#646d80)}
 .site-crumbs [aria-current="page"]{color:var(--ink,#191c26);font-weight:600}
+.site-crumbs{height:auto}
+.site-crumbs [aria-current]::after,.site-crumbs [aria-current]::before{content:none}
 </style>
 </head><body>
 <nav class="site-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep" aria-hidden="true">›</span><a href="index.html">Diagrams</a><span class="sep" aria-hidden="true">›</span><span aria-current="page" id="site-crumbs-tab">Make a film</span></nav><script id="site-crumbs-script">

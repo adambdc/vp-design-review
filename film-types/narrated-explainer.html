@@ -240,6 +240,8 @@ details::details-content{content-visibility:visible;display:block}
 .site-crumbs a:focus-visible{outline:3px solid var(--blue,#125be5);outline-offset:2px;border-radius:4px}
 .site-crumbs .sep{color:var(--muted,#646d80)}
 .site-crumbs [aria-current="page"]{color:var(--ink,#191c26);font-weight:600}
+.site-crumbs{height:auto}
+.site-crumbs [aria-current]::after,.site-crumbs [aria-current]::before{content:none}
 </style>
 </head><body id="top">
 <nav class="site-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep" aria-hidden="true">›</span><a href="index.html">Film types</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Narrated explainer</span></nav>
