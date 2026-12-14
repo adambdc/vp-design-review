@@ -1,0 +1,76 @@
+ASTRA  /  EIGHT FILM TYPES  /  LOOP REPAIR
+13 December 2026
+
+Blender 5.3.1, headless Cycles on CPU, six threads (-t 6). Each shot uses
+studio.py and 96 distinct samples from a four-second cycle. The full loops
+are silent 1280 x 720 H.264 yuv420p at 24 fps with faststart. Each still is
+a separate full-colour 2560 x 1440 PNG render. Normal scenes use 6 samples
+for motion and 12 for stills. Talk visuals uses 12 and 20 with CPU OpenImageDenoise,
+direct clamp 3, indirect clamp 1.5 and a uniform screen backlight.
+
+The claim returns inside the tray while hidden. The badge retracts and
+the reviewer turns back. The product pointer stays in front of the pulse
+and button as the click, colour and check reset. The server rail moves to
+Y = -2.17, with over 0.26 units of clearance even for the moving token.
+All five chart markers share vertices of one continuous line, rising and
+falling with the bars. The arrow grows from its last vertex. The four steps
+retain their numerals as the colour and height change. The map connectors
+end at sphere surfaces in a camera-facing plane. Outer nodes retract first.
+The phone completes one turn, with periodic scale and scrub position.
+Reactions clear before the cycle repeats. The stage retains its waveform.
+
+Final Cycles wall times in seconds, excluding encoding. File sizes in bytes.
+The start column is the Blender frame used for encoded frame zero. Each
+movie takes 96 consecutive frames modulo 96, so the last is one step before
+the first. Both sizes use the same phase and no endpoint is duplicated.
+
+Film type                Loop   Still Start      MP4        PNG   Card MP4   Card PNG   Type HTML
+narrated-explainer      42.97   3.46   60    924,211    761,583    244,009    102,591  2,389,522
+product-demo            43.40   3.58    0  1,402,504    999,527    286,947    122,368  3,247,804
+system-walkthrough      47.27   3.49   21  1,374,855  1,106,652    310,747    148,310  3,354,628
+data-story              33.77   2.91   15    778,118    588,164    197,973     87,731  1,867,627
+process-how-to          47.23   3.83    6    891,495    725,581    228,810    101,494  2,202,229
+concept-map             30.78   2.71   55    801,722    637,508    215,888    110,882  1,963,855
+short-social-clip       40.93   3.60   65    636,613    454,853    201,140     73,946  1,502,127
+talk-visuals           136.97   8.17   15    509,617    610,814    210,684     97,009  1,539,560
+
+Astra changed from 10,502,981 to 3,942,749 bytes (62.5% smaller).
+It embeds 640 x 360 movies and 800 x 450 PNGs. Each type page uses the
+full-resolution pair. All media are inline. The existing visibility logic
+sets the video source on demand. Only the exact movie and poster URI bytes
+changed. Reversing those substitutions reproduces the nine page backups
+byte for byte. Original media are loop-v1.mp4 and still-v1.png. Page backups
+are adjacent files ending in -before-loopfix.html.
+
+From blender-heroes, render a selected directory NAME with
+  sh run.sh render NAME
+  python pack.py NAME
+Use the installed Python with Pillow and NumPy. The final FFmpeg commands
+and timings are in each timing.json. The initial Blender encode is replaced
+by pack.py from the original rendered frames. embed.py is a one-time v1
+migration that checks the live files against their pre-edit copies.
+Do not rebuild the pages from older HTML backups.
+
+python verify.py decodes the full-size and card movies. seam-report.txt
+gives full-frame RGB mean absolute differences, median steps and local
+comparisons. Each check.png and card-strip.png contains frames 0, 12, 24,
+36, 48, 60, 72 and 95. The concept-map 640 x 360 previews at t=0 and t=1
+also matched exactly in all three channels.
+
+Inspection
+Reviewed the eight-frame strips for both encodes and the poster sheet.
+An earlier chart trace could look like a loose dash, and an outer map node
+could briefly lose both links. Both shots were revised and re-rendered.
+Every decoded movie has 96 frames, four seconds, 24 fps, H.264 yuv420p
+and faststart. The full-size pages grew with the higher-quality encodes
+and full-colour PNGs. Astra uses smaller versions for its cards.
+
+All nine sets of inline scripts parsed. The existing playback code, CSS
+and media policy were present on every page. In a local Node test with
+simulated visibility and motion settings, the controller paused and
+resumed, deferred offscreen sources and showed the reduced-motion still.
+Chrome aborted before navigation in the workspace sandbox. Automatic
+approval review declined the request to retry outside it. Actual offline
+playback, console errors and horizontal overflow at 1440 and 480 pixels
+in light and dark remain unverified. Existing browser screenshots predate
+this repair.

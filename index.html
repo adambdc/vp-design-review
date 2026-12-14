@@ -3,67 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Video pipeline redesign: design review</title>
+<script>document.documentElement.classList.toggle('dark', matchMedia('(prefers-color-scheme: dark)').matches)</script>
 <style>
-:root{color-scheme:light;--bg:#f5f6f9;--panel:#fff;--ink:#191c26;--sub:#596171;--muted:#646d80;--line:#dfe2e9;--blue:#125be5;--wash:#e8f0ff;--shadow:0 2px 5px #17265009,0 1px 1px #17265006;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#16171a;--panel:#212327;--ink:#f5f6f9;--sub:#c3c8d2;--muted:#adb4c1;--line:#393d45;--blue:#86b6ff;--wash:#233b62;--shadow:0 2px 5px #0002}}
+:root{color-scheme:light;--bg:#f5f6f9;--panel:#fff;--ink:#191c26;--sub:#596171;--muted:#646d80;--line:#dfe2e9;--hover:#eceff5;--blue:#125be5;--accent:#1665fa;--wash:#e8f0ff;--good:#137053;--bad:#b0391a;--tint:#fff1e9;--shadow:0 2px 5px #17265009,0 1px 1px #17265006;--gap:clamp(24px,3vw,54px);--ease-out:cubic-bezier(.23,1,.32,1);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+:root.dark{color-scheme:dark;--bg:#16171a;--panel:#212327;--ink:#f5f6f9;--sub:#c3c8d2;--muted:#adb4c1;--line:#393d45;--hover:#30343c;--blue:#86b6ff;--accent:#307cff;--wash:#233b62;--good:#63dbb2;--bad:#ffaf8f;--tint:#432f29;--shadow:0 2px 5px #0002}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-a{color:var(--blue);text-decoration:none}
-a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-header{display:flex;align-items:center;gap:10px;padding:16px clamp(18px,4vw,48px);border-bottom:1px solid var(--line);background:var(--panel)}
-header b{font-size:16px}
-header span{color:var(--sub);font-size:13px;margin-left:6px}
-main{max-width:1080px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(18px,4vw,48px)}
-h1{margin:0 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.03em}
-.draft{margin:0 0 32px;color:var(--sub);font-size:16px}
-h2{margin:36px 0 14px;font-size:20px;letter-spacing:-.02em}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);color:var(--ink)}
-.card:hover{border-color:var(--blue)}
-.card .k{font-size:11.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
-.card h3{margin:0;font-size:18px}
-.card p{margin:0;color:var(--sub);font-size:14px}
-.card img{width:100%;border:1px solid var(--line);border-radius:10px;margin-top:6px}
-.card .go{margin-top:auto;padding-top:6px;color:var(--blue);font-weight:600;font-size:14px}
-footer{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,48px) 40px;color:var(--muted);font-size:13px}
+body,h1,h2,h3,p,dl,dd{margin:0}
+body{background:var(--bg);color:var(--ink);overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,summary,input,select,textarea{font:inherit;color:inherit;accent-color:var(--accent)}
+button,select,summary,input[type=file]{cursor:pointer}
+button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;font-weight:550;line-height:1.25;border-radius:8px}
+button:disabled,select:disabled{cursor:default;opacity:.58}
+:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:not(:disabled):hover{color:var(--blue)}
+svg{display:block;max-width:100%}
+.icon{width:18px;height:18px;flex-shrink:0;vertical-align:middle;display:inline-block}
+.row,.split,.stack,.tools{display:flex;align-items:center;gap:10px;min-width:0}
+.split{justify-content:space-between}
+.stack{flex-direction:column;align-items:stretch}
+.wrap,.tools{flex-wrap:wrap}
+.tools{gap:6px}
+.grow{flex:1;min-width:0}
+small,.small{font-size:12px;line-height:1.45}
+.sub,small{color:var(--sub)}
+.muted{color:var(--muted)}
+strong,b,h1,h2,h3{font-weight:650}
+h1{font-size:clamp(26px,2.3vw,36px);letter-spacing:-.039em;line-height:1.14}
+h2{font-size:19px;letter-spacing:-.025em;line-height:1.28}
+h3{font-size:15px;letter-spacing:-.01em}
+header{height:58px;background:var(--panel);border-bottom:1px solid var(--line);padding:0 clamp(18px,2.3vw,44px);font-size:13px}
+.brand{gap:8px;font-size:22px;letter-spacing:-.06em;line-height:1}
+.brand svg{width:31px;height:31px}
+.note{border-left:1px solid var(--line);padding-left:19px;margin-left:10px;letter-spacing:-.005em}
+.plain,.btn,.primary,.ic{padding:8px 12px;font-size:13px}
+.plain{color:var(--blue)}
+.btn{border:1px solid var(--line);box-shadow:var(--shadow);background:var(--panel)}
+.ic{padding:6px;min-width:30px;min-height:30px;color:var(--sub)}
+
+main{max-width:1344px;margin:auto;padding:clamp(26px,4vh,52px) var(--gap) 44px}
+.status{color:var(--sub);margin:10px 0 26px;font-size:15px}
+.status strong{color:var(--ink)}
+.directory{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start}
+.guides{display:grid;gap:18px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:15px;min-width:0}
+main a{color:var(--ink);display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none;border-radius:12px;padding:14px}
+main a:hover,main a:focus-visible{background:var(--wash);color:var(--blue)}
+main a p{color:var(--sub);margin-top:4px;font-size:13px;line-height:1.4}
+.entry{padding:20px;min-height:98px}
+.symbol{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--wash);color:var(--blue)}
+.symbol svg{width:22px;height:22px}
+.entry>.icon{margin-left:auto;color:var(--blue)}
+.tabs,.films{border-top:1px solid var(--line);display:grid;padding:8px;gap:2px}
+.tabs .icon{color:var(--blue);margin:0 3px}
+.tabs a{min-height:79px}
+.films{grid-template-columns:repeat(2,minmax(0,1fr))}
+.films a{min-height:108px}
+.thumb{flex:none;width:29%;max-width:112px;aspect-ratio:1.55;border-radius:9px;overflow:hidden}
+@media(max-width:1120px){.directory{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}.entry,main a{padding:13px;gap:10px}.entry{min-height:92px}.films a{min-height:103px}}
+@media(max-width:940px){.directory{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.guides,.directory{gap:14px}.entry{min-height:0;padding:18px}}
+@media(max-width:650px){main{padding-inline:16px}.tabs,.films{grid-template-columns:1fr}.tabs a,.films a{min-height:0}.thumb{width:25%}.note{margin-left:2px;padding-left:12px}.entry{padding:16px}.tabs,.films{padding:5px}.status{font-size:14px;margin-bottom:20px}header{padding-inline:16px}}
+@media(max-width:380px){.note{display:none}.symbol{width:32px;height:32px}.entry{padding:12px}}
 </style>
-<style id="site-crumbs-style">
-.site-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px clamp(18px,2.3vw,44px);background:var(--bg,#f5f6f9);border-bottom:1px solid var(--line,#dfe2e9);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--sub,#596171)}
-.site-crumbs a{color:var(--blue,#125be5);text-decoration:none;font-weight:550}
-.site-crumbs a:hover{text-decoration:underline}
-.site-crumbs a:focus-visible{outline:3px solid var(--blue,#125be5);outline-offset:2px;border-radius:4px}
-.site-crumbs .sep{color:var(--muted,#646d80)}
-.site-crumbs [aria-current="page"]{color:var(--ink,#191c26);font-weight:600}
-.site-crumbs{height:auto}
-.site-crumbs [aria-current]::after,.site-crumbs [aria-current]::before{content:none}
+<style>
+.pack-crumbs{background:var(--panel);color:var(--sub);border-bottom:1px solid var(--line);padding:6px clamp(18px,2.3vw,44px);font:500 13px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.pack-crumbs ol{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;list-style:none;margin:0;padding:0}
+.pack-crumbs li{display:flex;align-items:center;gap:10px;margin:0;padding:0;min-height:28px}
+.pack-crumbs [aria-hidden]{color:var(--muted);font-size:17px;line-height:1}
+.pack-crumbs a{display:inline-block;padding:4px 0;color:var(--blue);font-weight:550;text-decoration:none;text-underline-offset:3px}
+.pack-crumbs a:hover,.pack-crumbs a:focus-visible{text-decoration:underline}
+.pack-crumbs a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
+.pack-crumbs [aria-current="page"]{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
-<nav class="site-crumbs" aria-label="Breadcrumb"><span aria-current="page">Home</span></nav>
-<header>
-<svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><defs><linearGradient id="logo" x2=".8" y2="1"><stop stop-color="#56aeff"/><stop offset="1" stop-color="#1447ef"/></linearGradient></defs><rect width="34" height="34" fill="url(#logo)" rx="9"/><path d="M8 11v12M12 8v18" stroke="white" opacity=".7" stroke-width="2" stroke-linecap="round"/><path d="M16 8.8q0-2 2-1l11 8q1.6 1.2 0 2.4l-11 8q-2 1-2-1" fill="white"/></svg>
-<b>vp</b><span>Design review</span>
-</header>
+<header class="split"><div class="row"><div class="brand row"><svg viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="logo" x2=".8" y2="1"><stop stop-color="#56aeff"/><stop offset="1" stop-color="#1447ef"/></linearGradient></defs><rect width="34" height="34" fill="url(#logo)" rx="9"/><path d="M8 11v12M12 8v18" stroke="white" opacity=".7" stroke-width="2" stroke-linecap="round"/><path d="M16 8.8q0-2 2-1l11 8q1.6 1.2 0 2.4l-11 8q-2 1-2-1" fill="white"/></svg><b>vp</b></div><b class="note sub">Video pipeline</b></div><button class="ic" id="mode" type="button" hidden>Dark mode</button></header>
+<div class="pack-crumbs" role="navigation" aria-label="Breadcrumb">
+  <ol>
+    <li><span aria-current="page">Home</span></li>
+  </ol>
+</div>
 <main>
 <h1>Video pipeline redesign: design review</h1>
-<p class="draft">Draft for review. Nothing here is built yet unless marked Today.</p>
-
-<h2>Settings screen</h2>
-<div class="cards">
-<a class="card" href="astra/index.html"><span class="k">Approved direction</span><h3>Settings screen</h3><p>Pick a film type, start from a script or source, apply a preset and change individual settings, with a live preview beside it.</p><span class="go">Open the settings screen →</span></a>
-<a class="card" href="film-types/index.html"><span class="k">Film types</span><h3>Compare all film types</h3><p>The comparison grid of all eight film types, with a detail page for each one, starting from the Narrated explainer baseline.</p><span class="go">Open the film-type grid →</span></a>
-<a class="card" href="film-types/narrated-explainer.html"><span class="k">Baseline film type</span><h3>Narrated explainer</h3><p>The detail page for the narrated explainer: its settings, steps, checks, sample films and the template other film types start from.</p><span class="go">Open the Narrated explainer page →</span></a>
+<p class="status"><strong>Mockup for approval.</strong> Nothing in this redesign has been built.</p>
+<div class="directory">
+<div class="guides">
+<section class="panel">
+<a class="entry" href="astra/index.html"><span class="symbol"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h4m4 0h10M7 4h4v4H7zM14 10h4v4h-4zM7 16h4v4H7z"/></svg></span><div><h2>Settings screen</h2><p>Film type, voice settings and a scene preview.</p></div><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</section>
+<section class="panel">
+<a class="entry" href="diagrams/index.html"><span class="symbol"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3zM15 15h6v6h-6zM13 6h4q1 0 1 2v3m-7 7H7q-1 0-1-2v-3"/></svg></span><div><h2>Diagrams</h2><p>Four views of how the pipeline works.</p></div><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="tabs">
+<a href="diagrams/index.html#film"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM9 9l6 3-6 3z"/></svg><div><h3>Make a film</h3><p>From the Operator’s brief to the finished film.</p></div></a>
+<a href="diagrams/index.html#files"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v5H3zM14 16h7v5h-7zM6 8v10h5m-3-3 3 3-3 3M14 5h4v8"/></svg><div><h3>Data flow</h3><p>How words become shots and a voice track.</p></div></a>
+<a href="diagrams/index.html#architecture"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v5H9zM2 16h7v5H2zM15 16h7v5h-7zM12 8v4M5 16v-4h14v4"/></svg><div><h3>Architecture</h3><p>How eight film types share one engine.</p></div></a>
+<a href="diagrams/index.html#loop"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 15-6l2 2m0-5v6h-6m7 5a9 9 0 0 1-15 6l-2-2m0 5v-6h6"/></svg><div><h3>Improvement loop</h3><p>How the Operator reviews a trial change.</p></div></a>
 </div>
-
-<h2>The four diagrams</h2>
-<div class="cards">
-<a class="card" href="diagrams/index.html#film"><span class="k">Diagram 1</span><h3>Make a film</h3><p>The proposed steps from choosing a film to delivering it, and who does each step.</p><img src="diagrams/exec/exec-1-make-a-film.png" alt="Executive summary of the Make a film diagram" loading="lazy"><span class="go">Open Make a film →</span></a>
-<a class="card" href="diagrams/index.html#files"><span class="k">Diagram 2</span><h3>Data flow</h3><p>What moves from stage to stage, from the script to the finished film.</p><img src="diagrams/exec/exec-2-data-flow.png" alt="Executive summary of the Data flow diagram" loading="lazy"><span class="go">Open Data flow →</span></a>
-<a class="card" href="diagrams/index.html#architecture"><span class="k">Diagram 3</span><h3>Architecture</h3><p>Who builds the film and who checks it: the Operator, the models and the vp tools.</p><img src="diagrams/exec/exec-3-architecture.png" alt="Executive summary of the Architecture diagram" loading="lazy"><span class="go">Open Architecture →</span></a>
-<a class="card" href="diagrams/index.html#loop"><span class="k">Diagram 4</span><h3>Improvement loop</h3><p>How a suggested change is tried, compared side by side and merged only when the Operator decides.</p><img src="diagrams/exec/exec-4-improvement-loop.png" alt="Executive summary of the Improvement loop diagram" loading="lazy"><span class="go">Open Improvement loop →</span></a>
+</section>
+</div>
+<section class="panel">
+<a class="entry" href="film-types/index.html"><span class="symbol"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/></svg></span><div><h2>Compare film types</h2><p>Inputs, timing and checks for all eight film types.</p></div><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="films">
+<a href="film-types/narrated-explainer.html"><span class="thumb" data-art="explainer" aria-hidden="true"></span><div><h3>Narrated explainer</h3><p>Voice and drawings explain one idea.</p></div></a>
+<a href="film-types/product-demo.html"><span class="thumb" data-art="demo" aria-hidden="true"></span><div><h3>Product demo</h3><p>A screen shows a click and its result.</p></div></a>
+<a href="film-types/system-walkthrough.html"><span class="thumb" data-art="system" aria-hidden="true"></span><div><h3>System walkthrough</h3><p>One request travels between services.</p></div></a>
+<a href="film-types/data-story.html"><span class="thumb" data-art="data" aria-hidden="true"></span><div><h3>Data story</h3><p>A chart compares values from one file.</p></div></a>
+<a href="film-types/process-how-to.html"><span class="thumb" data-art="howto" aria-hidden="true"></span><div><h3>Process or how-to</h3><p>Each step ends with a check.</p></div></a>
+<a href="film-types/concept-map.html"><span class="thumb" data-art="map" aria-hidden="true"></span><div><h3>Concept map</h3><p>Labeled arrows connect related ideas.</p></div></a>
+<a href="film-types/short-social-clip.html"><span class="thumb" data-art="social" aria-hidden="true"></span><div><h3>Short social clip</h3><p>A vertical clip makes one point on mute.</p></div></a>
+<a href="film-types/talk-visuals.html"><span class="thumb" data-art="talk" aria-hidden="true"></span><div><h3>Talk visuals</h3><p>Speaker cues guide slide changes.</p></div></a>
+</div>
+</section>
 </div>
 </main>
-<footer>Snapshot of the design pack for review.</footer>
+<script>
+const mode=document.getElementById('mode');
+const preference=matchMedia('(prefers-color-scheme: dark)');
+function setMode(dark){
+  document.documentElement.classList.toggle('dark',dark);
+  mode.innerHTML=dark?'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light mode':'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>Dark mode';
+}
+setMode(preference.matches);
+mode.hidden=false;
+mode.onclick=()=>setMode(!document.documentElement.classList.contains('dark'));
+preference.onchange=()=>setMode(preference.matches);
+
+// The same eight inline illustrations used in the settings screen.
+const e=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;');
+let uid=0;
+const r=(x,y,w,h,fill,rx=5,attrs='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" ${attrs}/>`;
+const c=(x,y,r,fill,attrs='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${attrs}/>`;
+const path=(d,stroke='none',w=2,fill='none',extra='')=>`<path d="${d}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="${fill}" ${extra}/>`;
+const txt=(x,y,s,size=14,col='#1b3358',weight=650,anchor='middle')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${col}" text-anchor="${anchor}">${e(s)}</text>`;
+const g=(transform,body,attrs='')=>`<g transform="${transform}" ${attrs}>${body}</g>`;
+const arrow=(x,y,col)=>path(`M${x-7} ${y-6}l7 6-7 6`,col,3);
+const W='#ffffff', ink='#192851',blue='#246bfa',amber='#ffab25';
+const lines=(x,y,l,col='#cbd5ed')=>l.map((v,i)=>r(x,y+i*9,v,4,col,2)).join('');
+const tick=(x,y,bg='#09b483',s=1)=>g(`translate(${x} ${y}) scale(${s})`,c(0,0,12,bg)+path('M-5 0l3.4 3.5 7-7',W,2.8));
+function face(x,y,scale,col){
+return g(`translate(${x} ${y}) scale(${scale})`,c(0,0,32,col)+c(0,0,29,'#d0dcff')+path('M-23 17Q-20 8 0 8T23 17A29 29 0 0 1-23 17Z','none',0,'#4e62e5')+r(-5,0,10,15,'#f3a379')+c(0,-4,12,'#ffc299')+path('M-12 -2Q-18-22 0-20Q19-20 12 0L8-10Q3-6-7-9L-11 0Z','none',0,'#192b55')+c(-4,-3,1,ink)+c(5,-3,1,ink)+path('M-2 2q2 2 5 0','#a95442',1.3)+path('M-6 12l6 5 6-5',W,2))}
+function tray(a,b){return path('M28 85 41 50Q42 46 48 46H119Q125 46 127 51L139 85Z',b,3,a)+path('M28 83H62L68 93H98L105 83H139V110Q139 119 130 119H37Q28 119 28 110Z',b,1,a)}
+function clock(x,y,s){return g(`translate(${x} ${y}) scale(${s})`,c(0,0,18,amber,'stroke="white" stroke-width="2"')+c(0,0,13,'#fff6d9')+path('M0-8V0L6 3','#9c5408',2.5)+c(0,0,2,'#975111'))}
+function art(id,large=false){
+const p='ill'+(++uid),a='url(#'+p+'a)',b='url(#'+p+'b)',sh=`filter="url(#${p}s)"`,bg='url(#'+p+'bg)';
+const [light,deep,hi,lo]=({explainer:['#d7eeff','#9cc9ff','#61baff','#1362ef'],demo:['#efe8ff','#cab3ff','#a981ff','#7342e6'],system:['#caf6f2','#8cd9d8','#2dc9c1','#087f92'],data:['#ffe7c8','#ffbd8e','#ff9b4d','#fc572d'],howto:['#dbf6e3','#98dfbf','#48d6a8','#069b73'],map:['#ffe1f2','#f1b4dd','#ef81cc','#b545a2'],social:['#ffe4e0','#ffa9a6','#ff8480','#ec3f59'],talk:['#fff1c8','#ffda87','#ffc450','#ed8d16']})[id];
+const grad=(n,m,f)=>`<linearGradient id="${p+n}" x1="0" y1="0" x2=".32" y2="1"><stop stop-color="${m}"/><stop offset="1" stop-color="${f}"/></linearGradient>`;
+const defs=`<defs>${grad('a',hi,lo)+grad('b',W,light)+grad('bg',light,deep)}<filter id="${p}s" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="${lo}" flood-opacity=".27"/></filter><pattern id="${p}d" width="13" height="13" patternUnits="userSpaceOnUse">${c(3,3,.85,large?'#749cdd':lo)}</pattern></defs>`;
+const bgBody=large?'':r(-5,-5,260,170,bg,0)+r(0,0,248,160,'url(#'+p+'d)',0,'opacity=".15"');
+let body='';
+const stroke=large?'#a1cafe':lo;
+if(id==='explainer'){
+body=g('translate(11 -4)',path('M118 70Q141 40 171 63',stroke,2.8,'none','stroke-dasharray="4 6"')+path('M167 54l6 10-11 1',stroke,2.5)+face(201,73,.89,W)+g('translate(-1 -3)',path('M28 86L43 54H126L139 86Z','#145cb7',3,'#145cb7')+g('rotate(-8 78 61)',r(49,27,77,66,b,7,sh)+r(42,31,77,66,W,7)+txt(53,51,'Claim',15,ink,700,'start')+lines(53,59,[51,36,46]))+path('M28 83H62L68 93H98L105 83H139V110Q139 119 130 119H37Q28 119 28 110Z','#1763db',1,a,sh)+r(71,100,24,4,W,2)))+Array.from({length:36},(_,i)=>{let h=4+Math.abs(Math.sin(i*.71)*Math.sin(i*.22))*18;return r(37+i*5,136-h/2,2.7,h,stroke,1.4)}).join('');
+}else if(id==='demo'){
+body=g('rotate(-5 114 75)',r(34,29,145,98,b,10,sh)+r(34,29,145,98,W,10)+[0,1,2].map(i=>c(46+i*8,40,2.5,i?deep:hi)).join('')+r(43,53,127,63,light,5)+r(66,66,77,32,a,8,sh)+txt(104,87,'Save',16,W))+
+g('rotate(6 181 54)',r(148,36,84,34,W,17,sh)+tick(165,53,'#12b685',.78)+txt(198,58,'Saved',13,ink))+
+path('M122 86L131 135L144 121L157 138L167 130L154 113L173 109Z',W,3,ink,sh)+path('M121 69v6m-17 1 5 4m-7 12 7-1',hi,3)
+}else if(id==='system'){
+body=path('M47 71H199M200 99V116H48V97',stroke,3)+path('M42 104l6-8 6 8M76 65l7 6-7 6M156 65l7 6-7 6',stroke,3)+
+g('',r(15,45,60,49,W,7)+r(21,59,48,28,b,3)+[0,1,2].map(i=>c(23+i*6,52,1.7,lo)).join('')+path('M38 68l-5 5 5 5m12-10 5 5-5 5m-4-12-4 14',lo,2),sh)+
+g('',[0,1,2].map(i=>r(94,36+24*i,58,20,a,5)+c(104,46+24*i,3,W)+r(129,44+24*i,14,4,W,2)).join(''),sh)+
+g('',path('M175 51v38c0 17 55 17 55 0V51Z',W,2,a)+'<ellipse cx="202.5" cy="51" rx="27.5" ry="10" fill="white"/>'+path('M175 64c0 15 55 15 55 0M175 77c0 15 55 15 55 0',W,2),sh)
+}else if(id==='data'){
+body=g('',r(34,21,180,119,W,11)+[49,70,91].map(y=>path('M48 '+y+'H199',light,1.7)).join('')+r(71,77,40,43,b,5)+r(71,77,40,43,hi,5,'opacity=".5"')+r(124,40,40,80,a,5)+path('M50 120h141','#c0b9ba',2)+path('M166 40h18m-72 37h72',lo,1.5,'none','stroke-dasharray="3 4"')+path('M180 40h6v37h-6',ink,2.3)+path('M67 61Q96 56 112 34m-13 2 13-2 1 13',lo,3),sh)
+}else if(id==='howto'){
+body=path('M85 74H194',lo,3,'none','stroke-dasharray="3 6"')+g('rotate(-8 65 75)',r(25,29,77,101,W,8,sh)+r(45,23,38,13,a,4)+[0,1,2].map(i=>tick(43,57+i*24,lo,.64)+r(57,55+i*24,32-i*3,5,'#a9d8cc',2)).join(''))+
+tick(130,74,lo,1.16)+g('translate(145 20) scale(.63)',tray(a,lo)+r(50,28,67,61,W,6)+tick(83,57,lo,1.35)+path('M28 83H62L68 93H98L105 83H139V110Q139 119 130 119H37Q28 119 28 110Z',lo,1,a,sh))
+}else if(id==='map'){
+body=path('M124 82 46 41M124 82l78-41M124 82v48',stroke,2.5)+[[43,36,'Claim'],[202,36,'Time'],[124,133,'Result']].map(([x,y,t])=>r(x-34,y-14,68,28,W,14,sh)+txt(x,y+4,t,13,ink)).join('')+r(84,65,80,34,a,17,sh)+txt(124,87,'Review',15,W)+[[53,69,'checks'],[192,69,'uses'],[153,114,'gives']].map(([x,y,t])=>txt(x,y,t,11,large?W:'#743066',550)).join('')
+}else if(id==='social'){
+body=g('rotate(9 125 78)',r(83,9,82,142,ink,16,sh)+r(88,14,72,132,a,12)+r(111,17,26,6,ink,3)+txt(124,51,'Claim',20,W,800)+c(124,88,25,W)+path('M113 77l22 22m0-22-22 22',lo,6)+r(108,138,32,3,W,2))+path('M51 48l14 9m-22 13 19 3m120 22 14-6m-13 20 20 3',large?W:lo,3)
+}else{
+body=g('rotate(-4 112 77)',r(27,25,172,108,W,8,sh)+txt(42,59,'Claim',24,ink,750,'start')+lines(43,70,[55,49,34],'#dfd8cc')+c(149,76,29,'none','stroke="#ffe1a3" stroke-width="13"')+path('M149 47a29 29 0 0 1 26 42',lo,13))+g('rotate(7 189 105)',r(151,82,78,60,b,6,sh)+lines(162,96,[52,45,52,32],'#d4a14f'))
+}
+return large?g('translate(90 20) scale(1.85)',defs+body):`<svg aria-hidden="true" viewBox="0 0 248 160">${defs+bgBody+body}</svg>`
+}
+
+
+
+document.querySelectorAll('[data-art]').forEach(el=>el.innerHTML=art(el.dataset.art));
+</script>
 </body>
 </html>

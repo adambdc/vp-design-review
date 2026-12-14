@@ -1,0 +1,26 @@
+Mean absolute difference in decoded RGB channel values (0-255), all pixels.
+Wrap = 95 -> 0. Typical = median of all 95 internal steps. Ratio = wrap / typical.
+Before = 94 -> 95. After = 0 -> 1. Local = wrap / median of three steps on either side.
+Strips in reading order: 0, 12, 24, 36, 48, 60, 72, 95.
+
+Film types (1280x720)
+Type                        Wrap   Typical    Ratio    Before     After    Local
+narrated-explainer       1.18152   1.23058    0.960   1.23058   0.97963    1.069
+product-demo             1.49140   1.64210    0.908   1.40405   1.35150    1.082
+system-walkthrough       1.38491   1.37947    1.004   1.23752   1.20248    1.121
+data-story               1.08207   1.12892    0.959   0.92598   1.09972    1.068
+process-how-to           0.77972   0.78461    0.994   0.60872   0.73644    1.153
+concept-map              0.90182   0.92666    0.973   0.76702   0.85133    1.114
+short-social-clip        1.28005   1.36135    0.940   1.23854   1.26840    1.024
+talk-visuals             0.91063   0.95923    0.949   0.81688   0.76467    1.145
+
+Astra cards (640x360)
+Type                        Wrap   Typical    Ratio    Before     After    Local
+narrated-explainer       1.25197   1.25797    0.995   1.25797   1.00774    1.105
+product-demo             1.52538   1.65587    0.921   1.45281   1.39966    1.072
+system-walkthrough       1.43494   1.37488    1.044   1.24974   1.19099    1.164
+data-story               1.13068   1.13427    0.997   0.93873   1.12261    1.097
+process-how-to           0.84106   0.79079    1.064   0.63498   0.74696    1.205
+concept-map              0.97922   0.92119    1.063   0.79500   0.88945    1.163
+short-social-clip        1.40081   1.45752    0.961   1.34052   1.36693    1.043
+talk-visuals             1.02225   1.03891    0.984   0.89035   0.81926    1.185

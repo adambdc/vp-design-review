@@ -90,7 +90,7 @@ docs/SCRIPT-CHECK.md:16-22 and ~/Documents/Codex Projects/Video Pipeline/films/2
   support the older card example. Its out/ was empty too. The specific film records supersede S/formats.md:8-11.
 
 LIMITS AND UNVERIFIED CLAIMS
-No type-owner field was found. Operator is proposed because he makes the review decisions. No film-type release
+No type-owner field was found. the Operator is proposed because he makes the review decisions. No film-type release
 registry, automatic writer/reviewer routing, full Make orchestration, universal anchor drift or per-cue guard,
 word-strictness selector or 10-character reading-time check was verified in vp. The proposed values come from
 the settings design. Current stage anchors already reject some invalid references. No runtime availability,
@@ -102,7 +102,7 @@ LOCAL UI CHECKS
 Offline headless Chromium at 1440 and 480 px in both color schemes. Expanded width equaled viewport width.
 39 rows and 15 steps with three-part handoffs, 15 baseline rows, search with results and no results, expand/collapse,
 version disclosure, card selection, theme toggle, both round trips, no duplicate IDs or browser console errors.
-The build used the existing installed browser. Approval of the visual design remains with Operator.
+The build used the existing installed browser. Approval of the visual design remains with the Operator.
 
 MOTION CONTRACT
 The user requested a tasteful animated overview with Replay. No separate question or invented response.

@@ -1,0 +1,227 @@
+Explainer film pipeline diagrams — 13 December 2026
+
+Scope
+The diagrams describe a design awaiting the Operator’s decision. The source check was
+read-only. I read the working files under ~/Code/Projects/video-production.
+git rev-parse HEAD returned b9d7a3bd1cbb3a4812041dff16018683df8103fd.
+This identifies the checkout, without claiming every working file equals HEAD.
+I inspected source, templates, schemas, test cases and data. I did not run vp,
+run repository tests, render a film, call production providers or build the loop.
+
+Design inputs under ~/vp-work/design-pack-2026-12-13
+  astra/index.html — Bake-off winner, awaiting sign-off
+    The Operator chose Astra’s design as the visual reference for settings,
+    including tokens, CSS, logo, eight chooser drawings and theme control.
+    The Operator has yet to sign off on the build UI.
+  content/settings-ui.json — film_types, start_choices, layers, presets,
+    advanced_dials (39 including fixed values), make_steps, strictness example.
+  content/design-pack.json — compared draft process, paths, checks, roles, tiers,
+    scorecard fields and suggestion sequence with current files and the Operator’s brief.
+  content/diagrams/process-as-is-vs-to-be.svg
+  content/diagrams/data-flows.svg
+  content/diagrams/architecture.svg
+  content/diagrams/improvement-loop.svg
+  content/diagrams/sentence-to-screen.svg
+  content/diagrams/settings-flow.svg
+    Earlier diagram drafts were planning references, not proof of implementation.
+  content/inputs/model-routing.md — named models, tools, review separation,
+    Reel intake and answers. The Operator’s latest on-screen order applies to all visuals.
+  content/inputs/final-pass-content.txt — timing, two clarity passes, library tiers,
+    comparison and cost check. The present request fixes Every word as default.
+  content/inputs/research.md and content/inputs/x-research.md — context on timing,
+    local alignment, presets, critique and reuse. No external research result or
+    benchmark is presented as a verified pipeline outcome.
+
+Repository references by subject
+  AGENTS.md, CLAUDE.md, RULES.md (Defaults and rulings, especially 6–10, 13–20,
+    22–26), .agents/skills/video-production/SKILL.md and
+    .agents/skills/video-production/one-chat.md — user decisions, route selection,
+    exceptions, review handoffs, exact build order, local delivery and revisions.
+  vp/cli.py — parser, dispatch, wrappers, film argument order and G3 on finals.
+    vp/rules.py, vp/formats.py, vp/scaffold.py, vp/classify.py, vp/origin.py,
+    vp/companion.py, vp/look.py, vp/status.py — defaults, setup and starter files.
+  vp/script.py, vp/coverage.py, vp/beats.py — source sections, serious script findings,
+    snapshots, changed lines, timing, suggested drawings and written beats.
+  vp/estimate.py, vp/ledger.py, vp/spend.py — estimated items, attempt rows,
+    credit tracking and cash authorization.
+  vp/providers/kokoro.py, vp/takes.py, vp/layout.py — take paths, native timings,
+    selected take, transcription fallback, placement, cuts and IDs declared for display.
+  vp/library.py, vp/ontology.py — lookup, validation, copying parts and catalog.
+    library/index.json, library/ontology.json, library/patterns.json,
+    library/domains/consulting-exec.json, library/domains/data-analytics.json,
+    library/domains/payer.json, library/domains/software-architecture.json.
+    Six basic categories (archetypes), four relations, four domain files and five story patterns
+    are present. library/library.html is the generated catalog.
+  templates/actors/manifest.json, templates/film/beats.md, templates/film/script.json,
+    templates/film/shots.json, templates/film/decisions.json, templates/film/film.html,
+    templates/film/film.js — starter page, shared drawings and editable plan.
+  vp/stage.py, vp/stage2.py, vp/actions.py, vp/actioncheck.py, vp/actors.py,
+    vp/framing.py, vp/render.py, vp/renderkit.py, vp/blender.py — timed scenes,
+    actions, hold rules, frame checks, whole-kit and 3D routes.
+  vp/mix.py, vp/score.py, vp/sfx.py, vp/audio_guard.py, vp/captions.py,
+    vp/encode.py, vp/delivery.py, vp/animatic.py, vp/reel.py — sound, subtitle
+    locations, preview naming, voice reels and speech balance.
+  vp/storyboard.py, vp/energy.py, vp/cuestrip.py, vp/critique.py — review aids.
+  vp/review.py, vp/express.py, vp/qa.py, vp/flashes.py, vp/deliver.py,
+    vp/share.py, vp/lessons.py — gate records, review conditions, measurement,
+    master identity, publication choices and optional lessons.
+  schemas/script.schema.json, schemas/shots.schema.json, schemas/words.schema.json,
+    schemas/place.schema.json, schemas/look.schema.json, schemas/stage2.schema.json,
+    schemas/render-inputs.schema.json, schemas/domain.schema.json,
+    schemas/ontology.schema.json, schemas/patterns.schema.json, schemas/gate.schema.json,
+    schemas/qa-report.schema.json, schemas/qa-transcript.schema.json,
+    schemas/delivery.schema.json — record fields and file types.
+  tests/test_one_chat.py, tests/test_native_timing.py, tests/test_beats.py,
+    tests/test_ontology_formats.py, tests/test_actioncheck.py, tests/test_framing_pan.py,
+    tests/test_deliver.py — expected behavior inspected without running tests.
+
+Command references
+vp abbreviates python3.14 -m vp. Commands in the diagrams identify tools.
+These examples cover separate steps. F and <film> mean the film folder.
+Replace uppercase values with the film’s details. For <printed-preview-path>,
+use the path printed by vp preview F or vp kit F render --preview.
+The final picture is out/picture.mp4. On the short route, mix before preview.
+Whole-kit films reject vp preview and vp finals. Render the kit preview before
+mixing, then encode the mixed review copy. After G3 render the kit final and encode.
+  vp new NAME
+  vp new NAME --format doc-video (work/facts.json and doc.html)
+  vp classify F (asks the question), vp classify F --show (reads the record)
+  vp classify F --type ROW --palette PALETTE --aspect SHAPE --pack PACK --words "BRIEF"
+  vp origin label FILE --film F, vp origin nearby F, vp check F
+  vp look F set STYLE_ID --via chat --words "OPERATOR’S WORDS", vp look F file
+  vp script F source FILE, vp script F check, vp script F snapshot
+  vp estimate F, vp wait F
+  vp ledger F reserve --provider PROVIDER --est-usd USD
+  For subscriptions include positive provider estimates, for example
+  vp ledger F reserve --provider eleven_sub --est-usd 0 --credits '{"eleven_sub":100}'
+  Unknown ChatGPT image credits require a nonempty --note instead.
+  vp ledger F finish --id ID --status done --note "NOTE"
+  vp gate F G1 (build the review page only, likewise for G2–G4)
+  To record a chat approval, use only the Operator’s actual words.
+  vp gate F G1 --approve --typed --words "OPERATOR’S WORDS" (add --voice NAME if absent)
+  vp gate F G2 --approve --typed --words "OPERATOR’S WORDS" (separate stills review)
+  vp gate F G3 --approve --typed --words "OPERATOR’S WORDS" (add --amount-usd USD for cash)
+  vp gate F G4 --approve --typed --words "OPERATOR’S WORDS" (when required)
+  vp console F (only on request)
+  vp kokoro narrate F, vp eleven narrate F --voice NAME, vp reel F, vp takes F score, vp draft F,
+  vp layout F, vp beats F, vp stage F build, vp actions F build, vp actions F check
+  vp blender F render SHOT.py --frames N, vp kit F build, vp kit F render --preview,
+  vp kit F render --final,
+  vp framing F, vp render F video, vp shot F SHOT, vp storyboard F
+  vp score F, vp sfx F auto, vp mix F --stems, vp captions F,
+  vp mix F --stems --sfx auto then vp preview F (short internal route),
+  vp encode <film> --picture <printed-preview-path> --preview-only, vp animatic F,
+  vp energy F, vp cuestrip F, vp critique F, vp finals F, vp assemble F,
+  vp encode F, vp qa F, vp qa F --record 1 RESULT --note "OBSERVATION", vp deliver F,
+  vp deliver F --icloud, vp share F FILE --icloud,
+  vp lessons F collect, vp lessons F page
+  python3.14 -m vp.actors check F, python3.14 -m vp.library html,
+  python3.14 -m vp.library lookup WORD, python3.14 -m vp.companion F,
+  python3.14 -m pytest (proposed loop uses the existing test suite).
+Dotted names such as vp.library.pin are Python functions or modules.
+Review examples follow content/inputs/model-routing.md:12–13,20–26.
+For another family’s work only, when Neon is unavailable, the stills example is
+  codex exec -s read-only -m gpt-6.3-astra -c model_reasoning_effort=medium -i SHEET.png "REQUEST" < /dev/null
+The routing input also supplies agy -p, Claude Code and the model IDs. The bot Reel is distinct from the vp reel audition command.
+
+Interpretations and unverified claims
+  Each Today file row identifies an existing artifact or supported path.
+  Named models in writer or reader positions reflect the Operator’s assignment for
+  this design. The repository does not establish automatic routing to them.
+  Model availability, paid entitlements, Neon frame sampling and the quality
+  of the fallback were not tested. Stills cannot verify motion or cue timing.
+  RULES.md allows credit-only work with estimates and logging. The requested
+  design asks the Operator before paid ElevenLabs use and uses local Kokoro for tests.
+  Whole-kit captions default to burned-in. With kit captions off and approved G1
+  captions none, top-level facts blocks the build. The boards path accepts this
+  pairing even with one board. Consistent off support is proposed.
+  See vp/renderkit.py:428–435,452–455,684–685,988–1000,1017–1021.
+  The short free internal path follows one-chat.md. The normal G1 timing still
+  applies elsewhere. vp/express.py also recognizes HMSA or BDC in a title and
+  open G4 revision requests when determining whether final review is needed.
+  No production wiring verified for the eight-type UI, three layers, Custom,
+  automatic word selection, universal anchor, reading-time and cue checks,
+  Neon comparisons, automatic suggestions, tier promotion or a scorecard.
+  Every word and about 10 characters per second are design choices. Their
+  effectiveness on real films and audience comprehension remains untested.
+  /workspace/reel/intake.md is specified by the routing input and was absent
+  at that path on this Mac. Live X Brief and changelog feeds were not verified.
+  design/settings.json, design/cues.json, design/checks.json, design/clarity.json,
+  design/signals.json, improvement/suggestions.jsonl and improvement/scorecard.json
+  are proposed names from the draft. The shared storage root is undecided.
+  The two yes decisions distinguish testing an individual suggestion from
+  merging the reviewed version. No one-week test. The loop waits for the
+  Operator to sign off on the process, data flows, architecture and settings UI.
+  Astra’s settings screen — Bake-off winner, awaiting sign-off
+  See content/settings-ui.json:61,81,86 and the Operator’s bake-off decision.
+
+Accuracy notes
+  The Operator requires fresh, read-only reviews from a different model family,
+  including escalations and stills. Mark review pending without an eligible
+  reviewer. Opus 5.5 high reviews Astra film code. Astra 6.3 xhigh reviews
+  Opus tool code. Open decision for the Operator — who reviews Fable or Opus
+  film code? Astra 6.3 xhigh read-only is proposed. Fable 5.2 xhigh can add
+  review for risky changes outside Claude’s family only. Keep the independent
+  review. Astra may review stills if Neon is unavailable and the work is from
+  another family. The independent filmstrip agent’s model is undecided.
+  See content/inputs/model-routing.md:12–13,20 and content/settings-ui.json:3060–3069,3264.
+  The proposed Every word example highlights “claim” and starts the stamp
+  on “quickly” (content/settings-ui.json:19). Varied layouts is a look.
+  Hybrid describes mixed routes (lines 27,2240–2244). The walkthrough uses
+  enterprise-data for setup and software-architecture for vocabulary (187–193,
+  kit/enterprise-data/0.1.1/pack.json:2 and vp/classify.py:73–77).
+  The author sets shots and routes. Stage writes actions and, in v1, scene
+  fields (schemas/shots.schema.json:6–21, vp/stage.py:800–813, vp/stage2.py:989–1002).
+  vp.library.pin copies file assets to assets/library/ and rejects actor IDs.
+  vp.actors.install copies actor files to work/actors-lib/ with hashes in
+  work/pack.json (vp/library.py:117–135,317–344, vp/actors.py:500–525,
+  vp/stage2.py:1027–1030). vp/sfx.py:643–651 writes WAV files and auto.json
+  under audio/sfx/auto/ and updates the cues in work/place.json.
+  The default route requires zero temporary drawings. The checker reports
+  stand-ins separately and can pass with them (one-chat.md:70,178,
+  vp/actors.py:1378–1385, tests/test_actors.py:686–689). Transcript checks
+  use declared display fields in work/scene.json, without verifying pixels
+  (vp/takes.py:541–562,595–613). The fresh read-only reviewer inspects every master
+  filmstrip sheet and returns findings. The executing agent records pass or fail
+  with a note in work/qa.json (vp/qa.py:65–103, docs/EXPRESS-MODE.md:57–59).
+  Chat look and gate examples follow vp/look.py:10–14, vp/schema.py:164–173,
+  tests/test_look.py:47–52 and vp/review.py:615–649. Credit estimates and
+  interactive terminal requirements for uncached ElevenLabs calls follow
+  vp/ledger.py:80–83, vp/spend.py:13,59–61, vp/providers/eleven.py:165–167
+  and vp/keys.py:22–24. The Operator must use the configured interactive terminal.
+  The companion preset follows vp/scaffold.py:85–86 and tests/test_ontology_formats.py:317–336.
+  vp beats writes only work/beats.md. Short scripts can have fewer than five beats
+  (vp/beats.py:709–712,735,1038–1041, tests/test_beats.py:266–270, vp/cli.py:87–88).
+  Native 1080 × 1920 shorts at 30 fps need a compatible custom page. Stage 2
+  requires 1920 × 1080. The kit requires 24 fps (RULES.md:25, vp/stage2.py:544–550,
+  vp/renderkit.py:67,467–480). Build prepares facts, locks and preflight. Render
+  writes work/kit-checks.json (vp/renderkit.py:983–989,1023–1027,1131,1214).
+  Picture routes follow vp/cli.py:200–208 and docs/RENDERKIT.md:34–43.
+  The Operator decided the model order. Automatic routing is proposed
+  (content/settings-ui.json:14,2984–2986 and content/inputs/model-routing.md:8–10).
+  Reel would record each response in the proposed loop (content/design-pack.json:2125–2130,
+  content/inputs/model-routing.md:94–96 and the Shared suggestions row in Data flow).
+  Short review handoff and preview path follow one-chat.md:179–206 and
+  docs/EXPRESS-MODE.md:17–19. See vp/encode.py:62–69 for the default path.
+
+Opus revisions · 13 December 2026
+  The Today labels describe supported commands and files. Model assignments
+  on those steps are proposed routing, including the authors and readers of
+  existing files. vp/cli.py:87–88 leaves the script and shot plan to the
+  author. vp/beats.py:1038–1041 writes only work/beats.md.
+  vp/stage2.py:99–149 resolves word anchors. vp/actioncheck.py:33–37 uses
+  timing windows. The proposed guard would also catch a changed occurrence
+  after edits. Make a film 14 describes that check.
+  Architecture 12 gives the preview commands for both routes. See
+  one-chat.md:171–196, vp/cli.py:200–208 and docs/RENDERKIT.md:34–43.
+  The review legends follow the Operator’s rule and model-routing.md:12–13,20.
+  The reviewer for Claude-written film code remains an open decision for
+  the Operator. Filmstrip inspection and pass/fail recording are separate
+  tasks. See docs/EXPRESS-MODE.md:57–59 and vp/qa.py:65–103.
+  The Neon example follows content/inputs/model-routing.md:26 with an
+  absolute placeholder path. Omit --mode plan. The command was not run.
+    agy -p 'Watch the video file at /ABS/PATH/clip.mp4. Answer from the frames you read. Do not run any shell commands such as ffprobe, and write nothing to disk. …' --model gemini-4-neon-high --add-dir /ABS/PATH --print-timeout 8m < /dev/null
+  The improvement loop is proposed. vp/lessons.py collects optional notes
+  for one film. C sends trials to 02. Steps 05–07 compare affected films.
+  Step 11 records the merge and scorecard. A version change requires its
+  own explicit yes from the Operator.
