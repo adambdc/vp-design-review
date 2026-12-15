@@ -107,7 +107,7 @@ blockquote{margin:6px 0 0;border-left:3px solid var(--accent);padding:4px 14px;f
 </div>
 <div class="intro">
   <p>This history records what changed in the film app and why.</p>
-  <p><strong>Slice 3 adds eight fixes to the film app after Slice 2 rebuilt the new-film screen.</strong> Slices 1, 2 and 3 are merged into the main branch on the Operator’s Mac, and none is pushed to GitHub. Slice 4, removing Touch ID, is built and waiting for the Operator’s merge.</p>
+  <p><strong>The newest change, Slice 5, redesigns the film app’s first page.</strong> Slices 1 to 5 are all merged into the main branch on the Operator’s Mac, and none is pushed to GitHub.</p>
 </div>
 <aside class="guide">
   <div>
@@ -120,11 +120,46 @@ blockquote{margin:6px 0 0;border-left:3px solid var(--accent);padding:4px 14px;f
     <p><span class="badge done">Merged</span>The change is part of the main version.</p>
   </div>
 </aside>
+<article class="panel" id="slice-5">
+  <div class="head">
+    <div class="meta"><time datetime="2026-12-14">2026-12-14</time><span class="badge done">Merged to main</span></div>
+    <h2>Slice 5 · First page redesigned</h2>
+    <p>On the Operator’s word, 2026-12-14: “ok the very first page needs an astra UI review that's terrible”. Merged into <code>main</code> on 2026-12-14 at commit <code>05d5957</code>. The main branch is only on the Operator’s Mac; the video-production repo has not been pushed to GitHub.</p>
+  </div>
+  <section>
+    <h3>What changed on screen</h3>
+    <ul style="margin-top:6px">
+      <li><strong>Name.</strong> The first page now reads “Film Studio”.</li>
+      <li><strong>Introduction.</strong> A “Make an animated explainer” introduction explains the steps in one sentence and offers one <strong>Start a new film</strong> button.</li>
+      <li><strong>Recent films.</strong> Four cards show the newest films with real pictures from each film, a short next step and the date.</li>
+      <li><strong>All films.</strong> A compact list of every film, with search and the filters All, Needs review, In progress and Delivered, each with a count.</li>
+      <li><strong>Honest status labels.</strong> Each film’s label matches what its own page asks for, such as “Review script”, “Watch preview”, “Rebuild final film” or “Open project”. A film with a movie on disk but no open review says “Open project” instead of asking for a review.</li>
+    </ul>
+  </section>
+  <section>
+    <h3>Who built and checked it</h3>
+    <p>Codex (Astra 6.3, xhigh) built it. Claude Code (Opus 5.5) reviewed it twice, each time in a fresh session that could read but not change the code. The first review found one blocker: films made outside the app showed “Watch preview” when no review was open. The second found one new blocker: “Review final film” had dropped out of Needs review. Both were fixed. All 2,685 tests passed.</p>
+  </section>
+  <section>
+    <h3>On screen, before and after</h3>
+    <p>These files are on the Operator’s Mac, outside this site.</p>
+    <p class="small"><code>/Users/adamc/vp-work/home-redesign/shots/before/first-page-laptop-1440x900.png</code><br><code>/Users/adamc/vp-work/home-redesign/shots/live-8770.png</code></p>
+  </section>
+  <section>
+    <h3>Known limits</h3>
+    <ul>
+      <li><strong>Last fixes not re-reviewed.</strong> The two fixes from the second review were tested but not reviewed again.</li>
+      <li><strong>Test copies in the list.</strong> Six of the 30 rows are test copies of films. They are labelled correctly. Whether to hide them is the Operator’s call.</li>
+      <li><strong>Scan on every refresh.</strong> The first page checks every film folder each time it refreshes, about every 1.5 seconds.</li>
+      <li><strong>Film count for screen readers.</strong> The film count is redrawn on every refresh, which some screen readers may read out again.</li>
+    </ul>
+  </section>
+</article>
 <article class="panel" id="slice-4">
   <div class="head">
-    <div class="meta"><time datetime="2026-12-14">2026-12-14</time><span class="badge">Waiting for the Operator’s review (not merged)</span></div>
+    <div class="meta"><time datetime="2026-12-14">2026-12-14</time><span class="badge done">Merged to main</span></div>
     <h2>Slice 4 · Touch ID removal</h2>
-    <p>On the Operator’s word, 2026-12-14: “and remove the damn touch ID”. Built on branch <code>reel/remove-touch-id</code> at commit <code>952edc3</code>. Not merged. The rule that records his word (ruling 27) is its own small change on branch <code>reel/ruling-27-touch-id</code> (<code>64a178d</code>).</p>
+    <p>On the Operator’s word, 2026-12-14: “and remove the damn touch ID”. Built on branch <code>reel/remove-touch-id</code> and merged into <code>main</code> on 2026-12-14 at commit <code>952edc3</code>. The rule that records his word (ruling 27) was merged separately as <code>646b91b</code>.</p>
   </div>
   <section>
     <h3>What changes on screen</h3>
@@ -156,7 +191,7 @@ blockquote{margin:6px 0 0;border-left:3px solid var(--accent);padding:4px 14px;f
   </section>
   <section>
     <h3>Why</h3>
-    <p>Touch ID signing was added on 2026-11-21. The Operator said he had decided it was useless and expected it gone. No record of that decision was found, so it was never removed. A rule recording his word follows as its own small change.</p>
+    <p>Touch ID signing was added on 2026-11-21. The Operator said he had decided it was useless and expected it gone. No record of that decision was found, so it was never removed. The rule recording his word followed as its own small change, merged as <code>646b91b</code>.</p>
   </section>
 </article>
 <article class="panel" id="slice-3">
@@ -187,7 +222,7 @@ blockquote{margin:6px 0 0;border-left:3px solid var(--accent);padding:4px 14px;f
     <h3>Test results</h3>
     <p>All 2,662 tests passed when the machine was quiet. On another run, while the machine was busy, one unrelated storyboard screenshot test timed out. It passes on its own.</p>
     <p><strong>Not tested here.</strong> The tests didn’t exercise real browser prompts when leaving a page, live agents or delivery.</p>
-    <p><strong>Unchanged.</strong> Approval, trust records and delivery stayed the same. Touch ID was still in place at this point and is being removed in Slice 4.</p>
+    <p><strong>Unchanged.</strong> Approval, trust records and delivery stayed the same. Touch ID was still in place at this point and was removed later in Slice 4.</p>
   </section>
   <section>
     <h3>Known limits</h3>
@@ -199,7 +234,7 @@ blockquote{margin:6px 0 0;border-left:3px solid var(--accent);padding:4px 14px;f
       <li><strong>Waiting jobs.</strong> Jobs outside the films folder the agent watches still say an agent will pick them up automatically.</li>
       <li><strong>Loading a newer script.</strong> If the Operator keeps an edit to a line that also changed in the new script and chooses “Load the new script”, the app refuses the next save. Nothing is overwritten.</li>
       <li><strong>Make button label.</strong> If the label check fails, the app won’t try again until the Operator selects “Check again”.</li>
-      <li><strong>Unsigned approval.</strong> A script approval typed without a signature shows “Locked” with a reason. This goes away when Touch ID is removed (Slice 4).</li>
+      <li><strong>Unsigned approval.</strong> A script approval typed without a signature showed “Locked” with a reason. This went away when Touch ID was removed (Slice 4).</li>
     </ul>
   </section>
   <section>
