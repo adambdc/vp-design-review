@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Change history</title>
+<script>document.documentElement.classList.toggle('dark', matchMedia('(prefers-color-scheme: dark)').matches)</script>
+<style>
+:root{color-scheme:light;--bg:#f5f6f9;--panel:#fff;--ink:#191c26;--sub:#596171;--muted:#646d80;--line:#dfe2e9;--hover:#eceff5;--blue:#125be5;--accent:#1665fa;--wash:#e8f0ff;--good:#137053;--bad:#b0391a;--tint:#fff1e9;--shadow:0 2px 5px #17265009,0 1px 1px #17265006;--gap:clamp(24px,3vw,54px);--ease-out:cubic-bezier(.23,1,.32,1);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+:root.dark{color-scheme:dark;--bg:#16171a;--panel:#212327;--ink:#f5f6f9;--sub:#c3c8d2;--muted:#adb4c1;--line:#393d45;--hover:#30343c;--blue:#86b6ff;--accent:#307cff;--wash:#233b62;--good:#63dbb2;--bad:#ffaf8f;--tint:#432f29;--shadow:0 2px 5px #0002}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd{margin:0}
+body{background:var(--bg);color:var(--ink);overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,summary,input,select,textarea{font:inherit;color:inherit;accent-color:var(--accent)}
+button,select,summary,input[type=file]{cursor:pointer}
+button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;font-weight:550;line-height:1.25;border-radius:8px}
+button:disabled,select:disabled{cursor:default;opacity:.58}
+:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:not(:disabled):hover{color:var(--blue)}
+svg{display:block;max-width:100%}
+.icon{width:18px;height:18px;flex-shrink:0;vertical-align:middle;display:inline-block}
+.row,.split,.stack,.tools{display:flex;align-items:center;gap:10px;min-width:0}
+.split{justify-content:space-between}
+.stack{flex-direction:column;align-items:stretch}
+.wrap,.tools{flex-wrap:wrap}
+.tools{gap:6px}
+.grow{flex:1;min-width:0}
+small,.small{font-size:12px;line-height:1.45}
+.sub,small{color:var(--sub)}
+.muted{color:var(--muted)}
+strong,b,h1,h2,h3{font-weight:650}
+h1{font-size:clamp(26px,2.3vw,36px);letter-spacing:-.039em;line-height:1.14}
+h2{font-size:19px;letter-spacing:-.025em;line-height:1.28}
+h3{font-size:15px;letter-spacing:-.01em}
+header{height:58px;background:var(--panel);border-bottom:1px solid var(--line);padding:0 clamp(18px,2.3vw,44px);font-size:13px}
+.brand{gap:8px;font-size:22px;letter-spacing:-.06em;line-height:1}
+.brand svg{width:31px;height:31px}
+.note{border-left:1px solid var(--line);padding-left:19px;margin-left:10px;letter-spacing:-.005em}
+.ic{padding:8px 12px;font-size:13px}
+.plain{color:var(--blue)}
+.btn{border:1px solid var(--line);box-shadow:var(--shadow);background:var(--panel)}
+.ic{padding:6px;min-width:30px;min-height:30px;color:var(--sub)}
+
+.panel{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:15px;min-width:0}
+.pack-crumbs{background:var(--panel);color:var(--sub);border-bottom:1px solid var(--line);padding:6px clamp(18px,2.3vw,44px);font:500 13px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.pack-crumbs ol{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;list-style:none;margin:0;padding:0}
+.pack-crumbs li{display:flex;align-items:center;gap:10px;margin:0;padding:0;min-height:28px}
+.pack-crumbs [aria-hidden]{color:var(--muted);font-size:17px;line-height:1}
+.pack-crumbs a{display:inline-block;padding:4px 0;color:var(--blue);font-weight:550;text-decoration:none;text-underline-offset:3px}
+.pack-crumbs a:hover,.pack-crumbs a:focus-visible{text-decoration:underline}
+.pack-crumbs a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
+.pack-crumbs [aria-current="page"]{color:var(--ink);font-weight:600}
+
+main{max-width:1180px;margin:auto;padding:clamp(26px,4vh,52px) var(--gap) 44px}
+main a{display:inline-flex;align-items:center;gap:8px;padding:7px 0;color:var(--blue);font-weight:600;text-decoration:none;text-underline-offset:3px}
+main a:hover,main a:focus-visible{text-decoration:underline}
+.intro{margin:8px 0 24px;font-size:15px;line-height:1.55}
+p,dd,ul{color:var(--sub)}
+strong{color:var(--ink)}
+code{font: .93em ui-monospace,Menlo,monospace;color:var(--ink)}
+.panel{display:flex;flex-direction:column;padding:21px 23px;gap:12px}
+.meta{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;line-height:1.4;font-weight:650;color:var(--blue)}
+.badge:before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:currentColor}
+.done{color:var(--good)}
+@media(max-width:680px){
+ main,header{padding-inline:16px}
+ .panel{padding:17px}
+ .intro{margin:6px 0 19px;font-size:14px}
+ .note{margin-left:2px;padding-left:12px}
+ .split.wrap{gap:3px 14px}
+}
+@media(max-width:380px){.note{display:none}}
+
+main{max-width:1100px}
+.guide{display:flex;flex-wrap:wrap;gap:14px 36px;margin:0 0 20px}
+.guide div{flex:1 1 320px}
+.guide h2{font-size:14px;letter-spacing:0;margin-bottom:4px}
+.guide p{font-size:13px}
+.guide .badge{margin-right:6px}
+article+article{margin-top:18px}
+article h2{margin-top:5px}
+.head{border-bottom:1px solid var(--line);padding-bottom:14px}
+.head .meta{justify-content:space-between}
+.head p{font-size:13px;margin-top:6px}
+article h3{margin-bottom:4px}
+ul,article ol{padding-left:19px;margin:0;color:var(--sub)}
+li+li{margin-top:4px}
+li::marker{color:var(--muted)}
+blockquote{margin:6px 0 0;border-left:3px solid var(--accent);padding:4px 14px;font-size:15px;font-weight:550}
+</style>
+</head>
+<body>
+<header class="split"><div class="row"><div class="brand row"><svg viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="logo" x2=".8" y2="1"><stop stop-color="#56aeff"/><stop offset="1" stop-color="#1447ef"/></linearGradient></defs><rect width="34" height="34" fill="url(#logo)" rx="9"/><path d="M8 11v12M12 8v18" stroke="white" opacity=".7" stroke-width="2" stroke-linecap="round"/><path d="M16 8.8q0-2 2-1l11 8q1.6 1.2 0 2.4l-11 8q-2 1-2-1" fill="white"/></svg><b>vp</b></div><b class="note sub">Video pipeline</b></div><button class="ic" id="mode" type="button" hidden>Dark mode</button></header>
+<div class="pack-crumbs" role="navigation" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="../index.html">Home</a></li>
+    <li><span aria-hidden="true">›</span><span aria-current="page">Change history</span></li>
+  </ol>
+</div>
+<main>
+<div class="split wrap">
+  <h1>Change history</h1>
+  <a href="../roadmap/index.html">Roadmap<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div>
+<div class="intro">
+  <p>This history records what changed in the film app and why.</p>
+  <p><strong>Slice 3 adds eight fixes to the film app after Slice 2 rebuilt the new-film screen.</strong> Slices 1, 2 and 3 are merged into the main branch on the Operator’s Mac, and none is pushed to GitHub. Slice 4, removing Touch ID, is in progress.</p>
+</div>
+<aside class="guide">
+  <div>
+    <h2>How to read this page</h2>
+    <p>Each entry covers one update, called a slice. The newest comes first. The date shows when the work was merged or submitted for review.</p>
+  </div>
+  <div>
+    <h2>Status key</h2>
+    <p><span class="badge">Waiting for review</span>The change is still on a separate branch.</p>
+    <p><span class="badge done">Merged</span>The change is part of the main version.</p>
+  </div>
+</aside>
+<article class="panel" id="slice-4">
+  <div class="head">
+    <div class="meta"><time datetime="2026-12-14">2026-12-14</time><span class="badge">In progress</span></div>
+    <h2>Slice 4 · Touch ID removal</h2>
+    <p>On the Operator’s word, 2026-12-14: “and remove the damn touch ID”. Not merged.</p>
+  </div>
+  <section>
+    <h3>What changes on screen</h3>
+    <p>Approving a script, preview or final film in the film app becomes a plain click. The Touch ID prompt, the “approve with Touch ID” wording and the “Locked” message for unsigned approvals go away. No approval is refused because it has no signature.</p>
+    <p>Approvals already saved on disk, including signed ones, still show as approved.</p>
+  </section>
+  <section>
+    <h3>Why</h3>
+    <p>Touch ID signing was added on 2026-11-21. The Operator said he had decided it was useless and expected it gone. No record of that decision was found, so it was never removed. A rule recording his word follows as its own small change.</p>
+  </section>
+</article>
+<article class="panel" id="slice-3">
+  <div class="head">
+    <div class="meta"><time datetime="2026-12-14">2026-12-14</time><span class="badge done">Merged</span></div>
+    <h2>Slice 3 · Fix slice</h2>
+    <p>Merged into <code>main</code> on 2026-12-14 at commit <code>501ac74</code>, following Slice 2 commit <code>ba3ad35</code>.</p>
+  </div>
+  <section>
+    <h3>What changed on screen</h3>
+    <p>The Operator’s once-over of the film app led to eight fixes.</p>
+    <ol style="margin-top:6px">
+      <li><strong>Next step.</strong> The Home card and the film page agree. For film 57, both say to read and approve the script first.</li>
+      <li><strong>Agent status.</strong> “With an agent” appears only while an agent is running. “Start the agent now” disappears while the agent works, and “Stop” stays visible. Otherwise the page says “Waiting for you to start an agent”.</li>
+      <li><strong>Film 67 script.</strong> A short summary shows 39 lines, about 4.8 minutes, separate counts for required fixes and suggestions, and the top issues. The Operator can expand the full list. On a narrow screen the page is about 5,800 pixels tall, down from about 10,800.</li>
+      <li><strong>System walkthrough.</strong> The button says “Make script”. A sentence explains that the agent stops after the script and the preview comes next. Until a script exists, “Build the preview movie” is disabled and the page explains why.</li>
+      <li><strong>Short social clip.</strong> The card says “Not available yet”. The Operator can’t start this type of film.</li>
+      <li><strong>Unsaved edits.</strong> With unsaved script edits, choosing “All films”, switching films or closing the tab prompts “Leave without saving?” The “Clear source” action now offers “Undo”.</li>
+      <li><strong>Script approval.</strong> “Details” no longer has a second editable copy of the script. The app refuses approval while unsaved edits are on screen.</li>
+      <li><strong>Advanced settings.</strong> One line, “N more settings coming later”, shows how many settings are unavailable. Expand it to see the rows marked “Not available yet”.</li>
+    </ol>
+  </section>
+  <section>
+    <h3>Who built and checked it</h3>
+    <p>Claude Code (Opus 5.5, high effort) built the fixes. Codex (Astra 6.3, xhigh) reviewed the work four times without making changes. The last review still found two ways to lose edits during a save and a problem when two consoles start the same job.</p>
+  </section>
+  <section>
+    <h3>Test results</h3>
+    <p>All 2,662 tests passed when the machine was quiet. On another run, while the machine was busy, one unrelated storyboard screenshot test timed out. It passes on its own.</p>
+    <p><strong>Not tested here.</strong> The tests didn’t exercise real browser prompts when leaving a page, live agents or delivery.</p>
+    <p><strong>Unchanged.</strong> Approval, trust records and delivery stayed the same. Touch ID was still in place at this point and is being removed in Slice 4.</p>
+  </section>
+  <section>
+    <h3>Known limits</h3>
+    <ul>
+      <li><strong>Restoring words during a save.</strong> If the Operator restores the original words while a save is still running, leaving the film or loading a newer script can lose that edit without warning.</li>
+      <li><strong>A line removed during a save.</strong> If a change made outside the app removes the line the Operator is editing while a save is running, the app can discard that draft without warning.</li>
+      <li><strong>Retrying Start.</strong> A second console can reopen the same job while the first console is retrying “Start”.</li>
+      <li><strong>Preview check.</strong> If a replacement preview has the same file size and modification time, a second saved copy of the preview’s fingerprint in <code>vp/job.py</code> can cause the app to reject a fresh balance receipt.</li>
+      <li><strong>Waiting jobs.</strong> Jobs outside the films folder the agent watches still say an agent will pick them up automatically.</li>
+      <li><strong>Loading a newer script.</strong> If the Operator keeps an edit to a line that also changed in the new script and chooses “Load the new script”, the app refuses the next save. Nothing is overwritten.</li>
+      <li><strong>Make button label.</strong> If the label check fails, the app won’t try again until the Operator selects “Check again”.</li>
+      <li><strong>Unsigned approval.</strong> A script approval typed without a signature shows “Locked” with a reason. This goes away when Touch ID is removed (Slice 4).</li>
+    </ul>
+  </section>
+  <section>
+    <h3>Before and after · 14 side-by-side images</h3>
+    <p>These files are on the Operator’s Mac, outside this site. The first number matches the fix above.</p>
+    <ul class="small" style="margin-top:6px">
+      <li><code>/Users/adamc/vp-work/app-ui-astra/fix-slice/side-by-side/1-film57-banner.png</code></li>
+      <li><code>/Users/adamc/vp-work/app-ui-astra/fix-slice/side-by-side/1-home-next-step.png</code></li>
+      <li><code>/Users/adamc/vp-work/app-ui-astra/fix-slice/side-by-side/2-film56-agent.png</code></li>
+      <li><code>/Users/adamc/vp-work/app-ui-astra/fix-slice/side-by-side/2-film69-agent.png</code></li>
+      <li><code>/Users/adamc/vp-work/app-ui-astra/fix-slice/side-by-side/3-film67-narrow.png</code></li>
+      <li><code>/Users/adamc/vp-work/app-ui-astra/fix-slice/side-by-side/3-film67-script.png</code></li>
+      <li><code>/Users/adamc/vp-work/app-ui-astra/fix-slice/side-by-side/4-film69-preview.png</code></li>
+      <li><code>/Users/adamc/vp-work/app-ui-astra/fix-slice/side-by-side/4-walkthrough-make.png</code></li>
+      <li><code>/Users/adamc/vp-work/app-ui-astra/fix-slice/side-by-side/5-chooser.png</code></li>
+      <li><code>/Users/adamc/vp-work/app-ui-astra/fix-slice/side-by-side/6-clear-source.png</code></li>
+      <li><code>/Users/adamc/vp-work/app-ui-astra/fix-slice/side-by-side/6-leave-with-edits.png</code></li>
+      <li><code>/Users/adamc/vp-work/app-ui-astra/fix-slice/side-by-side/7-details.png</code></li>
+      <li><code>/Users/adamc/vp-work/app-ui-astra/fix-slice/side-by-side/8-advanced-film.png</code></li>
+      <li><code>/Users/adamc/vp-work/app-ui-astra/fix-slice/side-by-side/8-advanced-visual.png</code></li>
+    </ul>
+  </section>
+</article>
+<article class="panel">
+  <div class="head">
+    <div class="meta"><time datetime="2026-12-14">2026-12-14</time><span class="badge done">Merged</span></div>
+    <h2>Slice 2 · New-film screen rebuilt to match the agreed design</h2>
+    <p>Merged into <code>main</code> on 2026-12-14 at commit <code>ba3ad35</code>.</p>
+  </div>
+  <section>
+    <h3>What changed on screen</h3>
+    <p>The new-film screen opens with eight illustrated film-type cards. The Operator can choose <strong>Just make it</strong>, <strong>Quick setup</strong> or <strong>Advanced</strong> and reuse a saved setup. Change any setting and the setup name switches to “Custom”.</p>
+    <a href="../built/index.html">Proposed vs built<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </section>
+  <section>
+    <h3>Who built and checked it</h3>
+    <p>Astra 6.3 wrote the screen. Claude Opus 5.5 independently reviewed it twice. Every issue the reviewer found was fixed.</p>
+  </section>
+  <section>
+    <h3>Where the screen differs from the design</h3>
+    <ul>
+      <li><strong>Replace file</strong> is missing because the console has no file picker.</li>
+      <li><strong>Four film types and some settings</strong> say “Not available yet” because the tools they need haven’t been built.</li>
+      <li><strong>Film title</strong> is marked “Required” because the app won’t accept an empty title.</li>
+      <li><strong>Sample shots</strong> shows a drawing in the strip if a poster fails to load.</li>
+    </ul>
+  </section>
+</article>
+<article class="panel">
+  <div class="head">
+    <div class="meta"><time datetime="2026-12-14">2026-12-14</time><span class="badge done">Merged to main</span></div>
+    <h2>Slice 1 · Film app v1</h2>
+    <p>Merged to <code>main</code> as <code>7eba64d</code></p>
+  </div>
+  <section>
+    <h3>What the Operator asked for</h3>
+    <blockquote>“Merge the film app branch to main as is so I can try it”</blockquote>
+  </section>
+  <section>
+    <h3>What the first version did</h3>
+    <p>The Operator could browse a film list and open a six-step page for each film. An agent picked up new films automatically.</p>
+  </section>
+  <section>
+    <h3>What the first version missed</h3>
+    <p>The app opened a plain “Start a new film” form with four small cards and a six-step checklist. It left out the agreed film-type chooser, the three levels of settings and saved setups.</p>
+    <blockquote>“whoa whoa this is NOT the UI we agreed to?”</blockquote>
+    <p style="margin-top:8px">The Operator’s feedback prompted Slice 2 to rebuild that screen.</p>
+  </section>
+</article>
+</main>
+<script>
+const mode=document.getElementById('mode');
+const preference=matchMedia('(prefers-color-scheme: dark)');
+function setMode(dark){
+  document.documentElement.classList.toggle('dark',dark);
+  mode.innerHTML=dark?'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light mode':'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>Dark mode';
+}
+setMode(preference.matches);
+mode.hidden=false;
+mode.onclick=()=>setMode(!document.documentElement.classList.contains('dark'));
+preference.onchange=()=>setMode(preference.matches);
+</script>
+</body>
+</html>

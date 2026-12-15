@@ -46,7 +46,10 @@ header{height:58px;background:var(--panel);border-bottom:1px solid var(--line);p
 main{max-width:1344px;margin:auto;padding:clamp(26px,4vh,52px) var(--gap) 44px}
 .status{color:var(--sub);margin:10px 0 26px;font-size:15px}
 .status strong{color:var(--ink)}
+.status a{display:inline;padding:0;color:var(--blue);font-weight:600;text-underline-offset:3px}
+.status a:hover,.status a:focus-visible{text-decoration:underline}
 .directory{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start}
+.updates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:18px}
 .guides{display:grid;gap:18px;min-width:0}
 .panel{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:15px;min-width:0}
 main a{color:var(--ink);display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none;border-radius:12px;padding:14px}
@@ -87,7 +90,7 @@ main a p{color:var(--sub);margin-top:4px;font-size:13px;line-height:1.4}
 </div>
 <main>
 <h1>Video pipeline redesign: design review</h1>
-<p class="status"><strong>Mockup for approval.</strong> Nothing in this redesign has been built.</p>
+<p class="status"><strong>Film app v1, the rebuilt new-film screen and eight fixes are on the main branch.</strong> Removing Touch ID approval is in progress. <a href="built/index.html">Proposed vs built</a></p>
 <div class="directory">
 <div class="guides">
 <section class="panel">
@@ -117,6 +120,11 @@ main a p{color:var(--sub);margin-top:4px;font-size:13px;line-height:1.4}
 </div>
 </section>
 </div>
+<nav class="updates" aria-label="Film app updates">
+<a class="entry panel" href="roadmap/index.html"><span class="symbol"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V5l6-2 6 2 6-2v15l-6 2-6-2-6 2ZM9 3v15M15 5v15"/></svg></span><div><h2>Roadmap</h2><p>What’s done, what’s in review and what could come next.</p></div><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="entry panel" href="changes/index.html"><span class="symbol"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg></span><div><h2>Change history</h2><p>What changed in each film app update and why.</p></div><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="entry panel" href="built/index.html"><span class="symbol"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16M5 9h4M5 12h3M15 12l1.5 1.5L19 10"/></svg></span><div><h2>Proposed vs built</h2><p>See the design and the rebuilt new-film screen side by side.</p></div><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</nav>
 </main>
 <script>
 const mode=document.getElementById('mode');

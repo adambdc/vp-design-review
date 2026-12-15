@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Proposed vs built</title>
+<script>document.documentElement.classList.toggle('dark', matchMedia('(prefers-color-scheme: dark)').matches)</script>
+<style>
+:root{color-scheme:light;--bg:#f5f6f9;--panel:#fff;--ink:#191c26;--sub:#596171;--muted:#646d80;--line:#dfe2e9;--hover:#eceff5;--blue:#125be5;--accent:#1665fa;--wash:#e8f0ff;--good:#137053;--bad:#b0391a;--tint:#fff1e9;--shadow:0 2px 5px #17265009,0 1px 1px #17265006;--gap:clamp(24px,3vw,54px);--ease-out:cubic-bezier(.23,1,.32,1);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+:root.dark{color-scheme:dark;--bg:#16171a;--panel:#212327;--ink:#f5f6f9;--sub:#c3c8d2;--muted:#adb4c1;--line:#393d45;--hover:#30343c;--blue:#86b6ff;--accent:#307cff;--wash:#233b62;--good:#63dbb2;--bad:#ffaf8f;--tint:#432f29;--shadow:0 2px 5px #0002}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd{margin:0}
+body{background:var(--bg);color:var(--ink);overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,summary,input,select,textarea{font:inherit;color:inherit;accent-color:var(--accent)}
+button,select,summary,input[type=file]{cursor:pointer}
+button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;font-weight:550;line-height:1.25;border-radius:8px}
+button:disabled,select:disabled{cursor:default;opacity:.58}
+:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:not(:disabled):hover{color:var(--blue)}
+svg{display:block;max-width:100%}
+.icon{width:18px;height:18px;flex-shrink:0;vertical-align:middle;display:inline-block}
+.row,.split,.stack,.tools{display:flex;align-items:center;gap:10px;min-width:0}
+.split{justify-content:space-between}
+.stack{flex-direction:column;align-items:stretch}
+.wrap,.tools{flex-wrap:wrap}
+.tools{gap:6px}
+.grow{flex:1;min-width:0}
+small,.small{font-size:12px;line-height:1.45}
+.sub,small{color:var(--sub)}
+.muted{color:var(--muted)}
+strong,b,h1,h2,h3{font-weight:650}
+h1{font-size:clamp(26px,2.3vw,36px);letter-spacing:-.039em;line-height:1.14}
+h2{font-size:19px;letter-spacing:-.025em;line-height:1.28}
+h3{font-size:15px;letter-spacing:-.01em}
+header{height:58px;background:var(--panel);border-bottom:1px solid var(--line);padding:0 clamp(18px,2.3vw,44px);font-size:13px}
+.brand{gap:8px;font-size:22px;letter-spacing:-.06em;line-height:1}
+.brand svg{width:31px;height:31px}
+.note{border-left:1px solid var(--line);padding-left:19px;margin-left:10px;letter-spacing:-.005em}
+.ic{padding:8px 12px;font-size:13px}
+.plain{color:var(--blue)}
+.btn{border:1px solid var(--line);box-shadow:var(--shadow);background:var(--panel)}
+.ic{padding:6px;min-width:30px;min-height:30px;color:var(--sub)}
+
+.panel{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:15px;min-width:0}
+.pack-crumbs{background:var(--panel);color:var(--sub);border-bottom:1px solid var(--line);padding:6px clamp(18px,2.3vw,44px);font:500 13px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.pack-crumbs ol{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;list-style:none;margin:0;padding:0}
+.pack-crumbs li{display:flex;align-items:center;gap:10px;margin:0;padding:0;min-height:28px}
+.pack-crumbs [aria-hidden]{color:var(--muted);font-size:17px;line-height:1}
+.pack-crumbs a{display:inline-block;padding:4px 0;color:var(--blue);font-weight:550;text-decoration:none;text-underline-offset:3px}
+.pack-crumbs a:hover,.pack-crumbs a:focus-visible{text-decoration:underline}
+.pack-crumbs a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
+.pack-crumbs [aria-current="page"]{color:var(--ink);font-weight:600}
+
+main{max-width:1180px;margin:auto;padding:clamp(26px,4vh,52px) var(--gap) 44px}
+main a{display:inline-flex;align-items:center;gap:8px;padding:7px 0;color:var(--blue);font-weight:600;text-decoration:none;text-underline-offset:3px}
+main a:hover,main a:focus-visible{text-decoration:underline}
+.intro{margin:8px 0 24px;font-size:15px;line-height:1.55}
+p,dd,ul{color:var(--sub)}
+strong{color:var(--ink)}
+code{font: .93em ui-monospace,Menlo,monospace;color:var(--ink)}
+.panel{display:flex;flex-direction:column;padding:21px 23px;gap:12px}
+.meta{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;line-height:1.4;font-weight:650;color:var(--blue)}
+.badge:before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:currentColor}
+.done{color:var(--good)}
+@media(max-width:680px){
+ main,header{padding-inline:16px}
+ .panel{padding:17px}
+ .intro{margin:6px 0 19px;font-size:14px}
+ .note{margin-left:2px;padding-left:12px}
+ .split.wrap{gap:3px 14px}
+}
+@media(max-width:380px){.note{display:none}}
+
+nav{display:flex;gap:0 20px;flex-wrap:wrap}
+.intro .badge{margin-top:12px;font-size:15px}
+.summary{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.summary section+section{border-left:1px solid var(--line);padding-left:22px}
+ul{margin:10px 0 0;padding-left:18px}
+li+li{margin-top:5px}
+li::marker{color:var(--muted)}
+.screens{margin-top:30px}
+.screens h2{font-size:21px;margin-bottom:5px}
+figure.panel{margin:16px 0 0;padding:0;gap:0}
+figcaption{padding:17px 22px 14px}
+figcaption h3{font-size:17px;letter-spacing:-.02em;margin-bottom:4px}
+figcaption span{color:var(--blue);font-variant-numeric:tabular-nums;margin-right:10px}
+figure a{display:block;padding:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px;overflow:hidden;cursor:zoom-in}
+figure a:hover{outline:2px solid var(--blue)}
+figure img{display:block;width:100%;height:auto}
+@media(max-width:820px){
+ .summary{grid-template-columns:1fr;gap:16px}
+ .summary section+section{border:0;border-top:1px solid var(--line);padding:15px 0 0}
+ figcaption{padding:14px 16px}
+}
+</style>
+</head>
+<body>
+<header class="split"><div class="row"><div class="brand row"><svg viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="logo" x2=".8" y2="1"><stop stop-color="#56aeff"/><stop offset="1" stop-color="#1447ef"/></linearGradient></defs><rect width="34" height="34" fill="url(#logo)" rx="9"/><path d="M8 11v12M12 8v18" stroke="white" opacity=".7" stroke-width="2" stroke-linecap="round"/><path d="M16 8.8q0-2 2-1l11 8q1.6 1.2 0 2.4l-11 8q-2 1-2-1" fill="white"/></svg><b>vp</b></div><b class="note sub">Video pipeline</b></div><button class="ic" id="mode" type="button" hidden>Dark mode</button></header>
+<div class="pack-crumbs" role="navigation" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="../index.html">Home</a></li>
+    <li><span aria-hidden="true">›</span><span aria-current="page">Proposed vs built</span></li>
+  </ol>
+</div>
+<main>
+<div class="split wrap">
+  <h1>Proposed vs built</h1>
+  <nav aria-label="Film app updates">
+    <a href="../roadmap/index.html">Roadmap<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a href="../changes/index.html">Change history<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </nav>
+</div>
+<div class="intro">
+  <p>This page compares the agreed design for starting a film with the screen the Operator can now review.</p>
+  <p><strong>Four of the eight film types are available.</strong> The Operator can choose Just make it, Quick setup or Advanced.</p>
+  <p class="badge done">Merged into main: Slice 2 (ba3ad35), then Slice 3 (501ac74)</p>
+  <p>Slice 3 builds on the Slice 2 screens shown here. See the eight fixes and known limits in <a href="../changes/index.html#slice-3">Change history</a>.</p>
+</div>
+<div class="panel summary">
+  <section>
+    <h2>Where the built screen differs from the design</h2>
+    <ul>
+      <li>The console has no file picker, so there’s no <strong>Replace file</strong> button. <strong>Clear source</strong> is still there.</li>
+      <li><strong>Film title</strong> is required. The app won’t accept an empty title.</li>
+      <li>The preview shows still pictures. The design’s looping preview, waveform and info icons are missing.</li>
+      <li>On narrow screens, the header title doesn’t resize the way it does in the design.</li>
+      <li>Product demo, Process or how-to, Concept map and Talk visuals say <strong>“Not available yet”</strong>.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Still untested</h2>
+    <ul>
+      <li>Starting a real agent from the new screen.</li>
+    </ul>
+  </section>
+</div>
+<section class="screens">
+  <h2>Starting a new film</h2>
+  <p>The design is on the left and the built screen is on the right. Select any image to open it at full size.</p>
+  <figure class="panel">
+    <figcaption>
+      <h3><span>01</span>Choose a film type</h3>
+      <p>Both screens show eight cards with Narrated explainer selected. The app labels each card “Available” or “Not available yet” and repeats the card’s picture in the preview.</p>
+    </figcaption>
+    <a href="images/01-chooser.png" aria-label="Open full-size image of Choose a film type">
+      <img src="images/01-chooser.png" width="2940" height="1149" alt="Two rows of four cards beside a claim preview. The app shows a slider below the picture where the design shows a waveform.">
+    </a>
+  </figure>
+  <figure class="panel">
+    <figcaption>
+      <h3><span>02</span>Just make it</h3>
+      <p>The app adds a required title above the script. For “How a claim gets paid”, the Operator can paste a file path below the script where the design offers a Choose source button.</p>
+    </figcaption>
+    <a href="images/02-just-make-it.png" aria-label="Open full-size image of Just make it">
+      <img src="images/02-just-make-it.png" width="2940" height="1149" alt="A blank script box in the design and a completed title, brief and PDF path in the app.">
+    </a>
+  </figure>
+  <figure class="panel">
+    <figcaption>
+      <h3><span>03</span>Quick setup</h3>
+      <p>The app calls presets “saved setups” and marks Narrated explainer with a check. Clean diagram and Recorded demo show “Not available yet” where the design has arrows.</p>
+    </figcaption>
+    <a href="images/03-quick-setup.png" aria-label="Open full-size image of Quick setup">
+      <img src="images/03-quick-setup.png" width="2940" height="1301" alt="The saved setup list with Narrated explainer highlighted in blue.">
+    </a>
+  </figure>
+  <figure class="panel">
+    <figcaption>
+      <h3><span>04</span>Review the Vertical short setup</h3>
+      <p>The design opens a pop-up. The app shows the switch to a tall Short social clip above the list, with Apply setup and Cancel buttons. The title and source stay in place.</p>
+    </figcaption>
+    <a href="images/04-preset-confirm.png" aria-label="Open full-size image of Review the Vertical short setup">
+      <img src="images/04-preset-confirm.png" width="2940" height="1424" alt="A centred confirmation window in the design and a What will change panel in the app.">
+    </a>
+  </figure>
+  <figure class="panel">
+    <figcaption>
+      <h3><span>05</span>Vertical short applied</h3>
+      <p>Both screens highlight Vertical short and show a tall preview. The design shows a red phone with a crossed-out claim. The app shows a blue phone beside a heart and a message bubble.</p>
+    </figcaption>
+    <a href="images/05-preset-applied.png" aria-label="Open full-size image of Vertical short applied">
+      <img src="images/05-preset-applied.png" width="2940" height="1301" alt="Two tall phone previews with the Vertical short row checked.">
+    </a>
+  </figure>
+  <figure class="panel">
+    <figcaption>
+      <h3><span>06</span>Advanced settings</h3>
+      <p>Both screens group settings on the left. The app adds an Edit title button, marks Film format as unavailable and locks the audience to Internal. The design lets the Operator choose the audience.</p>
+    </figcaption>
+    <a href="images/06-advanced.png" aria-label="Open full-size image of Advanced settings">
+      <img src="images/06-advanced.png" width="2940" height="1524" alt="Film setup selected in the sidebar, with controls for the title, format and audience.">
+    </a>
+  </figure>
+  <figure class="panel">
+    <figcaption>
+      <h3><span>07</span>Custom settings</h3>
+      <p>Both screens show “Custom” and offer Reset to Vertical short. The design still shows a tall phone after a format change. In the app, changing the film type to Data story brings up a wide bar chart.</p>
+    </figcaption>
+    <a href="images/07-custom.png" aria-label="Open full-size image of Custom settings">
+      <img src="images/07-custom.png" width="2940" height="1524" alt="The Custom label above a Short social clip in the design and a Data story in the app.">
+    </a>
+  </figure>
+</section>
+<section class="screens">
+  <h2>Other screens from v1</h2>
+  <p>The design covers the start screen only. The last three images show the existing app on the right.</p>
+  <figure class="panel">
+    <figcaption>
+      <h3><span>08</span>Home in the film app</h3>
+      <p>There’s no design screen for Home. The v1 film list shows three cards below Start a new film. Two say “With an agent” and The Scorecard says “Ready for you”.</p>
+    </figcaption>
+    <a href="images/08-home.png" aria-label="Open full-size image of Home in the film app">
+      <img src="images/08-home.png" width="2940" height="1050" alt="The film cards for Claims by month, How a claim gets paid and The Scorecard.">
+    </a>
+  </figure>
+  <figure class="panel">
+    <figcaption>
+      <h3><span>09</span>The film page</h3>
+      <p>There’s no design screen for this six-step page. For “How a claim gets paid”, the app highlights Hand off to an agent. The brief sits beside Start the agent now, and the cost check is done.</p>
+    </figcaption>
+    <a href="images/09-film-page.png" aria-label="Open full-size image of The film page">
+      <img src="images/09-film-page.png" width="2940" height="1550" alt="The first step is outlined in blue. The script and preview are waiting.">
+    </a>
+  </figure>
+  <figure class="panel">
+    <figcaption>
+      <h3><span>10</span>Approve</h3>
+      <p>There’s no design screen for approval. Step 5 is locked for this film. The Operator must approve the script in step 2 before approving the preview here.</p>
+    </figcaption>
+    <a href="images/10-approve.png" aria-label="Open full-size image of Approve">
+      <img src="images/10-approve.png" width="2940" height="522" alt="A lock beside Approve and a reminder to review the script first.">
+    </a>
+  </figure>
+</section>
+</main>
+<script>
+const mode=document.getElementById('mode');
+const preference=matchMedia('(prefers-color-scheme: dark)');
+function setMode(dark){
+  document.documentElement.classList.toggle('dark',dark);
+  mode.innerHTML=dark?'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light mode':'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>Dark mode';
+}
+setMode(preference.matches);
+mode.hidden=false;
+mode.onclick=()=>setMode(!document.documentElement.classList.contains('dark'));
+preference.onchange=()=>setMode(preference.matches);
+</script>
+</body>
+</html>
