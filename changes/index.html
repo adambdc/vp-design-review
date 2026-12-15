@@ -107,7 +107,7 @@ blockquote{margin:6px 0 0;border-left:3px solid var(--accent);padding:4px 14px;f
 </div>
 <div class="intro">
   <p>This history records what changed in the film app and why.</p>
-  <p><strong>Slice 3 adds eight fixes to the film app after Slice 2 rebuilt the new-film screen.</strong> Slices 1, 2 and 3 are merged into the main branch on the Operator’s Mac, and none is pushed to GitHub. Slice 4, removing Touch ID, is in progress.</p>
+  <p><strong>Slice 3 adds eight fixes to the film app after Slice 2 rebuilt the new-film screen.</strong> Slices 1, 2 and 3 are merged into the main branch on the Operator’s Mac, and none is pushed to GitHub. Slice 4, removing Touch ID, is built and waiting for the Operator’s merge.</p>
 </div>
 <aside class="guide">
   <div>
@@ -122,14 +122,37 @@ blockquote{margin:6px 0 0;border-left:3px solid var(--accent);padding:4px 14px;f
 </aside>
 <article class="panel" id="slice-4">
   <div class="head">
-    <div class="meta"><time datetime="2026-12-14">2026-12-14</time><span class="badge">In progress</span></div>
+    <div class="meta"><time datetime="2026-12-14">2026-12-14</time><span class="badge">Waiting for the Operator’s review (not merged)</span></div>
     <h2>Slice 4 · Touch ID removal</h2>
-    <p>On the Operator’s word, 2026-12-14: “and remove the damn touch ID”. Not merged.</p>
+    <p>On the Operator’s word, 2026-12-14: “and remove the damn touch ID”. Built on branch <code>reel/remove-touch-id</code> at commit <code>952edc3</code>. Not merged. The rule that records his word (ruling 27) is its own small change on branch <code>reel/ruling-27-touch-id</code> (<code>64a178d</code>).</p>
   </div>
   <section>
     <h3>What changes on screen</h3>
     <p>Approving a script, preview or final film in the film app becomes a plain click. The Touch ID prompt, the “approve with Touch ID” wording and the “Locked” message for unsigned approvals go away. No approval is refused because it has no signature.</p>
     <p>Approvals already saved on disk, including signed ones, still show as approved.</p>
+  </section>
+  <section>
+    <h3>What stayed</h3>
+    <p>The checks that were never about signing are still there: a script must be approved before its preview movie, the script must be unchanged since its approval, the approval names the exact preview, and money needs the exact amount. A record that carries an old signature is read as plain approved, with no check of the signature. The key list file <code>operator-keys.json</code> stays in place and nothing reads it now.</p>
+  </section>
+  <section>
+    <h3>Who built and checked it</h3>
+    <p>Claude Code (Opus 5.5, high effort) built it in three rounds. Codex (Astra 6.3, xhigh) reviewed it twice without making changes. The first review found four problems, all fixed. The second found two more, fixed in the last round, which had no third review. All 2,654 tests passed.</p>
+  </section>
+  <section>
+    <h3>On screen, before and after</h3>
+    <p>Before: the script step said “Approve the script first with Touch ID or your Mac password.” After: it says “Approve the script first, then the movie.” Clicking Approve records the script as approved with no prompt.</p>
+    <p class="small"><code>/Users/adamc/vp-work/remove-touch-id/shots/before-script.png</code><br><code>/Users/adamc/vp-work/remove-touch-id/shots/after-script.png</code><br><code>/Users/adamc/vp-work/remove-touch-id/shots/after-clicked-full.png</code></p>
+  </section>
+  <section>
+    <h3>Known limits</h3>
+    <ul>
+      <li><strong>Last round not re-reviewed.</strong> The two fixes from the second review (script approval before the movie on every route, exact money amounts) were tested but not reviewed again.</li>
+      <li><strong>Words on one command.</strong> <code>vp gate --approve</code> still asks for the Operator’s words. That rule is older than this change.</li>
+      <li><strong>Render kit finals.</strong> The kit’s final render still checks only the movie approval, as before.</li>
+      <li><strong>Old records and rebuilds.</strong> Editing only the old signature on a saved record still makes the app rebuild that film’s recorded final files.</li>
+      <li><strong>Untested here.</strong> A real agent run and delivery.</li>
+    </ul>
   </section>
   <section>
     <h3>Why</h3>
